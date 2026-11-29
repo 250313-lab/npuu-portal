@@ -578,7 +578,7 @@ const SPREADSHEET_SHEET_NAMES = [
   'Tabiiy fanlar 2026'
 ];
 
-const GOOGLE_SHEETS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbx7fF3f1O0w8jA1z5uK3J4E6M7N8O9P0Q/exec';
+const GOOGLE_SHEETS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbwPSTaE077LsHK4K0L4xvYX9dknie0R89JqkjB4x38HmiECG28yMFkeTCDAMhz_V807/exec';
 const GOOGLE_SPREADSHEET_URL = `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/edit?usp=sharing`;
 
 /* ===== AUDIO EFFEKTLAR (SHAXMAT VA OVOZLAR) ===== */
@@ -1737,9 +1737,13 @@ function saveProfileData(p) {
   userProfile = p;
   try {
     localStorage.setItem(LS_PROFILE, JSON.stringify(p));
-  } catch(e) { console.error('LocalStorage error:', e); }
+  } catch (e) { console.error('LocalStorage error:', e); }
 
+  const tgUserId = tg?.initDataUnsafe?.user?.id ? String(tg.initDataUnsafe.user.id) : '';
   const payload = {
+    type: 'student_data',
+    action: 'save',
+    telegram_id: tgUserId || p.sid || '',
     timestamp: new Date().toISOString(),
     sid: p.sid || '',
     name: p.name || '',
@@ -1750,15 +1754,14 @@ function saveProfileData(p) {
     group: p.group || '',
     admitYear: p.admitYear || '',
     lang: p.lang || 'uz',
-    sheetUrl: GOOGLE_SPREADSHEET_URL
+    profile: p
   };
 
   fetch(GOOGLE_SHEETS_WEBAPP_URL, {
     method: 'POST',
-    mode: 'no-cors',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
     body: JSON.stringify(payload)
-  }).catch(err => console.log('Google Sheets sync attempted:', err));
+  }).catch(err => console.log('Google Sheets sync error:', err));
 }
 
 function loadProfile() {
@@ -1766,6 +1769,33 @@ function loadProfile() {
     const s = localStorage.getItem(LS_PROFILE);
     if (s) userProfile = JSON.parse(s);
   } catch (e) { userProfile = null; }
+}
+
+async function loadProfileFromSheets() {
+  const tgUserId = tg?.initDataUnsafe?.user?.id ? String(tg.initDataUnsafe.user.id) : '';
+  if (!tgUserId || !GOOGLE_SHEETS_WEBAPP_URL) return false;
+  try {
+    const res = await fetch(`${GOOGLE_SHEETS_WEBAPP_URL}?action=get_profile&telegram_id=${encodeURIComponent(tgUserId)}`);
+    if (!res.ok) return false;
+    const json = await res.json();
+    if (json && json.found && json.profile && json.profile.name) {
+      const p = json.profile;
+      if (!p.schoolKey && p.group) {
+        const det = detectStructureFromGroup(p.group);
+        if (det) {
+          p.schoolKey = det.schoolKey;
+          p.majorKey = det.majorKey;
+          p.course = p.course || det.courseKey;
+        }
+      }
+      userProfile = p;
+      try { localStorage.setItem(LS_PROFILE, JSON.stringify(p)); } catch (e) {}
+      return true;
+    }
+  } catch (e) {
+    console.warn('Sheets profile load error:', e);
+  }
+  return false;
 }
 
 function courseLabel(course) {
