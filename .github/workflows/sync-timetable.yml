@@ -1,0 +1,42 @@
+name: Sync EduPage Timetable
+
+on:
+  schedule:
+    # Dushanba-Shanba, 07:00 - 18:40 Toshkent vaqti (UTC+5) har 20 daqiqada
+    - cron: "*/20 2-13 * * 1-6"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-timetable
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Fetch EduPage timetable
+        run: python scripts/sync_timetable.py
+
+      - name: Commit and push if changed
+        run: |
+          if git diff --quiet timetable.json && [ -n "$(git ls-files timetable.json)" ]; then
+            echo "O'zgarish yo'q — commit qilinmadi."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add timetable.json
+          git commit -m "chore: update timetable.json"
+          git pull --rebase origin "${{ github.ref_name }}"
+          git push origin "${{ github.ref_name }}"
