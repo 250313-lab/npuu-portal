@@ -2,47 +2,96 @@ import http.cookiejar
 import json
 import os
 import re
+import socket
 import sys
+import time
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
-BASE_URL = "https://npuu.edupage.org"
+# Faqat IPv4 orqali ulanish (GitHub Actions runner'larida IPv6 ishlamagani uchun)
+_orig_getaddrinfo = socket.getaddrinfo
+
+
+def _ipv4_only(*args, **kwargs):
+    results = _orig_getaddrinfo(*args, **kwargs)
+    ipv4 = [r for r in results if r[0] == socket.AF_INET]
+    return ipv4 or results
+
+
+socket.getaddrinfo = _ipv4_only
+
+HOST = "npuu.edupage.org"
+BASE_URL = f"https://{HOST}"
 OUT_FILE = "timetable.json"
 TZ_TASHKENT = timezone(timedelta(hours=5))
+
+
+def _safe_int(val, default=0):
+    try:
+        return int(val)
+    except (TypeError, ValueError):
+        return default
 
 
 def make_opener():
     cj = http.cookiejar.CookieJar()
     opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cj))
     opener.addheaders = [
-        ("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"),
+        (
+            "User-Agent",
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+            "AppleWebKit/537.36 (KHTML, like Gecko) "
+            "Chrome/124.0.0.0 Safari/537.36",
+        ),
+        ("Accept", "text/html,application/json,*/*;q=0.8"),
+        ("Accept-Language", "en-US,en;q=0.9,ru;q=0.8,uz;q=0.7"),
         ("Referer", f"{BASE_URL}/timetable/"),
         ("Origin", BASE_URL),
     ]
     return opener
 
 
+def with_retry(fn, label, attempts=2, delay=3):
+    last_err = None
+    for i in range(1, attempts + 1):
+        try:
+            return fn()
+        except Exception as e:
+            last_err = e
+            print(f"[{label}] {i}/{attempts}-urinish xatosi: {type(e).__name__}: {e}", flush=True)
+            if i < attempts:
+                time.sleep(delay)
+    raise last_err
+
+
 def fetch_gsh(opener):
-    with opener.open(f"{BASE_URL}/timetable/", timeout=25) as resp:
-        html = resp.read().decode("utf-8", errors="ignore")
+    def _req():
+        with opener.open(f"{BASE_URL}/timetable/", timeout=20) as resp:
+            return resp.read().decode("utf-8", errors="ignore")
+
+    html = with_retry(_req, "fetch_gsh")
     m = re.search(r'gsechash["\']?\s*[:=]\s*["\']([0-9a-fA-F]+)["\']', html)
     return m.group(1) if m else "00000000"
 
 
 def rpc_post(opener, path, args, gsh):
     payload = json.dumps({"__args": args, "__gsh": gsh}).encode("utf-8")
-    req = urllib.request.Request(
-        f"{BASE_URL}{path}",
-        data=payload,
-        headers={"Content-Type": "application/json; charset=utf-8"},
-        method="POST",
-    )
-    with opener.open(req, timeout=30) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+
+    def _req():
+        req = urllib.request.Request(
+            f"{BASE_URL}{path}",
+            data=payload,
+            headers={"Content-Type": "application/json; charset=utf-8"},
+            method="POST",
+        )
+        with opener.open(req, timeout=25) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+
+    return with_retry(_req, path.split("?")[0])
 
 
 def get_academic_year(now):
-    # O'quv yili sentabrdan boshlanadi (2026-2027 -> 2026)
+    # O'quv yili avgust/sentabrdan boshlanadi (2026-2027 -> 2026)
     return now.year if now.month >= 8 else now.year - 1
 
 
@@ -53,8 +102,7 @@ def pick_latest_tt_num(viewer_res):
     tts = regular.get("timetables") or []
     visible = [t for t in tts if not t.get("hidden")]
     if visible:
-        # Eng so'nggi sanali yoki eng katta tt_num ni tanlash
-        visible.sort(key=lambda t: (t.get("datefrom") or "", int(t.get("tt_num") or 0)))
+        visible.sort(key=lambda t: (t.get("datefrom") or "", _safe_int(t.get("tt_num"), 0)))
         return str(visible[-1].get("tt_num") or default_num)
     return default_num
 
@@ -95,7 +143,6 @@ def parse_timetable(tt_num, raw):
             "end": p.get("endtime") or "",
         }
 
-    # Har bir guruh bo'yicha darslarni yig'ish
     result_groups = {}
     for cid, crow in classes.items():
         gname = (crow.get("short") or crow.get("name") or "").strip()
@@ -116,7 +163,7 @@ def parse_timetable(tt_num, raw):
 
         days_mask = str(card.get("days") or "")
         period_str = str(card.get("period") or "")
-        duration = int(lesson.get("durationperiods") or 1)
+        duration = _safe_int(lesson.get("durationperiods"), 1) or 1
 
         p_start = periods_by_num.get(period_str, {})
         end_key = str(int(period_str) + duration - 1) if period_str.isdigit() else period_str
@@ -134,7 +181,6 @@ def parse_timetable(tt_num, raw):
         ]
         r_names = [r for r in r_names if r]
 
-        # Podgruppa (agar butun sinf bo'lmasa)
         subgroups = []
         for gid in lesson.get("groupids") or []:
             grow = groups_tbl.get(str(gid))
@@ -162,15 +208,19 @@ def parse_timetable(tt_num, raw):
                 if bit == "1":
                     result_groups[gname]["days"][str(idx + 1)].append(dict(entry))
 
-    # Har bir kunni para tartibi bo'yicha saralash va guruhning haqiqiy para vaqtlarini chiqarish
     for gname, gdata in result_groups.items():
         used_periods = {}
         for d in gdata["days"]:
-            # Takrorlanishlarni tozalab saralash
             seen = set()
             unique = []
             for item in gdata["days"][d]:
-                key = (item["period"], item["subject"], item["room"], item.get("subgroup", ""))
+                key = (
+                    item["period"],
+                    item["subject"],
+                    item["teacher"],
+                    item["room"],
+                    item.get("subgroup", ""),
+                )
                 if key not in seen:
                     seen.add(key)
                     unique.append(item)
@@ -185,25 +235,34 @@ def parse_timetable(tt_num, raw):
 
 def main():
     now = datetime.now(TZ_TASHKENT)
+    print(f"1. DNS tekshirilmoqda: {HOST}...", flush=True)
+    ip = socket.gethostbyname(HOST)
+    print(f"   IPv4 manzil: {ip}", flush=True)
+
     opener = make_opener()
+    print("2. EduPage sahifasiga ulanilmoqda...", flush=True)
     gsh = fetch_gsh(opener)
+    print(f"   gsechash olindi ({len(gsh)} belgi)", flush=True)
 
     year = get_academic_year(now)
+    print(f"3. Faol jadval aniqlanmoqda (o'quv yili={year})...", flush=True)
     viewer = rpc_post(opener, "/timetable/server/ttviewer.js?__func=getTTViewerData", [None, year], gsh)
     tt_num = pick_latest_tt_num(viewer)
     if not tt_num:
         raise RuntimeError("Faol tt_num topilmadi! Viewer javobi: " + json.dumps(viewer)[:400])
+    print(f"   Topilgan tt_num: {tt_num}", flush=True)
 
+    print("4. Jadval ma'lumotlari yuklanmoqda...", flush=True)
     raw = rpc_post(opener, "/timetable/server/regulartt.js?__func=regularttGetData", [None, tt_num], gsh)
     groups = parse_timetable(tt_num, raw)
+    print(f"   Tahlil yakunlandi: {len(groups)} ta guruh", flush=True)
 
-    # Eski fayl bilan solishtirish — faqat haqiqiy o'zgarish bo'lsa yangilash
     if os.path.exists(OUT_FILE):
         try:
             with open(OUT_FILE, "r", encoding="utf-8") as f:
                 old = json.load(f)
             if old.get("tt_num") == tt_num and old.get("groups") == groups:
-                print(f"O'zgarish yo'q (tt_num={tt_num}, guruhlar={len(groups)}).")
+                print(f"O'zgarish yo'q (tt_num={tt_num}, guruhlar={len(groups)}).", flush=True)
                 return
         except Exception:
             pass
@@ -215,12 +274,12 @@ def main():
     }
     with open(OUT_FILE, "w", encoding="utf-8") as f:
         json.dump(output, f, ensure_ascii=False, separators=(",", ":"))
-    print(f"Yangilandi! tt_num={tt_num}, guruhlar={len(groups)}")
+    print(f"Yangilandi! tt_num={tt_num}, guruhlar={len(groups)}", flush=True)
 
 
 if __name__ == "__main__":
     try:
         main()
     except Exception as e:
-        print(f"XATOLIK: {e}", file=sys.stderr)
+        print(f"XATOLIK: {type(e).__name__}: {e}", file=sys.stderr, flush=True)
         sys.exit(1)
