@@ -402,16 +402,16 @@ body.chess-on .profile-header,body.chess-on .today-widget{display:none!important
     📅 <span data-i18n="today_schedule">Bugungi dars jadvalim</span>
     <span class="today-day-badge" id="today-day-badge">Dushanba</span>
   </div>
-  <a class="today-schedule-btn" id="today-schedule-link" href="#" target="_blank" onclick="openGroupEdupage(event)">
+  <button type="button" class="today-schedule-btn" id="today-schedule-link" onclick="switchView('timetable')">
     <span style="font-size:20px">🗓️</span>
-    <div>
+    <div style="text-align:left">
       <div style="font-weight:700;font-size:13.5px" id="today-group-text">Guruhim: —</div>
-      <div style="font-size:11.5px;color:var(--muted);margin-top:1px" data-i18n="click_to_view">EduPage Jadvallarini ochish uchun bosing</div>
+      <div style="font-size:11.5px;color:var(--muted);margin-top:1px" data-i18n="click_to_view">Dars jadvalini ko'rish uchun bosing</div>
     </div>
     <span style="margin-left:auto;color:var(--accent2);font-size:18px">→</span>
-  </a>
+  </button>
 </div>
-
+  
 <!-- ===== VIEW: TIMETABLE ===== -->
 <div id="view-timetable" class="view-section active">
   <div id="para-live"></div>
@@ -907,7 +907,7 @@ const I18N = {
     alert_name: "Ism va familiyangizni kiriting!",
     alert_fields: "Barcha ta'lim ma'lumotlarini va guruhni tanlang!",
     welcome_user: "Xush kelibsiz",
-    days: ["Dushanba", "Seshanba", "Chorshanba", "Payshanba", "Juma", "Shanba"],
+    days: ["Dushanba", "Seshanba", "Chorshanba", "Payshanba", "Juma", "Shanba", "Yakshanba"],
     cx_opp_found: "🎉 Raqib topildi!",
     cx_opp_found_desc_short: "Ushbu raqib bilan o'ynaysizmi?",
     cx_accept_match: "✅ Qabul qilish",
@@ -1048,7 +1048,7 @@ const I18N = {
     alert_name: "Введите ваше имя и фамилию!",
     alert_fields: "Выберите все учебные данные и группу!",
     welcome_user: "Добро пожаловать",
-    days: ["Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота"],
+    days: ["Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота", "Воскресенье"],
     cx_opp_found: "🎉 Соперник найден!",
     cx_opp_found_desc_short: "Играть с этим соперником?",
     cx_accept_match: "✅ Принять",
@@ -1189,7 +1189,7 @@ const I18N = {
     alert_name: "Please enter your full name!",
     alert_fields: "Please select all academic details and group!",
     welcome_user: "Welcome",
-    days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
     cx_opp_found: "🎉 Opponent Found!",
     cx_opp_found_desc_short: "Play against this opponent?",
     cx_accept_match: "✅ Accept",
@@ -1785,7 +1785,7 @@ function applyProfile() {
   
   document.getElementById('onboarding-overlay').style.display = 'none';
   document.getElementById('profile-header').style.display = 'flex';
-  document.getElementById('today-widget').style.display = 'block';
+  document.getElementById('today-widget').style.display = 'none';
   document.getElementById('main-topbar').style.display = 'flex';
   document.getElementById('main-nav').style.display = 'flex';
 
@@ -1935,6 +1935,11 @@ function switchView(viewId) {
   const nav = document.getElementById('nav-' + viewId);
   if (nav) nav.classList.add('active');
 
+  const tw = document.getElementById('today-widget');
+  if (tw && userProfile) {
+    tw.style.display = (viewId === 'timetable') ? 'none' : 'block';
+  }
+
   if (viewId === 'timetable') paraStart(); else paraStop();
   if (viewId === 'profs') profOnOpen();
   document.body.classList.toggle('chess-on', viewId === 'chess');
@@ -1942,45 +1947,169 @@ function switchView(viewId) {
 }
 
 // ===== TIMETABLE MODULE =====
+// ===== TIMETABLE MODULE =====
+let selectedTimetableNum = null;
+let selectedWeekKey = null;
+
 const TT_EXTRA_UI = {
   uz: {
     loading: "Jadval yuklanmoqda...",
-    noLessonsDay: "Bu kunda darslar yo'q",
-    noLessonsSub: "Dam olish yoki mustaqil tayyorlanish kuni.",
+    weekendTitle: "Dam olish kuni — bugun dars yo'q",
+    freeDayTitle: "Bu kunda dars jadvali bo'yicha darslar yo'q",
+    restNoteLabel: "📌 Eslatma:",
+    restNoteWeekend: "Bugun dam olish kuni. Darslar o'tkazilmaydi.",
+    restNoteWeekday: "Guruhingiz jadvalida bu kun bo'sh (mustaqil tayyorlanish kuni).",
     updated: "Yangilangan",
     periodWord: "-para",
     typeLecture: "Ma'ruza",
     typePractice: "Amaliyot",
     typeLab: "Lab / PC",
     typeLesson: "Dars",
-    roomLabel: "Xona"
+    roomLabel: "Xona",
+    newTimetable: "🆕 Yangi jadval",
+    oldTimetable: "📂 Eski jadval",
+    weekPrefix: "-hafta",
+    quotes: [
+      "Maroqli dam oling, lekin o'qishni ham esdan chiqarmang — ertangi darslar uchun 20 daqiqa takrorlash katta natija beradi!",
+      "Yaxshi hordiq — unumli o'qishning kaliti. Bugun kuch to'plang va kelayotgan haftaga tetik holda kiring!",
+      "Dam olish kunidan oqilona foydalaning: miyangizga hordiq bering, konspektlaringizni bir ko'zdan kechiring va maqsadlaringiz sari olg'a intiling!",
+      "Bugun dars yo'q, ammo o'z ustingizda ishlash uchun ajoyib imkoniyat. Ham maroqli dam oling, ham bilimingizni mustahkamlang!"
+    ]
   },
   ru: {
     loading: "Загрузка расписания...",
-    noLessonsDay: "В этот день занятий нет",
-    noLessonsSub: "Свободный день или самостоятельная работа.",
+    weekendTitle: "Выходной день — сегодня занятий нет",
+    freeDayTitle: "В этот день занятий по расписанию нет",
+    restNoteLabel: "📌 Примечание:",
+    restNoteWeekend: "Сегодня выходной день. Занятия не проводятся.",
+    restNoteWeekday: "По расписанию вашей группы этот день свободен от пар (день самостоятельной подготовки).",
     updated: "Обновлено",
     periodWord: "-я пара",
     typeLecture: "Лекция",
     typePractice: "Практика",
     typeLab: "Лаб / ПК",
     typeLesson: "Занятие",
-    roomLabel: "Аудитория"
+    roomLabel: "Аудитория",
+    newTimetable: "🆕 Новое расписание",
+    oldTimetable: "📂 Старое расписание",
+    weekPrefix: "-я неделя",
+    quotes: [
+      "Отдохните с удовольствием, но не забывайте об учёбе — 20 минут повторения сегодня сделают завтрашние пары легче!",
+      "Хороший отдых — залог продуктивной учёбы. Наберитесь сил и встретьте новую неделю с энергией!",
+      "Используйте свободный день с пользой: восстановите силы, просмотрите конспекты и двигайтесь к своим целям!",
+      "Сегодня занятий нет — отличное время, чтобы хорошо отдохнуть и немного закрепить пройденный материал!"
+    ]
   },
   en: {
     loading: "Loading timetable...",
-    noLessonsDay: "No classes on this day",
-    noLessonsSub: "Free day or self-study day.",
+    weekendTitle: "Rest day — no classes today",
+    freeDayTitle: "No scheduled classes on this day",
+    restNoteLabel: "📌 Note:",
+    restNoteWeekend: "Today is a rest day. No classes are scheduled.",
+    restNoteWeekday: "Your group has no classes on this day (self-study & review day).",
     updated: "Updated",
     periodWord: " Period",
     typeLecture: "Lecture",
     typePractice: "Tutorial",
     typeLab: "Lab / PC",
     typeLesson: "Class",
-    roomLabel: "Room"
+    roomLabel: "Room",
+    newTimetable: "🆕 New timetable",
+    oldTimetable: "📂 Old timetable",
+    weekPrefix: " Week",
+    quotes: [
+      "Enjoy a refreshing rest, while keeping your studies in mind — even a 20-minute review keeps you ahead!",
+      "Good rest fuels great learning. Recharge your energy today so you're ready for the upcoming classes!",
+      "Make the most of your day off: relax your mind, organize your notes, and stay focused on your goals!",
+      "No classes today — the perfect balance of well-deserved rest and light self-study!"
+    ]
   }
 };
 function ttExtraUI() { return TT_EXTRA_UI[currentLang] || TT_EXTRA_UI.uz; }
+
+function computeAutoWeekKey(ttObj) {
+  if (!ttObj) return "1";
+  const numWeeks = Number(ttObj.num_weeks || 1);
+  if (numWeeks <= 1) return "1";
+  const df = String(ttObj.datefrom || "").trim().slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(df)) {
+    return String(ttObj.active_week || 1);
+  }
+  const d0 = new Date(df + "T00:00:00Z");
+  const dow = (d0.getUTCDay() + 6) % 7; // Mon=0..Sun=6
+  const baseMondayMs = d0.getTime() - dow * 86400000;
+  const todayStr = tashkentToday();
+  const todayMs = Date.parse(todayStr + "T00:00:00Z");
+  if (isNaN(todayMs) || todayMs < baseMondayMs) return "1";
+  // Yakshanba kuni avtomatik keyingi hafta (2-qator) ko'rsatiladi
+  const weekOffset = Math.floor(((todayMs + 86400000) - baseMondayMs) / (7 * 86400000));
+  return String((weekOffset % numWeeks) + 1);
+}
+
+function getActiveTimetableContext() {
+  if (!timetableData) return null;
+  const versions = timetableData.versions || null;
+  const ttList = Array.isArray(timetableData.timetables) ? timetableData.timetables : [];
+  let activeVerNum = selectedTimetableNum || String(timetableData.tt_num || "");
+  if (versions && (!activeVerNum || !versions[activeVerNum])) {
+    activeVerNum = String(timetableData.tt_num || Object.keys(versions)[0] || "");
+  }
+  const ttObj = (versions && activeVerNum && versions[activeVerNum]) ? versions[activeVerNum] : timetableData;
+  const numWeeks = Number(ttObj.num_weeks || 1);
+  const autoWk = computeAutoWeekKey(ttObj);
+  let activeWk = selectedWeekKey;
+  if (!activeWk || Number(activeWk) < 1 || Number(activeWk) > numWeeks) {
+    activeWk = autoWk;
+  }
+  const weeksMap = ttObj.weeks || null;
+  const weekEntry = (weeksMap && weeksMap[activeWk]) ? weeksMap[activeWk] : null;
+  const groups = (weekEntry && weekEntry.groups) ? weekEntry.groups : (ttObj.groups || {});
+  return {
+    ttNum: activeVerNum || String(ttObj.tt_num || timetableData.tt_num || ""),
+    ttObj,
+    ttList,
+    numWeeks,
+    activeWeek: activeWk,
+    weekEntry,
+    weeksMap,
+    groups
+  };
+}
+
+function findTimetableGroup(groupName) {
+  const ctx = getActiveTimetableContext();
+  if (!groupName || !ctx || !ctx.groups) return null;
+  const groups = ctx.groups;
+  if (groups[groupName]) return { key: groupName, data: groups[groupName], ttNum: ctx.ttNum };
+  const clean = groupName.trim().toUpperCase();
+  for (const [k, v] of Object.entries(groups)) {
+    if (k.toUpperCase() === clean) return { key: k, data: v, ttNum: ctx.ttNum };
+  }
+  for (const [k, v] of Object.entries(groups)) {
+    if (k.toUpperCase() === clean + 'RUS') return { key: k, data: v, ttNum: ctx.ttNum };
+  }
+  if (clean === 'FG4-26RUS') {
+    for (const [k, v] of Object.entries(groups)) {
+      if (k.toUpperCase() === 'FG3-26RUS') return { key: k, data: v, ttNum: ctx.ttNum };
+    }
+  }
+  return null;
+}
+
+function getEdupageUrlForGroup(groupName) {
+  if (!groupName) return EDUPAGE_BASE_URL;
+  const found = findTimetableGroup(groupName);
+  const ctx = getActiveTimetableContext();
+  const ttNum = (found && found.ttNum) || (ctx && ctx.ttNum) || (timetableData && timetableData.tt_num);
+  if (found && found.data && found.data.edupage_id && ttNum) {
+    return `https://npuu.edupage.org/timetable/view.php?num=${encodeURIComponent(ttNum)}&class=${encodeURIComponent(found.data.edupage_id)}`;
+  }
+  const clean = groupName.trim().toUpperCase();
+  for (const [g, url] of Object.entries(GROUP_EDUPAGE_URLS)) {
+    if (g.toUpperCase() === clean) return url;
+  }
+  return EDUPAGE_BASE_URL;
+}
 
 function syncGroupPeriods(groupName) {
   const found = findTimetableGroup(groupName);
@@ -1996,56 +2125,13 @@ function syncGroupPeriods(groupName) {
   }
 }
 
-async function loadTimetableData() {
-  if (timetableLoading) return;
-  timetableLoading = true;
-
-  try {
-    const cached = localStorage.getItem(LS_TIMETABLE_CACHE);
-    if (cached && !timetableData) {
-      const parsed = JSON.parse(cached);
-      if (parsed && parsed.groups) {
-        timetableData = parsed;
-        if (userProfile && userProfile.group) {
-          syncGroupPeriods(userProfile.group);
-          const linkBtn = document.getElementById('today-schedule-link');
-          if (linkBtn) linkBtn.href = getEdupageUrlForGroup(userProfile.group);
-          initTimetable(currentSelectedDayIdx || undefined);
-        }
-      }
-    }
-  } catch (e) {}
-
-  try {
-    const res = await fetch(`${TIMETABLE_JSON_URL}?t=${Date.now()}`, { cache: 'no-cache' });
-    if (res.ok) {
-      const data = await res.json();
-      if (data && data.groups) {
-        timetableData = data;
-        try { localStorage.setItem(LS_TIMETABLE_CACHE, JSON.stringify(data)); } catch (e) {}
-      }
-    }
-  } catch (e) {
-    console.warn('timetable.json fetch error:', e);
-  } finally {
-    timetableLoading = false;
-    timetableLoaded = true;
-    if (userProfile && userProfile.group) {
-      syncGroupPeriods(userProfile.group);
-      const linkBtn = document.getElementById('today-schedule-link');
-      if (linkBtn) linkBtn.href = getEdupageUrlForGroup(userProfile.group);
-      initTimetable(currentSelectedDayIdx || undefined);
-    }
-  }
-}
-
 function getScheduleForGroup(groupName, dayIdx) {
+  if (dayIdx === 7) return []; // Yakshanba — dam olish kuni
   const found = findTimetableGroup(groupName);
   if (!found || !found.data || !found.data.days) return null;
   const list = found.data.days[String(dayIdx)];
   if (!Array.isArray(list)) return [];
   const sorted = list.slice().sort((a, b) => (a.period || 0) - (b.period || 0) || String(a.start || '').localeCompare(String(b.start || '')));
-  // Bir xil para, fan va o'qituvchining bir nechta xonalarini bitta kartochkaga birlashtiramiz
   const merged = [];
   const keyMap = new Map();
   for (const item of sorted) {
@@ -2061,22 +2147,6 @@ function getScheduleForGroup(groupName, dayIdx) {
     }
   }
   return merged.map(m => Object.assign({}, m, { room: m._rooms.join(', ') }));
-}
-
-function detectLessonType(lesson) {
-  const subj = String(lesson.subject || '');
-  const room = String(lesson.room || '');
-  const u = ttExtraUI();
-  if (/(?:^|[-\s])lab/i.test(subj) || /(_PC|Lab)/i.test(room)) {
-    return { cls: 'lab', label: u.typeLab };
-  }
-  if (/(?:[-\s])T/i.test(subj)) {
-    return { cls: 'practice', label: u.typePractice };
-  }
-  if (/(?:[-\s])L/i.test(subj) || /_L/i.test(room)) {
-    return { cls: 'lecture', label: u.typeLecture };
-  }
-  return { cls: 'lecture', label: u.typeLesson };
 }
 
 let currentSelectedDay = "";
@@ -2096,17 +2166,17 @@ function initTimetable(targetDay) {
 
   syncGroupPeriods(userProfile.group);
 
-  const daysOfWeek = dict.days;
+  const daysOfWeek = dict.days; // 7 kun: Dushanba .. Yakshanba
   let dayIdx = 0;
-  if (typeof targetDay === 'number' && targetDay >= 1 && targetDay <= 6) {
+  if (typeof targetDay === 'number' && targetDay >= 1 && targetDay <= 7) {
     dayIdx = targetDay;
   } else if (typeof targetDay === 'string' && daysOfWeek.includes(targetDay)) {
     dayIdx = daysOfWeek.indexOf(targetDay) + 1;
-  } else if (currentSelectedDayIdx >= 1 && currentSelectedDayIdx <= 6) {
+  } else if (currentSelectedDayIdx >= 1 && currentSelectedDayIdx <= 7) {
     dayIdx = currentSelectedDayIdx;
   } else {
-    const dIdx = tashkentNow().wd;
-    dayIdx = (dIdx >= 1 && dIdx <= 6) ? dIdx : 1;
+    const wd = tashkentNow().wd; // 0=Yakshanba, 1..6=Du..Sha
+    dayIdx = wd === 0 ? 7 : wd;
   }
   currentSelectedDayIdx = dayIdx;
   currentSelectedDay = daysOfWeek[dayIdx - 1];
@@ -2114,25 +2184,78 @@ function initTimetable(targetDay) {
   const dayBadge = document.getElementById('today-day-badge');
   if (dayBadge) dayBadge.textContent = currentSelectedDay;
 
+  const ctx = getActiveTimetableContext();
   const edupageUrl = getEdupageUrlForGroup(userProfile.group);
   const schoolName = getSchoolName(userProfile.schoolKey, currentLang);
+  const activeWeekLabel = (ctx && ctx.weekEntry && ctx.weekEntry.label) ? ` • 📆 ${ctx.weekEntry.label}` : '';
   const updatedText = (timetableData && timetableData.updated_at)
-    ? `<div style="font-size:11px;color:var(--muted);margin-top:3px;">🔄 ${pEsc(ex.updated)}: ${pEsc(timetableData.updated_at)}</div>`
+    ? `<div style="font-size:11px;color:var(--muted);margin-top:3px;">🔄 ${pEsc(ex.updated)}: ${pEsc(timetableData.updated_at)}${pEsc(activeWeekLabel)}</div>`
     : '';
 
+  // Bitta umumiy birlashtirilgan kartochka ("My group schedule" + "Guruh dars jadvali" + bitta havola)
   const headerCard = document.createElement('div');
   headerCard.className = 'card';
   headerCard.style.borderLeft = '4px solid var(--accent)';
   headerCard.innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-      <div>
-        <div style="font-size:15px;font-weight:800;color:var(--text);">${pEsc(userProfile.group)} ${dict.group_schedule_title}</div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;">
+      <div style="min-width:0;flex:1;">
+        <div style="font-size:10.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--accent3);margin-bottom:3px;">📅 ${pEsc(dict.today_schedule)} • ${pEsc(currentSelectedDay)}</div>
+        <div style="font-size:15.5px;font-weight:800;color:var(--text);">🗓️ ${pEsc(userProfile.group)} ${pEsc(dict.group_schedule_title)}</div>
         <div style="font-size:12px;color:var(--muted);margin-top:2px;">🏛️ ${pEsc(schoolName)} • ${pEsc(courseLabel(userProfile.course))}</div>
         ${updatedText}
       </div>
-      <a href="${edupageUrl}" target="_blank" class="ctrl-btn" style="background:var(--accent);color:#fff;border:none;text-decoration:none;padding:8px 12px;display:inline-flex;align-items:center;gap:4px;font-weight:700;">${dict.open_edupage} ➔</a>
+      <a href="${edupageUrl}" target="_blank" class="ctrl-btn" style="background:var(--accent);color:#fff;border:none;text-decoration:none;padding:8px 12px;display:inline-flex;align-items:center;gap:4px;font-weight:700;flex-shrink:0;">${dict.open_edupage} ➔</a>
     </div>
   `;
+
+  // Yangi / Eski jadval tanlovi (agar EduPage'da bir nechta jadval mavjud bo'lsa)
+  if (ctx && ctx.ttList && ctx.ttList.length > 1) {
+    const verRow = document.createElement('div');
+    verRow.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px dashed var(--border);';
+    ctx.ttList.forEach((meta, i) => {
+      const tnum = String(meta.tt_num);
+      const active = tnum === String(ctx.ttNum);
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = `day-btn ${active ? 'active' : ''}`;
+      b.style.padding = '6px 11px';
+      b.style.fontSize = '11.5px';
+      const baseLbl = i === 0 ? ex.newTimetable : ex.oldTimetable;
+      const dtHint = (meta.datefrom && meta.datefrom.length >= 10) ? ` (${meta.datefrom.slice(8, 10)}.${meta.datefrom.slice(5, 7)})` : '';
+      b.textContent = baseLbl + dtHint;
+      b.onclick = () => {
+        selectedTimetableNum = tnum;
+        selectedWeekKey = null;
+        initTimetable(currentSelectedDayIdx);
+      };
+      verRow.appendChild(b);
+    });
+    headerCard.appendChild(verRow);
+  }
+
+  // 2 haftalik jadval bo'lsa (1-hafta / 2-hafta) tanlash tugmalari; 1 haftalik bo'lsa yashirin bo'ladi
+  if (ctx && ctx.numWeeks > 1 && ctx.weeksMap) {
+    const wkRow = document.createElement('div');
+    wkRow.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;';
+    for (let w = 1; w <= ctx.numWeeks; w++) {
+      const ws = String(w);
+      const active = ws === String(ctx.activeWeek);
+      const wlbl = (ctx.weeksMap[ws] && ctx.weeksMap[ws].label) ? ctx.weeksMap[ws].label : `${w}${ex.weekPrefix}`;
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = `day-btn ${active ? 'active' : ''}`;
+      b.style.padding = '6px 11px';
+      b.style.fontSize = '11.5px';
+      b.textContent = `📆 ${w}${ex.weekPrefix} (${wlbl})`;
+      b.onclick = () => {
+        selectedWeekKey = ws;
+        initTimetable(currentSelectedDayIdx);
+      };
+      wkRow.appendChild(b);
+    }
+    headerCard.appendChild(wkRow);
+  }
+
   container.appendChild(headerCard);
 
   const daySelector = document.createElement('div');
@@ -2148,7 +2271,7 @@ function initTimetable(targetDay) {
       if (dayBadge) dayBadge.textContent = d;
       document.querySelectorAll('.day-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      renderLessons(userProfile.group, num, lessonsListContainer);
+      initTimetable(num);
     };
     daySelector.appendChild(btn);
   });
@@ -2191,12 +2314,21 @@ function renderLessons(group, dayIdx, container) {
     return;
   }
 
+  // Shanba, Yakshanba va haftaning boshqa darsi yo'q kunlari uchun yagona eslatma + motivatsion jumla
   if (lessons.length === 0) {
+    const isWeekend = (dayIdx === 6 || dayIdx === 7);
+    const titleText = isWeekend ? ex.weekendTitle : ex.freeDayTitle;
+    const noteText = isWeekend ? ex.restNoteWeekend : ex.restNoteWeekday;
+    const quoteIdx = (dayIdx + Number(tashkentToday().slice(-2) || 0)) % ex.quotes.length;
+    const quoteText = ex.quotes[quoteIdx];
     container.innerHTML = `
-      <div class="card" style="text-align:center;padding:28px 16px;color:var(--muted);">
-        <div style="font-size:34px;margin-bottom:8px;">🎉</div>
-        <div style="font-weight:700;font-size:14.5px;color:var(--text);margin-bottom:6px;">${pEsc(ex.noLessonsDay)}</div>
-        <p style="font-size:12.5px;color:var(--muted);">${pEsc(ex.noLessonsSub)}</p>
+      <div class="card" style="text-align:center;padding:26px 18px;border-left:4px solid var(--green);">
+        <div style="font-size:36px;margin-bottom:8px;">${isWeekend ? '🌿' : '📚'}</div>
+        <div style="font-weight:800;font-size:15px;color:var(--text);margin-bottom:8px;">${pEsc(titleText)}</div>
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:10px 12px;font-size:12.5px;color:var(--text);margin-bottom:10px;text-align:left;line-height:1.45;">
+          <strong>${pEsc(ex.restNoteLabel)}</strong> ${pEsc(noteText)}
+        </div>
+        <p style="font-size:12.5px;color:var(--accent3);font-weight:600;line-height:1.5;">✨ “${pEsc(quoteText)}”</p>
       </div>
     `;
     return;
@@ -2230,7 +2362,7 @@ function renderLessons(group, dayIdx, container) {
     container.appendChild(card);
   });
 }
-
+  
 const PROF_UI = {
   uz: {
     all: "Hammasi",
@@ -2662,7 +2794,102 @@ function profMailto(p) {
   ].join('\r\n');
   return 'mailto:' + p.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
 }
+function profEmailDraft(p) {
+  const pr = userProfile || {};
+  const name = (pr.name || '').trim() || '[Your name]';
+  const sid = (pr.sid || '').trim();
+  const group = (pr.group || '').trim() || '[Group]';
+  const surname = p.name.trim().split(/\s+/).slice(-1)[0];
+  const subject = `[${group}] — Course name: `;
+  const body = [
+    `Dear Prof. ${surname},`,
+    '',
+    `I hope you are well. My name is ${name}${sid ? ', Student ID: ' + sid : ''}, Group: ${group}.`,
+    '',
+    'I am writing regarding the following:',
+    '[write your question here]',
+    '',
+    'Thank you for your time.',
+    '',
+    'Best regards,',
+    name,
+    group + (sid ? ' · ID ' + sid : '')
+  ].join('\n');
+  return { to: p.email, subject, body };
+}
 
+function profOpenWriteSheet(email) {
+  const p = PROFS.find(x => x.email === email);
+  if (!p) return;
+  const draft = profEmailDraft(p);
+  const mailtoUrl = 'mailto:' + draft.to + '?subject=' + encodeURIComponent(draft.subject) + '&body=' + encodeURIComponent(draft.body.replace(/\n/g, '\r\n'));
+  const gmailUrl = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(draft.to) + '&su=' + encodeURIComponent(draft.subject) + '&body=' + encodeURIComponent(draft.body);
+
+  // Avval qurilmadagi pochta ilovasini ochishga urinamiz
+  try {
+    const a = document.createElement('a');
+    a.href = mailtoUrl;
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  } catch (e) {}
+
+  // Telegram WebView/Desktop mailto'ni bloklasa ham foydalanuvchi darhol yozishi uchun tayyor oyna
+  const labels = {
+    uz: { title: "✉️ Professorga xat yozish", to: "Kimga:", subj: "Mavzu:", body: "Xat matni:", gmail: "📨 Gmail'da ochish", app: "✉️ Pochta ilovasi", copyAll: "📋 Tayyor matnni nusxalash", close: "Yopish" },
+    ru: { title: "✉️ Написать профессору", to: "Кому:", subj: "Тема:", body: "Текст письма:", gmail: "📨 Открыть в Gmail", app: "✉️ Почтовое приложение", copyAll: "📋 Скопировать текст", close: "Закрыть" },
+    en: { title: "✉️ Write to Professor", to: "To:", subj: "Subject:", body: "Message:", gmail: "📨 Open in Gmail", app: "✉️ Mail App", copyAll: "📋 Copy Full Email", close: "Close" }
+  }[currentLang] || { title: "✉️ Professorga xat yozish", to: "Kimga:", subj: "Mavzu:", body: "Xat matni:", gmail: "📨 Gmail'da ochish", app: "✉️ Pochta ilovasi", copyAll: "📋 Tayyor matnni nusxalash", close: "Yopish" };
+
+  let ov = document.getElementById('prof-write-modal');
+  if (!ov) {
+    ov = document.createElement('div');
+    ov.id = 'prof-write-modal';
+    ov.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:9500;display:flex;align-items:center;justify-content:center;padding:16px;';
+    ov.onclick = (e) => { if (e.target === ov) ov.style.display = 'none'; };
+    document.body.appendChild(ov);
+  }
+  ov.innerHTML = `
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px;width:100%;max-width:420px;box-shadow:var(--card-shadow);color:var(--text);">
+      <div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:800;margin-bottom:10px;">${pEsc(labels.title)}</div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:4px;">${pEsc(labels.to)} <strong style="color:var(--accent3);">${pEsc(draft.to)}</strong></div>
+      <div style="font-size:11.5px;color:var(--muted);margin:8px 0 4px;">${pEsc(labels.subj)}</div>
+      <input id="pw-subj" type="text" class="onboard-input" style="padding:8px 10px;font-size:12.5px;" value="${pEsc(draft.subject)}">
+      <div style="font-size:11.5px;color:var(--muted);margin:8px 0 4px;">${pEsc(labels.body)}</div>
+      <textarea id="pw-body" rows="6" class="onboard-input" style="padding:8px 10px;font-size:12px;resize:vertical;">${pEsc(draft.body)}</textarea>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;">
+        <button type="button" id="pw-open-gmail" class="onboard-btn" style="margin-top:0;padding:11px;">${pEsc(labels.gmail)}</button>
+        <div style="display:flex;gap:8px;">
+          <button type="button" id="pw-open-app" class="ctrl-btn" style="flex:1;padding:10px;">${pEsc(labels.app)}</button>
+          <button type="button" id="pw-copy-all" class="ctrl-btn" style="flex:1;padding:10px;">${pEsc(labels.copyAll)}</button>
+        </div>
+        <button type="button" id="pw-close" class="ctrl-btn" style="padding:9px;opacity:.8;">${pEsc(labels.close)}</button>
+      </div>
+    </div>
+  `;
+  ov.style.display = 'flex';
+
+  document.getElementById('pw-open-gmail').onclick = () => {
+    const s = document.getElementById('pw-subj').value;
+    const b = document.getElementById('pw-body').value;
+    const url = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(draft.to) + '&su=' + encodeURIComponent(s) + '&body=' + encodeURIComponent(b);
+    if (tg && tg.openLink) tg.openLink(url);
+    else window.open(url, '_blank');
+  };
+  document.getElementById('pw-open-app').onclick = () => {
+    const s = document.getElementById('pw-subj').value;
+    const b = document.getElementById('pw-body').value;
+    window.location.href = 'mailto:' + draft.to + '?subject=' + encodeURIComponent(s) + '&body=' + encodeURIComponent(b.replace(/\n/g, '\r\n'));
+  };
+  document.getElementById('pw-copy-all').onclick = (e) => {
+    const s = document.getElementById('pw-subj').value;
+    const b = document.getElementById('pw-body').value;
+    profCopy(`To: ${draft.to}\nSubject: ${s}\n\n${b}`, e.currentTarget);
+  };
+  document.getElementById('pw-close').onclick = () => { ov.style.display = 'none'; };
+}
+  
 function profCardHTML(p, q) {
   const u = profUI();
   const dict = I18N[currentLang] || I18N.uz;
@@ -2704,8 +2931,8 @@ function profCardHTML(p, q) {
     ${head}
     <details class="pc-more"${open}><summary>${summary}</summary>${inner}</details>
     <div class="pc-contact">
-      <a class="pc-mail" href="${pEsc(profMailto(p))}">📧 ${pEsc(p.email)}</a>
-      <a class="copy-email-btn" href="${pEsc(profMailto(p))}">${pEsc(u.write)}</a>
+      <a class="pc-mail" href="${pEsc(profMailto(p))}" data-write="${pEsc(p.email)}">📧 ${pEsc(p.email)}</a>
+      <button type="button" class="copy-email-btn" data-write="${pEsc(p.email)}">${pEsc(u.write)}</button>
       <button type="button" class="copy-email-btn" data-copy="${pEsc(p.email)}">${pEsc(dict.copy)}</button>
       ${ids ? `<span class="pc-ids">${ids}</span>` : ''}
     </div>
@@ -2752,6 +2979,12 @@ function profEnsureUI() {
   const boards = document.getElementById('prof-boards');
   if (!list || !chips || !boards) return;
   list.addEventListener('click', e => {
+    const w = e.target.closest('[data-write]');
+    if (w) {
+      e.preventDefault();
+      profOpenWriteSheet(w.getAttribute('data-write'));
+      return;
+    }
     const b = e.target.closest('[data-copy]');
     if (b) profCopy(b.getAttribute('data-copy'), b);
   });
