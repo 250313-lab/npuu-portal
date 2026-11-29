@@ -3869,20 +3869,73 @@ function cxEndCpu() {
 function cxShowEndCpu(t, x) {
   cxOpenModal(t, x, [{label: cxT('cx_replay'), fn: cxStartCpu}, {label: cxT('cx_menu'), alt: true, fn: cxToMenu}]);
 }
+ function detectLessonType(lesson) {
+  const ex = ttExtraUI();
+  const rawType = String(lesson.type || '').toLowerCase();
+  const subj = String(lesson.subject || '').toLowerCase();
+  const room = String(lesson.room || '').toLowerCase();
+  const all = `${rawType} ${subj} ${room}`;
 
+  if (/lab|pc|kompyuter|компьют|лаб/.test(all)) {
+    return { cls: 'lab', label: lesson.type || ex.typeLab };
+  }
+  if (/ma'ruza|maruza|lecture|лекц/.test(all)) {
+    return { cls: 'lecture', label: lesson.type || ex.typeLecture };
+  }
+  if (/amaliy|seminar|practice|tutorial|практ|семинар/.test(all)) {
+    return { cls: 'practice', label: lesson.type || ex.typePractice };
+  }
+  return { cls: '', label: lesson.type || ex.typeLesson };
+}
+
+async function loadTimetableData() {
+  if (timetableLoading) return;
+  timetableLoading = true;
+
+  try {
+    const cached = localStorage.getItem(LS_TIMETABLE_CACHE);
+    if (cached && !timetableData) {
+      timetableData = JSON.parse(cached);
+      timetableLoaded = true;
+      if (userProfile && userProfile.group) initTimetable();
+    }
+  } catch (e) {}
+
+  try {
+    const res = await fetch(`${TIMETABLE_JSON_URL}?v=${Date.now()}`, { cache: 'no-store' });
+    if (res.ok) {
+      const data = await res.json();
+      if (data && typeof data === 'object') {
+        timetableData = data;
+        try { localStorage.setItem(LS_TIMETABLE_CACHE, JSON.stringify(data)); } catch (e) {}
+      }
+    }
+  } catch (err) {
+    console.warn('Timetable fetch error:', err);
+  } finally {
+    timetableLoading = false;
+    timetableLoaded = true;
+    if (userProfile && userProfile.group) {
+      initTimetable();
+    }
+  }
+} 
+  
 // ===== INITIALIZATION =====
 window.addEventListener('DOMContentLoaded', async () => {
-  // Shaxmat serveri (Render bepul tarifi) uxlab qolgan bo'lsa, foydalanuvchi portalda yurgan paytda uyg'otib qo'yamiz
   try { if (typeof CHESS_SERVER_URL === 'string' && CHESS_SERVER_URL) fetch(CHESS_SERVER_URL + '/health', {mode: 'no-cors'}).catch(() => {}); } catch (e) {}
-  fetchStudentCsvData();
-  loadTimetableData();
+
   const savedLang = localStorage.getItem(LS_LANG) || 'uz';
   const savedTheme = localStorage.getItem(LS_THEME) !== 'light';
   applyTheme(savedTheme);
   applySoundState(isSoundOn);
 
   loadProfile();
-  setLanguage(savedLang);
+  if (!userProfile || !userProfile.name) {
+    await loadProfileFromSheets();
+  }
+
+  setLanguage((userProfile && userProfile.lang) || savedLang);
   paraStart();
 
   if (userProfile && userProfile.name) {
@@ -3891,6 +3944,9 @@ window.addEventListener('DOMContentLoaded', async () => {
   } else {
     document.getElementById('onboarding-overlay').style.display = 'flex';
   }
+
+  fetchStudentCsvData();
+  loadTimetableData();
 });
 </script>
 </body>
