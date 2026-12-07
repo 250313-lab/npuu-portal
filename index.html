@@ -261,7 +261,7 @@ body.chess-on .profile-header,body.chess-on .today-widget{display:none!important
 .cx-big.cx-learn-btn{background:linear-gradient(135deg,#059669,#10b981);color:#fff}
 .cx-big.cx-review-btn{background:linear-gradient(135deg,#2563eb,#06b6d4);color:#fff}
 .cx-seg{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
-.cx-seg button{flex:1;min-width:64px;padding:10px 6px;border:1px solid var(--border);border-radius:11px;background:var(--surface2);color:var(--text);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:all .18s}
+.cx-seg button{flex:1;min-width:56px;padding:9px 6px;border:1px solid var(--border);border-radius:11px;background:var(--surface2);color:var(--text);font-family:inherit;font-size:12.5px;font-weight:600;cursor:pointer;transition:all .18s}
 .cx-seg button.sel{background:var(--accent);color:#fff;border-color:var(--accent)}
 
 /* Board + Eval Bar + Arrows + Coordinates + Badges */
@@ -354,12 +354,17 @@ body.chess-on .profile-header,body.chess-on .today-widget{display:none!important
 .cx-lb b{font-weight:700;white-space:nowrap;color:var(--accent3);font-size:12.5px}
 .cx-link{word-break:break-all;background:var(--surface2);border:1px solid var(--border);padding:10px;border-radius:12px;font-size:13px;user-select:text;-webkit-user-select:text;margin-bottom:8px}
 
-/* Chess Academy (0 dan o'rgatish) */
-.cx-mod-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:12px 14px;margin-bottom:10px;box-shadow:var(--card-shadow)}
-.cx-mod-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-.cx-mod-title{font-family:'Syne',sans-serif;font-size:14.5px;font-weight:800;color:var(--text)}
+/* Chess Academy (0 dan o'rgatish — 40 ta dars) */
+.cx-mod-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:11px 13px;margin-bottom:10px;box-shadow:var(--card-shadow)}
+.cx-mod-card summary{list-style:none;cursor:pointer}
+.cx-mod-card summary::-webkit-details-marker{display:none}
+.cx-mod-hdr{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.cx-mod-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:800;color:var(--text)}
+.cx-mod-meta{display:flex;align-items:center;gap:6px;margin-top:4px;flex-wrap:wrap}
 .cx-mod-book{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:20px;background:rgba(58,134,255,.15);color:var(--accent3)}
-.cx-les-item{display:flex;align-items:center;gap:10px;padding:9px 10px;margin-top:6px;border-radius:11px;background:var(--surface2);border:1px solid var(--border);cursor:pointer;transition:transform .15s}
+.cx-mod-cnt{font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;background:var(--surface2);color:var(--muted)}
+.cx-mod-cnt.all{background:rgba(0,230,118,.15);color:var(--green)}
+.cx-les-item{display:flex;align-items:center;gap:10px;padding:9px 10px;margin-top:7px;border-radius:11px;background:var(--surface2);border:1px solid var(--border);cursor:pointer;transition:transform .15s}
 .cx-les-item:active{transform:scale(.98)}
 .cx-les-item.done{border-color:rgba(0,230,118,.45);background:rgba(0,230,118,.08)}
 .cx-les-num{width:26px;height:26px;border-radius:8px;background:var(--accent);color:#fff;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
@@ -368,6 +373,7 @@ body.chess-on .profile-header,body.chess-on .today-widget{display:none!important
 .cx-les-name{font-size:13px;font-weight:700;color:var(--text)}
 .cx-les-sub{font-size:11px;color:var(--muted);margin-top:1px}
 .cx-learn-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 14px;margin-bottom:10px;border-left:4px solid #10b981}
+.cx-les-rule{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:8px 10px;margin-top:8px;font-size:12px;color:var(--text);line-height:1.45}
 .cx-learn-fb{margin-top:8px;padding:9px 12px;border-radius:11px;font-size:12.5px;font-weight:600;line-height:1.4;display:none}
 .cx-learn-fb.ok{display:block;background:rgba(0,230,118,.14);border:1px solid rgba(0,230,118,.4);color:var(--green)}
 .cx-learn-fb.err{display:block;background:rgba(255,77,77,.14);border:1px solid rgba(255,77,77,.4);color:var(--red)}
@@ -554,6 +560,8 @@ body.chess-on .profile-header,body.chess-on .today-widget{display:none!important
     </div>
     <div class="onboard-label" data-i18n="cx_level">Qiyinlik</div>
     <div class="cx-seg" id="cx-lvSeg"></div>
+    <div class="onboard-label" data-i18n="cx_tc_title">Vaqt nazorati (daqiqa + soniya)</div>
+    <div class="cx-seg" id="cx-cpuTcSeg"></div>
     <div class="onboard-label" data-i18n="cx_color">Rang</div>
     <div class="cx-seg" id="cx-clSeg"></div>
     <button class="cx-big" id="cx-bCpuStart" data-i18n="cx_start">O'yinni boshlash</button>
@@ -670,15 +678,15 @@ body.chess-on .profile-header,body.chess-on .today-widget{display:none!important
     <button class="cx-big cx-alt" id="cx-bTopBack" data-i18n="cx_menu">Menyu</button>
   </section>
 
-  <!-- Chess Academy: 0 dan o'rgatish -->
+  <!-- Chess Academy: 0 dan o'rgatish (40 ta dars) -->
   <section id="cx-learn" class="cx-screen">
     <div id="cx-learnListWrap">
       <div class="card" style="border-left:4px solid #10b981;">
         <div class="cx-title" style="font-size:18px;">🎓 <span data-i18n="cx_learn_title">Shaxmat Maktabi (0 dan)</span></div>
-        <div class="cx-hint" data-i18n="cx_learn_sub">Kapablanka, Fisher va Seyravan klassik kitoblari asosida interaktiv darslar</div>
+        <div class="cx-hint" data-i18n="cx_learn_sub">Kapablanka, Fisher, Seyravan va Nimzovich klassik kitoblari asosida 40 ta interaktiv dars</div>
         <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--green);margin-top:8px;">
           <span data-i18n="cx_learn_prog">O'zlashtirish</span>
-          <span id="cx-learnProgTxt">0 / 20</span>
+          <span id="cx-learnProgTxt">0 / 40</span>
         </div>
         <div class="cx-prog"><div id="cx-learnProgBar" style="width:0%;background:linear-gradient(90deg,#059669,#10b981)"></div></div>
       </div>
@@ -693,8 +701,8 @@ body.chess-on .profile-header,body.chess-on .today-widget{display:none!important
           <span id="cx-lesStepTag" style="font-size:11.5px;font-weight:700;color:var(--muted);"></span>
         </div>
         <div id="cx-lesTitle" style="font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:var(--text);"></div>
-        <div id="cx-lesDesc" style="font-size:13px;color:var(--text);margin-top:6px;line-height:1.45;"></div>
-        <div id="cx-lesGoal" style="font-size:12.5px;font-weight:700;color:var(--accent3);margin-top:6px;"></div>
+        <div id="cx-lesRule" class="cx-les-rule"></div>
+        <div id="cx-lesGoal" style="font-size:12.5px;font-weight:700;color:var(--accent3);margin-top:8px;"></div>
         <div id="cx-lesFb" class="cx-learn-fb"></div>
       </div>
       <div class="cx-board-wrap">
@@ -3463,12 +3471,12 @@ function renderProfs(filter) {
 }
 
 // ==========================================
-// ♟ SHAXMAT MODULI (v2: CPU Reyting + Tahlil + 0 dan Maktab)
+// ♟ SHAXMAT MODULI (v3: CPU Soat + CPU Reyting + Tahlil + 40 darslik Maktab)
 // ==========================================
 Object.assign(I18N.uz, {
   cx_learn: "🎓 Shaxmatni 0 dan o'rganish",
   cx_learn_title: "Shaxmat Maktabi (0 dan)",
-  cx_learn_sub: "Kapablanka, Fisher va Seyravan klassik kitoblari asosida interaktiv darslar",
+  cx_learn_sub: "Kapablanka, Fisher, Seyravan va Nimzovich klassik kitoblari asosida 40 ta interaktiv dars",
   cx_learn_prog: "O'zlashtirish",
   cx_hint_btn: "💡 Maslahat",
   cx_reset_btn: "🔄 Qayta",
@@ -3476,6 +3484,7 @@ Object.assign(I18N.uz, {
   cx_back_lessons: "← Darslar ro'yxati",
   cx_cpu_elo_hint: "Har bir daraja o'z Elo reytingiga ega (600–2100). G'alabalar kompyuter reytingingizni oshiradi!",
   cx_cpu_rating_lbl: "Kompyuter reytingingiz",
+  cx_tc_unlimited: "∞ Cheksiz",
   cx_lb_online: "🌍 Onlayn",
   cx_lb_cpu: "🤖 Kompyuter",
   cx_analyze: "🔍 O'yinni tahlil qilish",
@@ -3499,12 +3508,12 @@ Object.assign(I18N.uz, {
   cx_les_ok: "✅ Barakalla! To'g'ri yurish!",
   cx_les_wrong: "❌ Bu yurish maqsadga mos emas. Qayta urining yoki 💡 Maslahat tugmasini bosing.",
   cx_les_hint_msg: "💡 Yashil strelka ko'rsatgan katakka yuring!",
-  cx_les_done_all: "🎉 Barcha 20 ta darsni yakunladingiz! Endi kompyuter yoki onlayn raqib bilan o'ynashingiz mumkin."
+  cx_les_done_all: "🎉 Barcha 40 ta darsni yakunladingiz! Endi kuchli shaxmatchisiz!"
 });
 Object.assign(I18N.ru, {
   cx_learn: "🎓 Обучение шахматам с 0",
   cx_learn_title: "Шахматная школа (с 0)",
-  cx_learn_sub: "Интерактивные уроки по классике Капабланки, Фишера и Сейравана",
+  cx_learn_sub: "40 интерактивных уроков по классике Капабланки, Фишера, Сейравана и Нимцовича",
   cx_learn_prog: "Прогресс",
   cx_hint_btn: "💡 Подсказка",
   cx_reset_btn: "🔄 Сброс",
@@ -3512,6 +3521,7 @@ Object.assign(I18N.ru, {
   cx_back_lessons: "← Список уроков",
   cx_cpu_elo_hint: "У каждого уровня свой рейтинг Эло (600–2100). Победы повышают ваш рейтинг против компьютера!",
   cx_cpu_rating_lbl: "Ваш рейтинг против ПК",
+  cx_tc_unlimited: "∞ Без часов",
   cx_lb_online: "🌍 Онлайн",
   cx_lb_cpu: "🤖 Компьютер",
   cx_analyze: "🔍 Анализ партии",
@@ -3535,12 +3545,12 @@ Object.assign(I18N.ru, {
   cx_les_ok: "✅ Отлично! Верный ход!",
   cx_les_wrong: "❌ Этот ход не решает задачу. Попробуйте ещё раз или нажмите 💡 Подсказка.",
   cx_les_hint_msg: "💡 Сделайте ход по зелёной стрелке!",
-  cx_les_done_all: "🎉 Вы прошли все 20 уроков! Теперь можно играть с компьютером или онлайн."
+  cx_les_done_all: "🎉 Вы прошли все 40 уроков! Вы готовы к серьёзным партиям!"
 });
 Object.assign(I18N.en, {
   cx_learn: "🎓 Learn Chess from 0",
   cx_learn_title: "Chess Academy (From 0)",
-  cx_learn_sub: "Interactive lessons based on Capablanca, Fischer & Seirawan classics",
+  cx_learn_sub: "40 interactive lessons based on Capablanca, Fischer, Seirawan & Nimzowitsch",
   cx_learn_prog: "Progress",
   cx_hint_btn: "💡 Hint",
   cx_reset_btn: "🔄 Reset",
@@ -3548,6 +3558,7 @@ Object.assign(I18N.en, {
   cx_back_lessons: "← All Lessons",
   cx_cpu_elo_hint: "Each bot level has its own Elo (600–2100). Wins increase your Computer rating!",
   cx_cpu_rating_lbl: "Your Computer Rating",
+  cx_tc_unlimited: "∞ No Clock",
   cx_lb_online: "🌍 Online",
   cx_lb_cpu: "🤖 Computer",
   cx_analyze: "🔍 Analyze Game",
@@ -3571,7 +3582,7 @@ Object.assign(I18N.en, {
   cx_les_ok: "✅ Great job! Correct move!",
   cx_les_wrong: "❌ Not quite right. Try again or tap 💡 Hint.",
   cx_les_hint_msg: "💡 Follow the green arrow on the board!",
-  cx_les_done_all: "🎉 You completed all 20 lessons! You're ready for CPU and online matches."
+  cx_les_done_all: "🎉 You completed all 40 lessons! You're ready for serious games!"
 });
 
 const CHESS_SERVER_URL = 'https://chess-server-iin8.onrender.com';
@@ -3585,12 +3596,12 @@ const CX_LEVELS = [
   {skill:13, depth:12, ms:1500, thr:40, pv:3, elo:1600},
   {skill:20, depth:16, ms:2500, thr:15, pv:3, elo:2100}];
 const CX_TCS = [[180,0],[180,2],[300,0],[600,0],[900,10]];
+const CX_CPU_TCS = [[0,0],[180,0],[180,2],[300,0],[600,0],[900,10]];
 const CX_GL = {p:'\u265F', n:'\u265E', b:'\u265D', r:'\u265C', q:'\u265B', k:'\u265A'};
 const CX_FILES = 'abcdefgh';
 const LS_CX_CPU = 'npuu_chess_cpu_local';
 const LS_CX_LEARN = 'npuu_chess_learn_done';
 
-// Kengaytirilgan debyut kitobi (klassik ochilishlar: Italiya, Ispan, Sitsiliya, Fransiya, Karo-Kann, Farzin gambiti, London)
 const CX_BOOK = {
   '': ['e2e4','d2d4','g1f3','c2c4'],
   'e2e4': ['e7e5','c7c5','e7e6','c7c6'],
@@ -3624,116 +3635,214 @@ const CX_CLS_META = {
   blunder:    {sym:'??', color:'#ca3431', key:'cx_cls_blunder'}
 };
 
-// ===== SHAXMAT MAKTABI (20 ta interaktiv dars — Kapablanka, Fisher, Seyravan asosida) =====
+// ===== SHAXMAT MAKTABI: 8 BO'LIM, 40 TA INTERAKTIV DARS (0 DAN PROGACHA) =====
 const CX_ACADEMY = [
   {
-    id: 'm1', book: {uz:'Kapablanka · Asoslar', ru:'Капабланка · Основы', en:'Capablanca · Basics'},
-    title: {uz:'1-bo\'lim: Figuralar yurishi (0-daraja)', ru:'Раздел 1: Ходы фигур (с нуля)', en:'Module 1: Piece Movement (From 0)'},
-    lessons: [
-      { id:'l01', fen:'4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1', accept:['e4d5'], hint:'e4d5',
-        title:{uz:'Piyoda: oldinga va diagonal urish', ru:'Пешка: вперёд и взятие по диагонали', en:'Pawn: Forward & Diagonal Capture'},
-        desc:{uz:'Piyoda faqat oldinga yuradi, lekin raqib figurasini bir katak diagonal bo\'yicha uradi.', ru:'Пешка ходит только вперёд, но бьёт фигуры соперника на одну клетку по диагонали.', en:'Pawns move straight forward, but capture one square diagonally.'},
+    id:'m0', book:{uz:'0-bosqich · Shaxmat alifbosi', ru:'Ступень 0 · Азбука шахмат', en:'Stage 0 · Chess Alphabet'},
+    title:{uz:'0-bo\'lim: Taxta, kataklar va figuralar qiymati', ru:'Раздел 0: Доска, координаты и ценность фигур', en:'Module 0: Board, Coordinates & Piece Values'},
+    lessons:[
+      { id:'l01', fen:'4k3/8/8/8/8/8/4P3/4K3 w - - 0 1', accept:['e2e4'], hint:'e2e4',
+        title:{uz:'Taxta koordinatalari (a–h, 1–8)', ru:'Координаты доски (a–h, 1–8)', en:'Board Coordinates (a–h, 1–8)'},
+        desc:{uz:'📖 Qoida: Taxta 64 katakdan iborat. Ustunlar a–h harflari, qatorlar 1–8 raqamlari bilan belgilanadi. Markaz — e4, d4, e5, d5 kataklari!', ru:'📖 Правило: Доска состоит из 64 клеток. Вертикали — a–h, горизонтали — 1–8. Центр — e4, d4, e5, d5!', en:'📖 Rule: The board has 64 squares: files a–h and ranks 1–8. The center squares are e4, d4, e5, d5!'},
+        goal:{uz:'🎯 Vazifa: Piyodani boshlang\'ich e2 katagidan markazdagi e4 katagiga 2 katak oldinga suring.', ru:'🎯 Задача: продвиньте пешку с e2 на центральную клетку e4 (на 2 клетки).', en:'🎯 Goal: Push the pawn from e2 to the central square e4 (2 squares).'}},
+      { id:'l02', fen:'6k1/8/3q4/8/2p5/8/3R4/6K1 w - - 0 1', accept:['d2d6'], hint:'d2d6',
+        title:{uz:'Figuralar qiymati: Piyoda=1, Ot/Fil=3, Rux=5, Farzin=9', ru:'Ценность фигур: Пешка=1, Конь/Слон=3, Ладья=5, Ферзь=9', en:'Piece Values: P=1, N/B=3, R=5, Q=9'},
+        desc:{uz:'📖 Qoida (Kapablanka): Har doim qimmatroq figurani olishga intiling! Farzin (9 ball) piyodadan (1 ball) 9 baravar kuchli.', ru:'📖 Правило (Капабланка): Всегда оценивайте ценность фигур! Ферзь (9) намного ценнее пешки (1).', en:'📖 Rule (Capablanca): Always know piece values! A Queen (9) is worth 9 pawns.'},
+        goal:{uz:'🎯 Vazifa: d2 ruxi bilan piyoda o\'rniga qimmatli qora Farzinni (d6) yutib oling!', ru:'🎯 Задача: заберите дорогого чёрного ферзя на d6 ладьёй с d2!', en:'🎯 Goal: Capture the valuable Black Queen on d6 with your d2 Rook!'}},
+      { id:'l03', fen:'6k1/8/8/3b4/8/1r6/8/1Q4K1 w - - 0 1', accept:['b1b3'], hint:'b1b3',
+        title:{uz:'Foydali almashtirish (5 ball > 3 ball)', ru:'Выгодный выбор цели (5 > 3)', en:'Choosing the Higher-Value Target'},
+        desc:{uz:'📖 Qoida: Ikki himoyasiz figura turganda, qiymati kattarog\'ini tanlang: Rux (5 ball) Fildan (3 ball) qimmatroq.', ru:'📖 Правило: Из двух незащищённых фигур берите более ценную: ладья (5) дороже слона (3).', en:'📖 Rule: Between two undefended pieces, take the more valuable one: Rook (5) > Bishop (3).'},
+        goal:{uz:'🎯 Vazifa: Farzin bilan Fildan ko\'ra qimmatroq bo\'lgan b3 Ruxini yutib oling.', ru:'🎯 Задача: заберите ферзём более ценную ладью на b3.', en:'🎯 Goal: Capture the higher-value Rook on b3 with your Queen.'}},
+      { id:'l04', fen:'6k1/8/8/4p3/3p4/8/2B5/6K1 w - - 0 1', accept:['c2e4'], hint:'c2e4',
+        title:{uz:'Himoyalangan vs Himoyasiz figura', ru:'Защищённая и незащищённая фигура', en:'Defended vs Undefended Pieces'},
+        desc:{uz:'📖 Qoida: d4 piyodasini e5 piyodasi himoya qilib turibdi! Agar Fil bilan d4 ni ursangiz, Filni (3 ball) yo\'qotasiz. Xavfsiz katak tanlang.', ru:'📖 Правило: Пешку d4 защищает пешка e5! Брать слоном на d4 невыгодно. Встаньте на безопасную клетку.', en:'📖 Rule: The d4 pawn is defended by e5! Taking it loses your Bishop. Pick a safe active square.'},
+        goal:{uz:'🎯 Vazifa: Filni xavfsiz markaziy e4 katagiga qo\'ying.', ru:'🎯 Задача: поставьте слона на безопасное центральное поле e4.', en:'🎯 Goal: Move your Bishop safely to the central square e4.'}}
+    ]
+  },
+  {
+    id:'m1', book:{uz:'Kapablanka · Asoslar', ru:'Капабланка · Основы', en:'Capablanca · Basics'},
+    title:{uz:'1-bo\'lim: Figuralar yurishi va urishi', ru:'Раздел 1: Ходы и взятия фигур', en:'Module 1: Piece Movement & Captures'},
+    lessons:[
+      { id:'l05', fen:'4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1', accept:['e4d5'], hint:'e4d5',
+        title:{uz:'Piyoda: diagonal urish', ru:'Пешка: взятие по диагонали', en:'Pawn: Diagonal Capture'},
+        desc:{uz:'📖 Qoida: Piyoda oldinga to\'g\'ri yuradi, lekin raqib figurasini 1 katak diagonal bo\'yicha uradi va hech qachon orqaga yurmaydi.', ru:'📖 Правило: Пешка ходит прямо вперёд, но бьёт на 1 клетку по диагонали и никогда не ходит назад.', en:'📖 Rule: Pawns step forward, capture 1 square diagonally, and never move backward.'},
         goal:{uz:'🎯 Vazifa: e4 piyodasi bilan d5 dagi qora piyodani uring.', ru:'🎯 Задача: побейте чёрную пешку на d5 пешкой e4.', en:'🎯 Goal: Capture the black pawn on d5 with your e4 pawn.'}},
-      { id:'l02', fen:'6k1/8/8/1r6/8/8/8/1R4K1 w - - 0 1', accept:['b1b5'], hint:'b1b5',
-        title:{uz:'Rux (To\'ra): vertikal va gorizontal', ru:'Ладья: вертикали и горизонтали', en:'Rook: Straight Ranks & Files'},
-        desc:{uz:'Rux to\'g\'ri chiziq bo\'ylab (oldinga, orqaga, chapga, o\'ngga) istalgan bo\'sh katakkacha yuradi.', ru:'Ладья ходит по прямым линиям (вверх, вниз, влево, вправо) на любое число клеток.', en:'The Rook moves any number of open squares horizontally or vertically.'},
-        goal:{uz:'🎯 Vazifa: b1 ruxi bilan b5 dagi qora ruxni yutib oling.', ru:'🎯 Задача: заберите чёрную ладью на b5 ладьёй с b1.', en:'🎯 Goal: Capture the black rook on b5 with your b1 rook.'}},
-      { id:'l03', fen:'6k1/8/5n2/8/8/2B5/8/6K1 w - - 0 1', accept:['c3f6'], hint:'c3f6',
+      { id:'l06', fen:'6k1/8/8/1r6/8/8/8/1R4K1 w - - 0 1', accept:['b1b5'], hint:'b1b5',
+        title:{uz:'Rux (To\'ra): to\'g\'ri chiziqlar', ru:'Ладья: вертикали и горизонтали', en:'Rook: Ranks & Files'},
+        desc:{uz:'📖 Qoida: Rux (5 ball) vertikal va gorizontal bo\'ylab bo\'sh kataklar tugaguncha istalgan masofaga yuradi.', ru:'📖 Правило: Ладья (5 очков) ходит по прямым линиям на любое число свободных клеток.', en:'📖 Rule: The Rook (5 pts) moves any distance along open ranks and files.'},
+        goal:{uz:'🎯 Vazifa: b1 ruxi bilan b5 dagi qora ruxni yutib oling.', ru:'🎯 Задача: заберите чёрную ладью на b5 ладьёй b1.', en:'🎯 Goal: Capture the black rook on b5 with your b1 rook.'}},
+      { id:'l07', fen:'6k1/8/5n2/8/8/2B5/8/6K1 w - - 0 1', accept:['c3f6'], hint:'c3f6',
         title:{uz:'Fil: diagonal qiroli', ru:'Слон: хозяин диагоналей', en:'Bishop: Diagonal Power'},
-        desc:{uz:'Fil faqat o\'zi turgan rangdagi diagonal kataklar bo\'ylab uzoq masofaga yuradi.', ru:'Слон ходит только по диагоналям одного цвета на любое расстояние.', en:'The Bishop glides diagonally across squares of its own color.'},
-        goal:{uz:'🎯 Vazifa: c3 fili bilan f6 dagi qora otni uring.', ru:'🎯 Задача: побейте чёрного коня на f6 слоном с c3.', en:'🎯 Goal: Capture the black knight on f6 with your c3 bishop.'}},
-      { id:'l04', fen:'6k1/8/3q4/8/4N3/8/8/6K1 w - - 0 1', accept:['e4d6','e4f6'], hint:'e4d6',
+        desc:{uz:'📖 Qoida: Fil (3 ball) faqat o\'zi turgan rangdagi diagonal kataklar bo\'ylab uzoq masofaga yuradi.', ru:'📖 Правило: Слон (3 очка) скользит по диагоналям одного цвета на любое расстояние.', en:'📖 Rule: The Bishop (3 pts) glides diagonally on squares of its own color.'},
+        goal:{uz:'🎯 Vazifa: c3 fili bilan f6 dagi qora otni uring.', ru:'🎯 Задача: побейте чёрного коня на f6 слоном c3.', en:'🎯 Goal: Capture the black knight on f6 with your c3 bishop.'}},
+      { id:'l08', fen:'6k1/8/3q4/8/4N3/8/8/6K1 w - - 0 1', accept:['e4d6'], hint:'e4d6',
         title:{uz:'Ot: "G" harfi va sakrash', ru:'Конь: буква «Г» и прыжок', en:'Knight: L-Shape Jump'},
-        desc:{uz:'Ot 2 katak bir tomonga va 1 katak yonboshga ("G" shaklida) yuradi. U boshqa figuralar ustidan sakray oladigan yagona figura!', ru:'Конь ходит буквой «Г» (2 клетки + 1 в сторону) и умеет перепрыгивать фигуры.', en:'The Knight moves in an L-shape (2+1) and is the only piece that jumps over others.'},
-        goal:{uz:'🎯 Vazifa: e4 oti bilan d6 dagi qora farzinni yutib oling (yoki f6 ga shoh bering).', ru:'🎯 Задача: заберите чёрного ферзя на d6 конём с e4.', en:'🎯 Goal: Capture the black queen on d6 with your e4 knight.'}},
-      { id:'l05', fen:'6k1/8/6r1/8/8/8/2Q5/6K1 w - - 0 1', accept:['c2g6'], hint:'c2g6',
+        desc:{uz:'📖 Qoida: Ot (3 ball) 2 katak bir tomonga va 1 katak yonboshga yuradi. U boshqa figuralar ustidan sakray oladigan yagona figura!', ru:'📖 Правило: Конь (3 очка) ходит буквой «Г» (2+1) и умеет перепрыгивать через другие фигуры.', en:'📖 Rule: The Knight (3 pts) jumps in an L-shape (2+1) and leaps over other pieces.'},
+        goal:{uz:'🎯 Vazifa: e4 oti bilan d6 dagi qora farzinni yutib oling.', ru:'🎯 Задача: заберите чёрного ферзя на d6 конём с e4.', en:'🎯 Goal: Capture the black queen on d6 with your e4 knight.'}},
+      { id:'l09', fen:'6k1/8/6r1/8/8/8/2Q5/6K1 w - - 0 1', accept:['c2g6'], hint:'c2g6',
         title:{uz:'Farzin: eng kuchli figura', ru:'Ферзь: сильнейшая фигура', en:'Queen: Ultimate Power'},
-        desc:{uz:'Farzin Rux va Filning kuchini birlashtiradi — ham to\'g\'ri chiziq, ham diagonal bo\'ylab yuradi.', ru:'Ферзь объединяет силу ладьи и слона — ходит и по прямым, и по диагоналям.', en:'The Queen combines the Rook and Bishop — moving straight or diagonally.'},
+        desc:{uz:'📖 Qoida: Farzin (9 ball) Rux va Filning kuchini birlashtiradi — ham to\'g\'ri chiziq, ham diagonal bo\'ylab yuradi.', ru:'📖 Правило: Ферзь (9 очков) объединяет силу ладьи и слона — ходит по прямым и диагоналям.', en:'📖 Rule: The Queen (9 pts) combines Rook and Bishop movement.'},
         goal:{uz:'🎯 Vazifa: c2 farzini bilan g6 dagi qora ruxni diagonal bo\'yicha uring.', ru:'🎯 Задача: побейте чёрную ладью на g6 ферзём с c2.', en:'🎯 Goal: Capture the black rook on g6 with your c2 queen.'}},
-      { id:'l06', fen:'7k/8/8/8/8/4p3/4K3/8 w - - 0 1', accept:['e2e3'], hint:'e2e3',
+      { id:'l10', fen:'7k/8/8/8/8/4p3/4K3/8 w - - 0 1', accept:['e2e3'], hint:'e2e3',
         title:{uz:'Shoh: 1 katak va xavfsizlik', ru:'Король: 1 клетка и безопасность', en:'King: One Step & Safety'},
-        desc:{uz:'Shoh har qanday yo\'nalishda faqat 1 katak yuradi va raqib hujumi ostidagi katakka bora olmaydi.', ru:'Король ходит на 1 клетку в любом направлении, но не может вставать под шах.', en:'The King steps 1 square in any direction, never into check.'},
+        desc:{uz:'📖 Qoida: Shoh har qanday yo\'nalishda faqat 1 katak yuradi. U hech qachon hujum ostidagi katakka bora olmaydi.', ru:'📖 Правило: Король ходит на 1 клетку в любую сторону и не может вставать под бой.', en:'📖 Rule: The King steps 1 square in any direction, never into check.'},
         goal:{uz:'🎯 Vazifa: e2 shohi bilan himoyasiz e3 piyodasini uring.', ru:'🎯 Задача: заберите незащищённую пешку на e3 королём.', en:'🎯 Goal: Capture the undefended pawn on e3 with your King.'}}
     ]
   },
   {
-    id: 'm2', book: {uz:'FIDE & Kapablanka', ru:'ФИДЕ и Капабланка', en:'FIDE & Capablanca'},
-    title: {uz:'2-bo\'lim: Maxsus qoidalar', ru:'Раздел 2: Особые правила', en:'Module 2: Special Rules'},
-    lessons: [
-      { id:'l07', fen:'4r1k1/8/8/8/8/8/4R3/4K3 w - - 0 1', accept:['e2e8'], hint:'e2e8',
-        title:{uz:'Shohdan himoyalanish (Yopish/Urish)', ru:'Защита от шаха', en:'Escaping Check'},
-        desc:{uz:'Shohga hujum (shoh!) bo\'lganda 3 yo\'l bor: qochish, to\'sish yoki hujum qilgan figurani urish.', ru:'При шахе есть 3 пути: отойти королём, перекрыться или побить атакующую фигуру.', en:'When in check, you must Move the King, Block, or Capture the attacker.'},
-        goal:{uz:'🎯 Vazifa: e2 ruxi bilan shoh berayotgan e8 ruxini uring!', ru:'🎯 Задача: побейте ладью e8 вашей ладьёй с e2!', en:'🎯 Goal: Capture the checking rook on e8 with your e2 rook!'}},
-      { id:'l08', fen:'r3k2r/ppp2ppp/8/8/8/8/PPP2PPP/R3K2R w KQkq - 0 1', accept:['e1g1','e1c1'], hint:'e1g1',
+    id:'m2', book:{uz:'FIDE Qoidalari', ru:'Правила ФИДЕ', en:'FIDE Rules'},
+    title:{uz:'2-bo\'lim: Shohdan himoya va maxsus qoidalar', ru:'Раздел 2: Защита от шаха и особые правила', en:'Module 2: Escaping Check & Special Rules'},
+    lessons:[
+      { id:'l11', fen:'4r1k1/8/8/8/8/8/8/4K3 w - - 0 1', accept:['e1d1','e1f1','e1d2','e1f2'], hint:'e1f1',
+        title:{uz:'Shohdan himoya #1: Qochish', ru:'Защита от шаха №1: Уход королём', en:'Escaping Check #1: Move the King'},
+        desc:{uz:'📖 Qoida: Shohga hujum (shoh!) bo\'lganda 3 usul bor: 1) Qochish, 2) To\'sish, 3) Hujumchini urish. Hozir shohni xavfsiz katakka oling.', ru:'📖 Правило: При шахе есть 3 пути: уйти королём, перекрыться или побить атакующую фигуру.', en:'📖 Rule: Three ways out of check: Move, Block, or Capture. Step your King to safety!'},
+        goal:{uz:'🎯 Vazifa: e1 shohini hujum chizig\'idan chetga (masalan, f1 ga) olib qoching.', ru:'🎯 Задача: уведите короля e1 из-под шаха (например, на f1).', en:'🎯 Goal: Move your King off the e-file (e.g. Kf1).'}},
+      { id:'l12', fen:'4r1k1/8/8/8/8/8/2B5/4K3 w - - 0 1', accept:['c2e4'], hint:'c2e4',
+        title:{uz:'Shohdan himoya #2: To\'sish (Yopish)', ru:'Защита от шаха №2: Перекрытие', en:'Escaping Check #2: Block the Check'},
+        desc:{uz:'📖 Qoida: Uzoq masofadan (rux, fil, farzin) berilgan shohni o\'z figurangiz bilan to\'sib qo\'yishingiz mumkin.', ru:'📖 Правило: Шах от дальнобойной фигуры (ладьи, слона, ферзя) можно перекрыть своей фигурой.', en:'📖 Rule: A long-range check can be blocked by placing a piece in between.'},
+        goal:{uz:'🎯 Vazifa: c2 filini e4 ga qo\'yib rux hujumini to\'sing!', ru:'🎯 Задача: перекройте шах слоном c2-e4!', en:'🎯 Goal: Block the check with Be4!'}},
+      { id:'l13', fen:'4r1k1/8/8/8/8/8/4R3/4K3 w - - 0 1', accept:['e2e8'], hint:'e2e8',
+        title:{uz:'Shohdan himoya #3: Hujumchini urish', ru:'Защита от шаха №3: Взятие атакующей фигуры', en:'Escaping Check #3: Capture the Attacker'},
+        desc:{uz:'📖 Qoida: Eng samarali himoya — shoh berayotgan raqib figurasini urib olish!', ru:'📖 Правило: Лучшая защита от шаха — побить атакующую фигуру соперника!', en:'📖 Rule: Often the strongest defense is capturing the checking piece!'},
+        goal:{uz:'🎯 Vazifa: e2 ruxi bilan shoh berayotgan e8 ruxini uring!', ru:'🎯 Задача: побейте ладью e8 вашей ладьёй e2!', en:'🎯 Goal: Capture the checking rook on e8 with Re2xe8!'}},
+      { id:'l14', fen:'r3k2r/ppp2ppp/8/8/8/8/PPP2PPP/R3K2R w KQkq - 0 1', accept:['e1g1','e1c1'], hint:'e1g1',
         title:{uz:'Rokirovka (Shoh qal\'asi)', ru:'Рокировка (крепость короля)', en:'Castling (King Safety)'},
-        desc:{uz:'Shoh va Rux hali yurmagan bo\'lsa va oralig\'i bo\'sh bo\'lsa, Shoh 2 katak rux tomonga siljiydi va rux uning ustidan o\'tadi.', ru:'Если король и ладья не ходили, а между ними пусто — король идёт на 2 клетки к ладье.', en:'Move your King 2 squares toward an unmoved Rook to tuck it safely away.'},
-        goal:{uz:'🎯 Vazifa: Shohni e1 dan g1 ga (qisqa rokirovka) olib o\'ting.', ru:'🎯 Задача: сделайте короткую рокировку (король с e1 на g1).', en:'🎯 Goal: Castle kingside by moving your King from e1 to g1.'}},
-      { id:'l09', fen:'7k/4P3/8/8/8/8/8/6K1 w - - 0 1', accept:['e7e8q','e7e8r','e7e8b','e7e8n'], hint:'e7e8q',
+        desc:{uz:'📖 Qoida: Shoh va Rux hali yurmagan bo\'lsa va oralig\'i bo\'sh bo\'lsa, Shoh 2 katak siljiydi va Rux uning ustidan o\'tadi.', ru:'📖 Правило: Если король и ладья не ходили, а между ними пусто — король идёт на 2 клетки к ладье.', en:'📖 Rule: Move your unmoved King 2 squares toward an unmoved Rook to castle.'},
+        goal:{uz:'🎯 Vazifa: Shohni e1 dan g1 ga olib qisqa rokirovka qiling.', ru:'🎯 Задача: сделайте короткую рокировку (e1-g1).', en:'🎯 Goal: Castle kingside (Ke1-g1).'}},
+      { id:'l15', fen:'7k/4P3/8/8/8/8/8/6K1 w - - 0 1', accept:['e7e8q','e7e8r','e7e8b','e7e8n'], hint:'e7e8q',
         title:{uz:'Piyodaning Farzinga aylanishi', ru:'Превращение пешки в ферзя', en:'Pawn Promotion'},
-        desc:{uz:'Piyoda oxirgi 8-qatorga yetib borsa, u Farzin, Rux, Fil yoki Otga aylanadi. Odatda Farzin tanlanadi!', ru:'Дойдя до 8-й горизонтали, пешка превращается в ферзя, ладью, слона или коня.', en:'A pawn reaching the 8th rank promotes — usually to a powerful Queen!'},
-        goal:{uz:'🎯 Vazifa: e7 piyodasini e8 ga surib, Farzinga aylantiring.', ru:'🎯 Задача: продвиньте пешку e7 на e8 и превратите в ферзя.', en:'🎯 Goal: Push e7 to e8 and promote to a Queen.'}},
-      { id:'l10', fen:'6k1/8/8/3pP3/8/8/8/6K1 w - d6 0 1', accept:['e5d6'], hint:'e5d6',
+        desc:{uz:'📖 Qoida: Piyoda oxirgi 8-qatorga yetib borsa, darhol Farzin (yoki Rux, Fil, Ot) ga aylanadi!', ru:'📖 Правило: Дойдя до последней горизонтали, пешка превращается в ферзя (или другую фигуру).', en:'📖 Rule: A pawn reaching the 8th rank promotes into a Queen (or R/B/N).'},
+        goal:{uz:'🎯 Vazifa: e7 piyodasini e8 ga surib Farzinga aylantiring.', ru:'🎯 Задача: продвиньте пешку e7-e8 и превратите в ферзя.', en:'🎯 Goal: Push e7 to e8 and promote to a Queen.'}},
+      { id:'l16', fen:'6k1/8/8/3pP3/8/8/8/6K1 w - d6 0 1', accept:['e5d6'], hint:'e5d6',
         title:{uz:'O\'tishda urish (En Passant)', ru:'Взятие на проходе (En Passant)', en:'En Passant Capture'},
-        desc:{uz:'Raqib piyodasi 2 katak sakrab sizning piyodangiz yoniga tushsa, uni darhol keyingi yurishda bo\'sh d6 katagiga o\'tib urishingiz mumkin.', ru:'Если пешка соперника шагнула на 2 клетки рядом с вашей, её можно сразу побить «на проходе» на d6.', en:'When an enemy pawn advances 2 squares past yours, capture it immediately on d6.'},
-        goal:{uz:'🎯 Vazifa: e5 piyodasi bilan d6 katagiga o\'tib qora piyodani uring.', ru:'🎯 Задача: возьмите пешку на проходе ходом e5-d6.', en:'🎯 Goal: Capture en passant by moving e5 to d6.'}}
+        desc:{uz:'📖 Qoida: Raqib piyodasi boshlang\'ich katagidan 2 katak sakrab sizning piyodangiz yoniga tushsa, uni darhol keyingi yurishda bo\'sh d6 ga o\'tib urishingiz mumkin.', ru:'📖 Правило: Если пешка соперника шагнула на 2 клетки рядом с вашей, бейте её сразу «на проходе» на d6.', en:'📖 Rule: When an enemy pawn jumps 2 squares next to yours, capture it immediately en passant on d6.'},
+        goal:{uz:'🎯 Vazifa: e5 piyodasi bilan d6 ga o\'tib qora piyodani uring.', ru:'🎯 Задача: возьмите пешку на проходе ходом e5-d6.', en:'🎯 Goal: Capture en passant with e5xd6.'}}
     ]
   },
   {
-    id: 'm3', book: {uz:'Kapablanka & Fisher', ru:'Капабланка и Фишер', en:'Capablanca & Fischer'},
-    title: {uz:'3-bo\'lim: Asosiy matlar', ru:'Раздел 3: Базовые маты', en:'Module 3: Essential Checkmates'},
-    lessons: [
-      { id:'l11', fen:'3k4/R7/8/8/8/8/1R6/6K1 w - - 0 1', accept:['b2b8'], hint:'b2b8',
+    id:'m3', book:{uz:'Kapablanka · Matlar', ru:'Капабланка · Маты', en:'Capablanca · Checkmates'},
+    title:{uz:'3-bo\'lim: Asosiy matlar (1 yurishda mat)', ru:'Раздел 3: Базовые маты (мат в 1 ход)', en:'Module 3: Essential Checkmates'},
+    lessons:[
+      { id:'l17', fen:'3k4/R7/8/8/8/8/1R6/6K1 w - - 0 1', accept:['b2b8'], hint:'b2b8',
         title:{uz:'Ikki rux ("Zina") mati', ru:'Мат двумя ладьями («лестница»)', en:'Two-Rook Ladder Mate'},
-        desc:{uz:'Kapablankaning 1-darsi: bir rux 7-qatorni yopib turadi, ikkinchi rux 8-qatorga chiqib mat qo\'yadi.', ru:'Первый урок Капабланки: одна ладья отрезает 7-й ряд, вторая ставит мат по 8-му.', en:'Capablanca\'s Lesson 1: one rook seals the 7th rank while the other delivers mate on the 8th.'},
-        goal:{uz:'🎯 Vazifa: b2 ruxini b8 ga chiqarib 1 yurishda mat qo\'ying!', ru:'🎯 Задача: поставьте мат в 1 ход ладьёй b2-b8!', en:'🎯 Goal: Deliver checkmate in 1 with Rb8!'}},
-      { id:'l12', fen:'4k3/1Q6/4K3/8/8/8/8/8 w - - 0 1', accept:['b7e7','b7b8','b7a8','b7c8'], hint:'b7e7',
+        desc:{uz:'📖 Qoida (Kapablanka 1-dars): Bir rux 7-qatorni yopib turadi, ikkinchi rux 8-qatorga chiqib mat qo\'yadi.', ru:'📖 Правило (Капабланка): Одна ладья отрезает 7-й ряд, вторая ставит мат по 8-му.', en:'📖 Rule (Capablanca): One rook cuts off the 7th rank; the second mates on the 8th.'},
+        goal:{uz:'🎯 Vazifa: b2 ruxini b8 ga chiqarib mat qo\'ying!', ru:'🎯 Задача: поставьте мат ладьёй b2-b8!', en:'🎯 Goal: Checkmate with Rb8#!'}},
+      { id:'l18', fen:'4k3/1Q6/4K3/8/8/8/8/8 w - - 0 1', accept:['b7e7','b7b8','b7a8','b7c8'], hint:'b7e7',
         title:{uz:'Farzin va Shoh mati', ru:'Мат ферзём и королём', en:'Queen & King Checkmate'},
-        desc:{uz:'Shohingiz farzinni himoya qilib turganda, farzin raqib shohining yoniga borib uni butunlay qamab qo\'yadi.', ru:'Под защитой своего короля ферзь вплотную подходит к королю соперника и ставит мат.', en:'Supported by your King, the Queen steps right in front of the enemy King for mate.'},
-        goal:{uz:'🎯 Vazifa: Farzin bilan 1 yurishda mat qo\'ying (e7 ga yuring).', ru:'🎯 Задача: поставьте мат в 1 ход (ферзь на e7).', en:'🎯 Goal: Checkmate in 1 move (Qe7#).'}},
-      { id:'l13', fen:'4k3/8/4K3/8/8/8/8/R7 w - - 0 1', accept:['a1a8'], hint:'a1a8',
-        title:{uz:'Bir rux bilan mat (Opozitsiya)', ru:'Мат одной ладьёй (оппозиция)', en:'Single Rook Checkmate'},
-        desc:{uz:'Shohlar bir-biriga qarama-qarshi (e6–e8) turganda, rux chekka qatordan shoh berib mat qo\'yadi.', ru:'Когда короли стоят напротив друг друга (e6–e8), ладья даёт мат по последней линии.', en:'With Kings in opposition (e6 vs e8), the Rook delivers mate along the back rank.'},
-        goal:{uz:'🎯 Vazifa: a1 ruxini a8 ga olib chiqib mat qo\'ying!', ru:'🎯 Задача: поставьте мат ходом ладьи a1-a8!', en:'🎯 Goal: Checkmate with Ra8#!'}},
-      { id:'l14', fen:'6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1', accept:['d1d8'], hint:'d1d8',
-        title:{uz:'Orqa qator mati (Fisher uslubi)', ru:'Мат по последней горизонтали (Фишер)', en:'Back-Rank Mate (Fischer)'},
-        desc:{uz:'Bobbi Fisher kitobidagi eng mashhur motiv: qora shoh o\'z piyodalari (f7-g7-h7) ortida qamalib qolgan!', ru:'Любимый приём Бобби Фишера: чёрный король заперт собственными пешками на 8-м ряду!', en:'Bobby Fischer\'s classic motif: the Black King is trapped behind its own f7-g7-h7 pawns!'},
-        goal:{uz:'🎯 Vazifa: Rux bilan 8-qatorga kirib darhol mat qo\'ying!', ru:'🎯 Задача: ворвитесь ладьёй на 8-й ряд с матом!', en:'🎯 Goal: Invade the 8th rank for instant checkmate!'}}
+        desc:{uz:'📖 Qoida: O\'z shohingiz himoyasi ostida Farzin raqib shohining ro\'parasiga (e7 ga) borib mat qo\'yadi.', ru:'📖 Правило: Под защитой своего короля ферзь вплотную подходит к королю соперника и ставит мат.', en:'📖 Rule: Protected by your King, the Queen steps right in front of the enemy King for mate.'},
+        goal:{uz:'🎯 Vazifa: Farzin bilan e7 ga yurib 1 yurishda mat qo\'ying!', ru:'🎯 Задача: поставьте мат в 1 ход (ферзь на e7)!', en:'🎯 Goal: Checkmate in 1 with Qe7#!'}},
+      { id:'l19', fen:'4k3/8/4K3/8/8/8/8/R7 w - - 0 1', accept:['a1a8'], hint:'a1a8',
+        title:{uz:'Bir rux mati (Opozitsiya)', ru:'Мат одной ладьёй (оппозиция)', en:'Single Rook Checkmate'},
+        desc:{uz:'📖 Qoida: Shohlar bir-biriga qarama-qarshi (e6–e8) turganda, rux 8-qatordan shoh berib mat qo\'yadi.', ru:'📖 Правило: Когда короли стоят друг напротив друга (e6–e8), ладья даёт мат по 8-му ряду.', en:'📖 Rule: With Kings facing each other (e6 vs e8), the Rook mates on the back rank.'},
+        goal:{uz:'🎯 Vazifa: a1 ruxini a8 ga olib chiqib mat qo\'ying!', ru:'🎯 Задача: поставьте мат ходом a1-a8!', en:'🎯 Goal: Checkmate with Ra8#!'}},
+      { id:'l20', fen:'6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1', accept:['d1d8'], hint:'d1d8',
+        title:{uz:'Orqa qator mati (Fisher)', ru:'Мат по последней горизонтали (Фишер)', en:'Back-Rank Mate (Fischer)'},
+        desc:{uz:'📖 Qoida (Bobbi Fisher): Rokirovka qilgan shoh oldida "darcha" (h6/g6) ochilmasa, u o\'z piyodalari ortida qamalib mat bo\'ladi.', ru:'📖 Правило (Фишер): Без «форточки» рокированный король заперт собственными пешками.', en:'📖 Rule (Fischer): Without an escape square ("luft"), a castled King is trapped behind its pawns.'},
+        goal:{uz:'🎯 Vazifa: d1 ruxini d8 ga kiritib mat qo\'ying!', ru:'🎯 Задача: поставьте мат по 8-й линии (d1-d8)!', en:'🎯 Goal: Deliver back-rank mate with Rd8#!'}},
+      { id:'l21', fen:'6rk/6pp/8/4N3/8/8/8/6K1 w - - 0 1', accept:['e5f7'], hint:'e5f7',
+        title:{uz:'Bo\'g\'ilgan mat (Ot bilan 1 yurishda mat)', ru:'Спёртый мат (мат конём в 1 ход)', en:'Smothered Mate (Knight Mate in 1)'},
+        desc:{uz:'📖 Qoida: Raqib shohi o\'z ruxi va piyodalari orasida qamalib qolganda, Ot sakrab unga darhol bo\'g\'ilgan mat qo\'yadi!', ru:'📖 Правило: Когда король зажат своими ладьёй и пешками, конь ставит спёртый мат!', en:'📖 Rule: When a King is boxed in by its own rook and pawns, a Knight delivers smothered mate!'},
+        goal:{uz:'🎯 Vazifa: Otni e5 dan f7 ga sakratib 1 yurishda bo\'g\'ilgan mat qo\'ying!', ru:'🎯 Задача: поставьте спёртый мат ходом Кe5-f7#!', en:'🎯 Goal: Deliver smothered mate with Nf7#!'}},
+      { id:'l22', fen:'7k/6pp/5N2/8/8/8/8/R5K1 w - - 0 1', accept:['a1a8'], hint:'a1a8',
+        title:{uz:'Rux va Ot hamkorligi (Arab mati)', ru:'Взаимодействие ладьи и коня', en:'Rook & Knight Mate'},
+        desc:{uz:'📖 Qoida: f6 oti g8 katagini yopib turibdi! Shuning uchun Rux 8-qatorga kirsa, qora shohning qochishga joyi qolmaydi.', ru:'📖 Правило: Конь f6 отнимает поле g8! Ладья по 8-му ряду ставит немедленный мат.', en:'📖 Rule: Your f6 Knight covers g8, so your Rook on the 8th rank is checkmate!'},
+        goal:{uz:'🎯 Vazifa: a1 ruxi bilan a8 ga yurib mat qo\'ying!', ru:'🎯 Задача: поставьте мат ходом Лa8#!', en:'🎯 Goal: Checkmate with Ra8#!'}}
     ]
   },
   {
-    id: 'm4', book: {uz:'Seyravan · G\'alaba sirlari', ru:'Сейраван · Секреты побед', en:'Seirawan · Winning Chess'},
-    title: {uz:'4-bo\'lim: Debyut qoidalari', ru:'Раздел 4: Принципы дебюта', en:'Module 4: Opening Principles'},
-    lessons: [
-      { id:'l15', fen:'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1', accept:['e2e4','d2d4'], hint:'e2e4',
-        title:{uz:'1-qoida: Markazni egallang!', ru:'Правило 1: Захватите центр!', en:'Rule 1: Control the Center!'},
-        desc:{uz:'Seyravan va Kapablanka aytganidek, o\'yinni markaziy piyodalar (e4 yoki d4) bilan boshlang — bu fil va farzinga yo\'l ochadi.', ru:'Начинайте партию центральными пешками (e4 или d4) — они захватывают пространство и открывают фигуры.', en:'Start with central pawns (e4 or d4) to claim space and open lines for your pieces.'},
-        goal:{uz:'🎯 Vazifa: Markaziy piyodani 2 katak oldinga suring (e4 yoki d4).', ru:'🎯 Задача: выдвиньте центральную пешку на 2 клетки (e4 или d4).', en:'🎯 Goal: Advance a central pawn 2 squares (e4 or d4).'}},
-      { id:'l16', fen:'rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2', accept:['g1f3','b1c3','f1c4'], hint:'g1f3',
-        title:{uz:'2-qoida: Yengil figuralarni chiqaring', ru:'Правило 2: Развивайте лёгкие фигуры', en:'Rule 2: Develop Minor Pieces'},
-        desc:{uz:'Debyutda ot va fillarni markazga chiqaring. g1-f3 yurishi ham otni rivojlantiradi, ham e5 piyodasiga hujum qiladi!', ru:'Развивайте коней и слонов к центру. Ход Kf3 развивает фигуру и сразу атакует пешку e5!', en:'Develop Knights and Bishops early. Nf3 develops a piece while attacking the e5 pawn!'},
-        goal:{uz:'🎯 Vazifa: Otni f3 ga chiqaring va e5 ga hujum qiling.', ru:'🎯 Задача: выведите коня на f3 с нападением на e5.', en:'🎯 Goal: Develop your Knight to f3 to attack e5.'}},
-      { id:'l17', fen:'r1bqk1nr/pppp1ppp/2n5/2b1p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 4 4', accept:['g7g6','d8e7','d8f6'], hint:'g7g6',
-        title:{uz:'Bolalar matidan himoyalanish', ru:'Защита от «детского мата»', en:'Defending Scholar\'s Mate'},
-        desc:{uz:'Oq farzin h5 da f7 ga mat tahdid qilmoqda! Ko\'p boshlovchilar shu tuzoqqa tushadi. g7-g6 yurishi matni to\'sadi va farzinni quvadi.', ru:'Белый ферзь на h5 грозит матом на f7! Ход g7-g6 перекрывает угрозу и прогоняет ферзя.', en:'White threatens Qxf7#! Push g6 to block the mate and chase the Queen away.'},
-        goal:{uz:'🎯 Vazifa: Qoralar yurishi — g6 yurib matdan himoyalaning!', ru:'🎯 Задача: ход чёрных — сыграйте g6, чтобы отразить мат!', en:'🎯 Goal: Black to move — play g6 to stop checkmate!'}}
+    id:'m4', book:{uz:'Seyravan · Debyut sirlari', ru:'Сейраван · Принципы дебюта', en:'Seirawan · Opening Secrets'},
+    title:{uz:'4-bo\'lim: Debyut qoidalari va tuzoqlar', ru:'Раздел 4: Принципы дебюта и ловушки', en:'Module 4: Opening Principles & Traps'},
+    lessons:[
+      { id:'l23', fen:'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1', accept:['e2e4','d2d4'], hint:'e2e4',
+        title:{uz:'1-tamoyil: Markazni egallang', ru:'Принцип 1: Захват центра', en:'Principle 1: Claim the Center'},
+        desc:{uz:'📖 Qoida (Seyravan): O\'yinni e4 yoki d4 bilan boshlang — markaziy piyodalar fil va farzinga yo\'l ochadi.', ru:'📖 Правило (Сейраван): Начинайте с e4 или d4 — они захватывают центр и открывают фигуры.', en:'📖 Rule (Seirawan): Open with e4 or d4 to control the center and free your pieces.'},
+        goal:{uz:'🎯 Vazifa: Markaziy piyodani e4 (yoki d4) ga suring.', ru:'🎯 Задача: сыграйте e4 (или d4).', en:'🎯 Goal: Play e4 (or d4).'}},
+      { id:'l24', fen:'rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2', accept:['g1f3','b1c3','f1c4'], hint:'g1f3',
+        title:{uz:'2-tamoyil: Ot va Fillarni tez chiqaring', ru:'Принцип 2: Быстрое развитие фигур', en:'Principle 2: Develop Minor Pieces'},
+        desc:{uz:'📖 Qoida: Debyutda bitta figurani qayta-qayta yurmang — avval barcha ot va fillarni jangga kiriting. Nf3 e5 ga hujum qiladi!', ru:'📖 Правило: Не ходите одной фигурой дважды — выводите коней и слонов. Кf3 атакует e5!', en:'📖 Rule: Don\'t move the same piece twice early — develop Knights & Bishops! Nf3 attacks e5.'},
+        goal:{uz:'🎯 Vazifa: Otni g1 dan f3 ga chiqaring.', ru:'🎯 Задача: выведите коня на f3.', en:'🎯 Goal: Develop your Knight to f3.'}},
+      { id:'l25', fen:'r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4', accept:['e1g1','c2c3','d2d3'], hint:'e1g1',
+        title:{uz:'3-tamoyil: Erta rokirovka qiling', ru:'Принцип 3: Ранняя рокировка', en:'Principle 3: Castle Early'},
+        desc:{uz:'📖 Qoida: Ot va Fil chiqishi bilanoq Shohni markazdan qal\'aga (rokirovkaga) oling — bu ham shohni saqlaydi, ham ruxni o\'yinga qo\'shadi.', ru:'📖 Правило: Как только путь свободен — рокируйте! Король в безопасности, ладья входит в игру.', en:'📖 Rule: Castle as soon as the path clears — your King is safe and your Rook activates.'},
+        goal:{uz:'🎯 Vazifa: Oq shoh bilan qisqa rokirovka qiling (e1-g1).', ru:'🎯 Задача: сделайте короткую рокировку (e1-g1).', en:'🎯 Goal: Castle kingside (O-O).'}},
+      { id:'l26', fen:'r1bqk1nr/pppp1ppp/2n5/2b1p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 4 4', accept:['g7g6','d8e7','d8f6'], hint:'g7g6',
+        title:{uz:'Bolalar matidan (Scholar\'s Mate) himoya', ru:'Защита от «детского мата»', en:'Defending Scholar\'s Mate'},
+        desc:{uz:'📖 Qoida: Oq farzin h5 da f7 ga mat tahdid qilmoqda! g7-g6 yurishi matni to\'sadi va farzinni quvadi.', ru:'📖 Правило: Белый ферзь грозит матом на f7! Ход g7-g6 отражает мат и прогоняет ферзя.', en:'📖 Rule: White threatens Qxf7#! Playing g6 blocks the mate and attacks the Queen.'},
+        goal:{uz:'🎯 Vazifa: Qoralar yurishi — g6 yurib matni qaytaring!', ru:'🎯 Задача: ход чёрных — сыграйте g6!', en:'🎯 Goal: Black to move — play g6!'}},
+      { id:'l27', fen:'r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3', accept:['f1c4','f1b5'], hint:'f1c4',
+        title:{uz:'Italiya partiyasi va f7 zaif nuqtasi', ru:'Итальянская партия и слабость f7', en:'Italian Game & the Weak f7 Square'},
+        desc:{uz:'📖 Qoida: f7 (va oqlarda f2) — debyutdagi eng zaif katak, chunki uni faqat Shoh himoya qiladi! f1-c4 fili aynan f7 ni nishonga oladi.', ru:'📖 Правило: Пункт f7 — самый слабый в начале партии (защищён только королём). Слон c4 нацелен на f7!', en:'📖 Rule: f7 is the weakest square in the opening (defended only by the King). Bc4 targets it!'},
+        goal:{uz:'🎯 Vazifa: Filni f1 dan c4 ga (Italiya partiyasi) chiqaring.', ru:'🎯 Задача: выведите слона на c4 (Итальянская партия).', en:'🎯 Goal: Play Bc4 (the Italian Game).'}},
+      { id:'l28', fen:'r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4', accept:['e1g1','d2d3','c2c3','b1c3'], hint:'e1g1',
+        title:{uz:'Markazni mustahkamlash va xavfsizlik', ru:'Укрепление центра и безопасность', en:'Solid Development & Castling'},
+        desc:{uz:'📖 Qoida: Ikki ot himoyasida rokirovka yoki c3/d3 bilan mustahkam markaz qurish eng ishonchli reja.', ru:'📖 Правило: Рокировка или ход c3/d3 создают прочную позицию в центре.', en:'📖 Rule: Castling or building a solid center with c3/d3 keeps your position rock-solid.'},
+        goal:{uz:'🎯 Vazifa: Rokirovka (e1-g1) yoki d2-d3 bilan pozitsiyani mustahkamlang.', ru:'🎯 Задача: сделайте рокировку или укрепите центр ходом d3.', en:'🎯 Goal: Castle (O-O) or play d3 to solidify.'}}
     ]
   },
   {
-    id: 'm5', book: {uz:'Fisher · Taktika', ru:'Фишер · Тактика', en:'Fischer · Tactics'},
-    title: {uz:'5-bo\'lim: Taktik zarbalar', ru:'Раздел 5: Тактические удары', en:'Module 5: Tactical Strikes'},
-    lessons: [
-      { id:'l18', fen:'4k3/2q5/8/8/5N2/8/8/6K1 w - - 0 1', accept:['f4d5','f4e6'], hint:'f4e6',
-        title:{uz:'Ot vilkasi (Sanchqi)', ru:'Коневая вилка', en:'Knight Fork'},
-        desc:{uz:'Vilka — bitta figura bilan bir vaqtning o\'zida 2 ta muhim figuraga (masalan, Shoh va Farzinga) hujum qilish.', ru:'Вилка — одновременное нападение одной фигурой на две цели (например, на короля и ферзя).', en:'A Fork attacks two valuable pieces at once — especially King and Queen!'},
-        goal:{uz:'🎯 Vazifa: Otni e6 ga qo\'yib Shoh va Farzinga birga hujum qiling!', ru:'🎯 Задача: поставьте коня на e6 — вилка на короля и ферзя!', en:'🎯 Goal: Jump your Knight to e6 to fork the King and Queen!'}},
-      { id:'l19', fen:'4k3/4r3/8/8/8/8/8/4R1K1 w - - 0 1', accept:['e1e7'], hint:'e1e7',
-        title:{uz:'Bog\'lash (Pin) — qotirib qo\'yish', ru:'Связка (Pin)', en:'The Absolute Pin'},
-        desc:{uz:'Qora rux e7 da o\'z shohini to\'sib turibdi — u yonboshga qocholmaydi! Bog\'langan figuraga hujum qilish uni yutib olish demakdir.', ru:'Чёрная ладья на e7 связана со своим королём и не может уйти в сторону.', en:'The Black Rook on e7 is pinned to its King and cannot step off the e-file.'},
-        goal:{uz:'🎯 Vazifa: e1 ruxi bilan bog\'langan e7 ruxini uring!', ru:'🎯 Задача: заберите связанную ладью на e7!', en:'🎯 Goal: Capture the pinned rook on e7!'}},
-      { id:'l20', fen:'6k1/8/4r3/8/8/1B6/8/6K1 w - - 0 1', accept:['b3e6'], hint:'b3e6',
-        title:{uz:'Diagonal zarba va Bog\'lash', ru:'Диагональный удар и связка', en:'Diagonal Skewer & Pin'},
-        desc:{uz:'Fil b3 dan e6 ruxi orqali g8 shohini nishonga olgan. e6 dagi rux himoyasiz — uni darhol shoh bilan yutib olasiz!', ru:'Слон с b3 простреливает диагональ через ладью e6 до короля g8.', en:'Your Bishop on b3 pierces through e6 straight to the g8 King!'},
-        goal:{uz:'🎯 Vazifa: b3 fili bilan e6 ruxini shoh bilan yutib oling!', ru:'🎯 Задача: побейте ладью e6 слоном с шахом!', en:'🎯 Goal: Capture the e6 rook with check using your Bishop!'}}
+    id:'m5', book:{uz:'Bobbi Fisher · Taktika', ru:'Бобби Фишер · Тактика', en:'Bobby Fischer · Tactics'},
+    title:{uz:'5-bo\'lim: Taktik zarbalar (Vilka, Bog\'lash, Shashlik)', ru:'Раздел 5: Тактические удары', en:'Module 5: Tactical Strikes'},
+    lessons:[
+      { id:'l29', fen:'4k3/2q5/8/8/5N2/8/8/6K1 w - - 0 1', accept:['f4e6'], hint:'f4e6',
+        title:{uz:'Ot vilkasi (Qirollik sanchqisi)', ru:'Королевская вилка конём', en:'Royal Knight Fork'},
+        desc:{uz:'📖 Qoida (Fisher): Vilka — bitta figura bilan bir vaqtda 2 ta maqsadga hujum qilish. Ot bilan Shoh+Farzinga vilka — eng dahshatli zarba!', ru:'📖 Правило (Фишер): Вилка — двойной удар одной фигурой. Вилка на короля и ферзя выигрывает сразу!', en:'📖 Rule (Fischer): A Fork attacks two targets at once. Forking King + Queen wins on the spot!'},
+        goal:{uz:'🎯 Vazifa: Otni e6 ga sakratib Shoh va Farzinga birga hujum qiling!', ru:'🎯 Задача: поставьте коня на e6 — вилка на короля и ферзя!', en:'🎯 Goal: Jump to e6 to fork the King and Queen!'}},
+      { id:'l30', fen:'6k1/8/8/2n1b3/8/3P4/8/6K1 w - - 0 1', accept:['d3d4'], hint:'d3d4',
+        title:{uz:'Piyoda vilkasi (1 ball bilan 3 ball yutish)', ru:'Пешечная вилка', en:'Pawn Fork'},
+        desc:{uz:'📖 Qoida: Hatto oddiy piyoda ham bir vaqtda 2 ta figuraga (Ot va Filga) hujum qilib, ulardan birini yutib olishi mumkin!', ru:'📖 Правило: Даже простая пешка может атаковать две фигуры сразу и выиграть одну из них!', en:'📖 Rule: Even a humble pawn can fork two pieces and win material!'},
+        goal:{uz:'🎯 Vazifa: d3 piyodasini d4 ga surib Ot va Filga vilka bering!', ru:'🎯 Задача: сыграйте d3-d4, атакуя коня и слона одновременно!', en:'🎯 Goal: Push d4 to fork both the Knight and Bishop!'}},
+      { id:'l31', fen:'4k3/4r3/8/8/8/8/8/4R1K1 w - - 0 1', accept:['e1e7'], hint:'e1e7',
+        title:{uz:'Mutlaq bog\'lash (Pin)', ru:'Абсолютная связка (Pin)', en:'The Absolute Pin'},
+        desc:{uz:'📖 Qoida: e7 ruxi o\'z shohini to\'sib turibdi — u yonboshga qocholmaydi. Bog\'langan figuraga bosim o\'tkazing yoki uni uring.', ru:'📖 Правило: Ладья e7 связана со своим королём и не может уйти с линии «e».', en:'📖 Rule: The e7 Rook is pinned to its King and cannot move off the e-file.'},
+        goal:{uz:'🎯 Vazifa: e1 ruxi bilan bog\'langan e7 ruxini yutib oling!', ru:'🎯 Задача: заберите связанную ладью на e7!', en:'🎯 Goal: Capture the pinned rook on e7!'}},
+      { id:'l32', fen:'6k1/8/4r3/8/8/1B6/8/6K1 w - - 0 1', accept:['b3e6'], hint:'b3e6',
+        title:{uz:'Diagonal bog\'lash va zarba', ru:'Диагональная связка и удар', en:'Diagonal Pin & Capture'},
+        desc:{uz:'📖 Qoida: Fil b3 dan e6 orqali g8 shohini nishonga olgan. Qora rux himoyasiz!', ru:'📖 Правило: Слон с b3 простреливает диагональ через ладью e6 до короля g8.', en:'📖 Rule: Your b3 Bishop pierces e6 straight to the g8 King.'},
+        goal:{uz:'🎯 Vazifa: Fil bilan e6 ruxini shoh bilan yutib oling!', ru:'🎯 Задача: побейте ладью e6 слоном с шахом!', en:'🎯 Goal: Capture the e6 rook with Bxe6+!'}},
+      { id:'l33', fen:'8/8/3k4/8/8/8/3q4/R5K1 w - - 0 1', accept:['a1a6','a1d1'], hint:'a1a6',
+        title:{uz:'Shashlik (Skewer) — Shoh ortidagi Farzin', ru:'Сквозной удар (шампур)', en:'The Skewer'},
+        desc:{uz:'📖 Qoida: Shashlik — bog\'lashning aksi: avval qimmatli figura (Shoh) hujumga uchraydi, u qochganda ortidagi figura (Farzin) qo\'lga tushadi!', ru:'📖 Правило: Сквозной удар — обратная связка: атакуем короля, он уходит, и мы забираем фигуру за ним!', en:'📖 Rule: A Skewer attacks the King first — when it moves, you win the piece behind it!'},
+        goal:{uz:'🎯 Vazifa: Rux bilan d1 ga yurib Shoh va Farzinni bitta chiziqqa tizing!', ru:'🎯 Задача: сыграйте Лa1-d1, пробивая короля и ферзя по линии «d»!', en:'🎯 Goal: Play Rd1 to skewer the King and Queen along the d-file!'}},
+      { id:'l34', fen:'q3k3/8/8/8/4B3/8/4R3/6K1 w - - 0 1', accept:['e4a8'], hint:'e4a8',
+        title:{uz:'Ochilgan shoh (Discovered Check)', ru:'Вскрытый шах (Discovered Check)', en:'Discovered Check'},
+        desc:{uz:'📖 Qoida: e4 fili chetga chiqib a8 dagi Farzinni uradi, shu bilan birga uning ortidagi e2 Ruxi qora shohga shoh beradi!', ru:'📖 Правило: Слон e4 забирает ферзя a8, одновременно открывая шах от ладьи e2!', en:'📖 Rule: Your e4 Bishop captures the a8 Queen while uncovering a deadly check from your e2 Rook!'},
+        goal:{uz:'🎯 Vazifa: e4 fili bilan a8 farzinini urib ochilgan shoh bering!', ru:'🎯 Задача: заберите ферзя a8 слоном с вскрытым шахом!', en:'🎯 Goal: Capture the a8 Queen with discovered check (Bxa8+)!'}}
+    ]
+  },
+  {
+    id:'m6', book:{uz:'Nimzovich · Mening tizimim', ru:'Нимцович · Моя система', en:'Nimzowitsch · My System'},
+    title:{uz:'6-bo\'lim: Strategiya va pozitsion o\'yin', ru:'Раздел 6: Стратегия и позиционная игра', en:'Module 6: Strategy & Positional Play'},
+    lessons:[
+      { id:'l35', fen:'r4rk1/ppp2ppp/8/8/8/8/PPP2PPP/R4RK1 w - - 0 1', accept:['f1e1','a1e1','f1d1','a1d1'], hint:'f1e1',
+        title:{uz:'Ochiq liniyani Rux bilan egallash', ru:'Захват открытой линии ладьёй', en:'Seizing the Open File'},
+        desc:{uz:'📖 Qoida (Nimzovich): Piyodalarsiz ochiq vertikal (d va e) — ruxlar uchun magistral yo\'l! Ruxingizni birinchi bo\'lib ochiq liniyaga qo\'ying.', ru:'📖 Правило (Нимцович): Открытые вертикали без пешек (d и e) принадлежат ладьям! Займите их первым.', en:'📖 Rule (Nimzowitsch): Open files (d & e) are highways for Rooks. Claim them first!'},
+        goal:{uz:'🎯 Vazifa: Ruxingizni ochiq e1 (yoki d1) liniyasiga olib chiqing.', ru:'🎯 Задача: поставьте ладью на открытую линию e1 (или d1).', en:'🎯 Goal: Place a Rook on the open e1 (or d1) file.'}},
+      { id:'l36', fen:'5rk1/pp3ppp/8/8/8/8/PP3PPP/3R2K1 w - - 0 1', accept:['d1d7'], hint:'d1d7',
+        title:{uz:'7-qatorga Rux kiritish ("Oltin qator")', ru:'Вторжение ладьи на 7-ю горизонталь', en:'Rook on the 7th Rank'},
+        desc:{uz:'📖 Qoida (Nimzovich): 7-qatorga kirgan Rux raqib piyodalarini yeb bitiradi va shohni 8-qatorda qamab qo\'yadi!', ru:'📖 Правило (Нимцович): Ладья на 7-й горизонтали атакует пешки и отрезает короля соперника.', en:'📖 Rule (Nimzowitsch): A Rook on the 7th rank feasts on enemy pawns and traps the King!'},
+        goal:{uz:'🎯 Vazifa: d1 ruxini d7 ga ("oltin qator"ga) kiriting!', ru:'🎯 Задача: ворвитесь ладьёй на 7-й ряд (Лd7)!', en:'🎯 Goal: Invade the 7th rank with Rd7!'}},
+      { id:'l37', fen:'6k1/5ppp/8/3P4/8/8/5PPP/6K1 w - - 0 1', accept:['d5d6'], hint:'d5d6',
+        title:{uz:'O\'tuvchi piyodani suring!', ru:'Проходную пешку нужно двигать!', en:'Push Your Passed Pawn!'},
+        desc:{uz:'📖 Qoida (Nimzovich): Yo\'lida raqib piyodasi qolmagan piyoda — "o\'tuvchi piyoda". Uni Farzinga chiqish uchun dadil oldinga suring!', ru:'📖 Правило (Нимцович): Проходная пешка — главная сила в эндшпиле. Двигайте её вперёд!', en:'📖 Rule (Nimzowitsch): A passed pawn has no enemy pawns blocking it — push it to promote!'},
+        goal:{uz:'🎯 Vazifa: O\'tuvchi d5 piyodasini d6 ga suring!', ru:'🎯 Задача: продвиньте проходную пешку d5-d6!', en:'🎯 Goal: Push your passed pawn d5-d6!'}}
+    ]
+  },
+  {
+    id:'m7', book:{uz:'Kapablanka & Silman · Endshpil', ru:'Капабланка и Сильман · Эндшпиль', en:'Capablanca & Silman · Endgames'},
+    title:{uz:'7-bo\'lim: Endshpil (O\'yin yakuni) asoslari', ru:'Раздел 7: Основы эндшпиля', en:'Module 7: Endgame Fundamentals'},
+    lessons:[
+      { id:'l38', fen:'4k3/8/8/4P3/4K3/8/8/8 w - - 0 1', accept:['e4d5','e4f5'], hint:'e4d5',
+        title:{uz:'Endshpilda Shoh — jangovar figura!', ru:'В эндшпиле король — активная фигура!', en:'Activate Your King in the Endgame!'},
+        desc:{uz:'📖 Qoida (Kapablanka): Endshpilda Shoh piyodadan OLDINDA yurib unga yo\'l ochishi kerak! Piyoda ortida qolgan shoh g\'alaba qozonolmaydi.', ru:'📖 Правило (Капабланка): В эндшпиле король должен идти ВПЕРЕДИ своей пешки, расчищая ей дорогу!', en:'📖 Rule (Capablanca): Lead with your King IN FRONT of your pawn to clear its promotion path!'},
+        goal:{uz:'🎯 Vazifa: Shohni piyoda yonidan oldinga (d5 yoki f5 ga) olib chiqing!', ru:'🎯 Задача: ведите короля вперёд на d5 или f5!', en:'🎯 Goal: Step your King forward to d5 or f5!'}},
+      { id:'l39', fen:'8/8/8/8/p7/8/8/4K2k w - - 0 1', accept:['e1d2','e1d1'], hint:'e1d2',
+        title:{uz:'Kvadrat qoidasi (Piyodaga yetib olish)', ru:'Правило квадрата', en:'Rule of the Square'},
+        desc:{uz:'📖 Qoida: Qora a4 piyodasi a1 ga qarab ketmoqda! Shohingiz bilan a4–a1–d1–d4 kvadratining ichiga (d2 ga) kirsangiz, piyodaga yetib olasiz!', ru:'📖 Правило: Если ваш король успевает войти в «квадрат пешки» (на линию d), он догонит пешку!', en:'📖 Rule: Step inside the pawn\'s square (d2 or d1) so your King catches the a4 pawn in time!'},
+        goal:{uz:'🎯 Vazifa: Shohni d2 (yoki d1) ga yurib kvadrat ichiga kiring!', ru:'🎯 Задача: войдите королём в квадрат пешки (Крd2 или Крd1)!', en:'🎯 Goal: Enter the square with Kd2 (or Kd1)!'}},
+      { id:'l40', fen:'7k/5Q2/6K1/8/8/8/8/8 w - - 0 1', accept:['f7g7','f7f8','f7e8','f7h7'], hint:'f7g7',
+        title:{uz:'Patdan qoching — aniq mat qo\'ying!', ru:'Избегайте пата — ставьте точный мат!', en:'Avoid Stalemate — Deliver Mate!'},
+        desc:{uz:'📖 Qoida (Silman): G\'alaba qozonayotganda raqib shohiga shoh bermasdan yurishsiz qoldirish — PAT (durang)! Har doim shoh bilan mat qo\'ying.', ru:'📖 Правило (Сильман): Не оставьте короля соперника без ходов без шаха — это ПАТ (ничья)! Ставьте мат!', en:'📖 Rule (Silman): Leaving the enemy King with no legal moves without check is STALEMATE (draw)!'},
+        goal:{uz:'🎯 Vazifa: Pat qilmasdan 1 yurishda mat qo\'ying (Qg7#)!', ru:'🎯 Задача: не допустите пат — поставьте мат Фg7#!', en:'🎯 Goal: Avoid stalemate and checkmate with Qg7#!'}}
     ]
   }
 ];
@@ -3761,15 +3870,15 @@ function cxSaveLocalLearn(arr) {
 const CX = {
   mode:null, screen:'menu', chess:null, me:null, cpuMe:cxLoadLocalCpu(), color:'w', over:false,
   sel:null, last:null, gid:null, clocks:{w:0,b:0}, turn:'w', sync:0, names:{},
-  cpu:{level:1,color:'w'}, tc:CX_TCS[2], tcIdx:2, clIdx:0, lbMode:'online',
+  cpu:{level:1,color:'w',tcIdx:3,tc:CX_CPU_TCS[3]}, tc:CX_TCS[2], tcIdx:2, clIdx:0, lbMode:'online',
   thinking:false, active:false, meState:'connecting', err:'', matchConfirmed:false,
   liveAnalysis:true, movesUci:[],
   review:{active:false, running:false, runId:0, plies:[], idx:0, accW:null, accB:null, cntW:null, cntB:null},
-  liveEval:{score:{type:'cp',val:20}, badge:null, badgeSq:null, bestMove:null, lastSan:'', acc:null, plyStats:[]},
+  liveEval:{score:{type:'cp',val:20}, badge:null, badgeSq:null, bestMove:null, bestSan:'', lastSan:'', acc:null, plyStats:[], queue:Promise.resolve()},
   learn:{completed:cxLoadLocalLearn(), current:null, chess:null, sel:null, solved:false, hintArrow:null}
 };
 
-let cxSocket = null, cxCfg = {bot_link:''}, cxHandled = false, cxSf = null, cxLines = [];
+let cxSocket = null, cxCfg = {bot_link:''}, cxHandled = false, cxSf = null, cxLines = [], cxCpuTimer = null;
 let cxAnSf = null, cxAnResolve = null, cxAnBest = null, cxAnScore = null;
 let cxInit = false, cxLaunched = false, cxLibsP = null, cxBound = false;
 let cxPendingMatchData = null, cxMatchTimerInterval = null;
@@ -3800,6 +3909,14 @@ function cxLibs() {
       .catch(e => { cxLibsP = null; throw e; });
   }
   return cxLibsP;
+}
+function cxUciToSan(fen, uci) {
+  if (!fen || !uci || uci.length < 4) return uci || '';
+  try {
+    const tmp = new Chess(fen);
+    const mv = tmp.move({from: uci.slice(0,2), to: uci.slice(2,4), promotion: uci[4]});
+    return mv ? mv.san : uci;
+  } catch (e) { return uci; }
 }
 
 /* ---------- Matematik tahlil: Eval -> WDL % -> Accuracy % -> Badge ---------- */
@@ -3897,17 +4014,13 @@ function cxAnalyzeFen(fen, depth, ms) {
     cxAnBest = null;
     const turn = (fen.split(' ')[1] || 'w');
     const timer = setTimeout(() => {
-      if (cxAnResolve) {
-        cxAnSf && cxAnSf.postMessage('stop');
-      }
+      if (cxAnResolve) cxAnSf && cxAnSf.postMessage('stop');
     }, (ms || 250) + 600);
     cxAnResolve = res => {
       clearTimeout(timer);
       if (!res) return resolve(null);
-      // Stockfish bahosi navbatdagi tomon nuqtai nazaridan -> Oq nuqtai nazariga o'giramiz
       const sign = turn === 'w' ? 1 : -1;
-      const normScore = {type: res.score.type, val: res.score.val * sign};
-      resolve({score: normScore, bestMove: res.bestMove});
+      resolve({score: {type: res.score.type, val: res.score.val * sign}, bestMove: res.bestMove});
     };
     cxAnSf.postMessage('position fen ' + fen);
     cxAnSf.postMessage(`go depth ${depth || 10} movetime ${ms || 220}`);
@@ -4091,6 +4204,9 @@ function cxRenderCpuInfo() {
 function cxBuildSegs() {
   cxSeg(cxEl('tcSeg'), CX_TCS.map(([t, i]) => `${t / 60}+${i}`), CX.tcIdx, i => { CX.tcIdx = i; CX.tc = CX_TCS[i]; });
   cxSeg(cxEl('lvSeg'), CX_LEVELS.map((L, i) => `${cxT('cx_lv' + i)} (${L.elo})`), CX.cpu.level, i => CX.cpu.level = i);
+  cxSeg(cxEl('cpuTcSeg'), CX_CPU_TCS.map(([t, i]) => t === 0 ? cxT('cx_tc_unlimited') : `${t / 60}+${i}`), CX.cpu.tcIdx, i => {
+    CX.cpu.tcIdx = i; CX.cpu.tc = CX_CPU_TCS[i];
+  });
   cxSeg(cxEl('clSeg'), [cxT('cx_white'), cxT('cx_black'), cxT('cx_rand')], CX.clIdx, i => { CX.clIdx = i; CX.cpu.color = ['w', 'b', 'r'][i]; });
   cxSeg(cxEl('lbSeg'), [cxT('cx_lb_online'), cxT('cx_lb_cpu')], CX.lbMode === 'cpu' ? 1 : 0, i => {
     CX.lbMode = i === 1 ? 'cpu' : 'online';
@@ -4112,7 +4228,6 @@ async function cxLoadLeaderboard() {
       if (!isCpu) { box.textContent = cxT('cx_load_fail'); return; }
     }
   }
-  // Agar serverda hali CPU yozuvlari bo'lmasa yoki oflayn bo'lsa, foydalanuvchining lokal CPU statistikasi ko'rsatiladi
   if (isCpu && (!rows || !rows.length) && CX.cpuMe && CX.cpuMe.games > 0) {
     const nm = (CX.me && CX.me.name) || (userProfile && userProfile.name) || cxT('cx_you');
     rows = [{name: nm, rating: CX.cpuMe.rating, wins: CX.cpuMe.wins, draws: CX.cpuMe.draws, losses: CX.cpuMe.losses, best_level: CX.cpuMe.best_level}];
@@ -4177,7 +4292,7 @@ function cxBind() {
       cxDrawArrow('arrows', null, CX.color === 'b');
     } else {
       cxPaintEvalAndWDL(CX.liveEval.score, true);
-      cxRunLiveEval(null, null, null);
+      cxQueueLiveEval(null, null, null, false, CX.chess.fen());
     }
     cxRender();
   };
@@ -4408,7 +4523,6 @@ function cxStartOnlineGameActual(st) {
   CX.last = st.last ? [st.last.slice(0, 2), st.last.slice(2, 4)] : null; CX.sel = null;
   CX.names = {w: st.white, b: st.black}; CX.clocks = st.clocks; CX.turn = st.turn; CX.sync = Date.now();
   CX.matchConfirmed = false;
-  // Onlayn o'yinda Fair-Play: o'yin paytida eval/WDL/tahlil yashirin!
   cxPaintEvalAndWDL(null, false);
   cxDrawArrow('arrows', null, CX.color === 'b');
   cxEl('anPanel').classList.remove('on');
@@ -4531,6 +4645,12 @@ function cxRenderBoardInto(boardEl, chessObj, flip, opts) {
   }
 }
 
+function cxHasClock() {
+  if (CX.review.active) return false;
+  if (CX.mode === 'online') return true;
+  return CX.mode === 'cpu' && CX.cpu.tc && CX.cpu.tc[0] > 0;
+}
+
 function cxRender() {
   if (!CX.chess) return;
   const flip = CX.color === 'b';
@@ -4564,9 +4684,13 @@ function cxRender() {
   cxSetAvatar(cxEl('topAvatar'), topInfo.name, topInfo.photo);
   cxSetAvatar(cxEl('botAvatar'), botInfo.name, botInfo.photo);
 
-  const online = CX.mode === 'online';
-  cxEl('topClock').style.visibility = cxEl('botClock').style.visibility = (online && !CX.review.active) ? 'visible' : 'hidden';
-  cxEl('bLeave').style.display = (online && !CX.over) ? 'none' : '';
+  const showClk = cxHasClock();
+  cxEl('topClock').style.visibility = cxEl('botClock').style.visibility = showClk ? 'visible' : 'hidden';
+  if (showClk) {
+    cxPaint('topClock', CX.clocks[opp], !CX.over && CX.turn === opp);
+    cxPaint('botClock', CX.clocks[CX.color], !CX.over && CX.turn === CX.color);
+  }
+  cxEl('bLeave').style.display = (CX.mode === 'online' && !CX.over) ? 'none' : '';
 
   let st = '';
   if (CX.review.active) st = cxT('cx_rev_mode');
@@ -4594,6 +4718,20 @@ function cxOnSquare(sq) {
 function cxAskPromotion(cb) {
   cxOpenModal(cxT('cx_promo'), '', ['q', 'r', 'b', 'n'].map(t => ({label: CX_GL[t] + '\uFE0E  ' + cxT('cx_' + t), fn: () => cb(t)})));
 }
+function cxUpdateCpuClockOnMove(mover) {
+  if (!cxHasClock() || CX.mode !== 'cpu') return true;
+  const elapsed = (Date.now() - CX.sync) / 1000;
+  CX.clocks[mover] = Math.max(0, CX.clocks[mover] - elapsed);
+  if (CX.clocks[mover] <= 0) {
+    CX.clocks[mover] = 0;
+    cxFinishCpuGame('timeout', mover);
+    return false;
+  }
+  CX.clocks[mover] += (CX.cpu.tc[1] || 0);
+  CX.turn = mover === 'w' ? 'b' : 'w';
+  CX.sync = Date.now();
+  return true;
+}
 function cxDoMove(from, to, promo) {
   CX.sel = null;
   const uci = from + to + (promo || '');
@@ -4601,32 +4739,38 @@ function cxDoMove(from, to, promo) {
     cxSocket.emit('move', {gid: CX.gid, uci}, r => { if (r && r.error) cxToast(r.error); });
     cxRender(); return;
   }
+  if (!cxUpdateCpuClockOnMove(CX.color)) return;
   const prevFen = CX.chess.fen();
   const matBefore = cxMaterialSum(CX.chess, CX.color);
   const mv = CX.chess.move({from, to, promotion: promo});
   if (!mv) return;
   const matAfter = cxMaterialSum(CX.chess, CX.color);
+  const afterFen = CX.chess.fen();
   CX.movesUci.push(uci);
   CX.last = [from, to];
   cxBuzz();
   cxPlayMoveSound(mv);
   cxRender();
-  if (CX.liveAnalysis) cxRunLiveEval(prevFen, uci, mv.san, matAfter < matBefore);
+  if (CX.liveAnalysis) cxQueueLiveEval(prevFen, uci, mv.san, matAfter < matBefore, afterFen, CX.movesUci.length);
   cxAfterCpuPly();
 }
 
-/* ---------- Jonli tahlil (CPU o'yinida) ---------- */
-async function cxRunLiveEval(prevFen, playedUci, san, isSac) {
-  if (CX.mode !== 'cpu' || !CX.liveAnalysis || CX.review.active) return;
-  const myRun = ++CX.review.runId;
-  const curFen = CX.chess.fen();
+/* ---------- Jonli tahlil (CPU o'yinida — navbatlangan, race-condition'siz) ---------- */
+function cxQueueLiveEval(prevFen, playedUci, san, isSac, afterFen, plyCount) {
+  const sessionGame = CX.chess;
+  CX.liveEval.queue = CX.liveEval.queue.then(() =>
+    cxRunLiveEval(prevFen, playedUci, san, isSac, afterFen, plyCount, sessionGame)
+  ).catch(() => {});
+}
+async function cxRunLiveEval(prevFen, playedUci, san, isSac, afterFen, plyCount, sessionGame) {
+  if (CX.mode !== 'cpu' || !CX.liveAnalysis || CX.review.active || CX.chess !== sessionGame) return;
   let beforeRes = null;
   if (prevFen && playedUci) {
-    beforeRes = await cxAnalyzeFen(prevFen, 9, 160);
-    if (myRun !== CX.review.runId || CX.review.active) return;
+    beforeRes = await cxAnalyzeFen(prevFen, 9, 150);
+    if (CX.review.active || CX.chess !== sessionGame) return;
   }
-  const afterRes = await cxAnalyzeFen(curFen, 9, 180);
-  if (!afterRes || myRun !== CX.review.runId || CX.review.active) return;
+  const afterRes = await cxAnalyzeFen(afterFen || CX.chess.fen(), 9, 160);
+  if (!afterRes || CX.review.active || CX.chess !== sessionGame) return;
 
   CX.liveEval.score = afterRes.score;
   cxPaintEvalAndWDL(afterRes.score, true);
@@ -4640,20 +4784,25 @@ async function cxRunLiveEval(prevFen, playedUci, san, isSac) {
     const cpBef = (beforeRes.score.type === 'cp' ? beforeRes.score.val : (beforeRes.score.val > 0 ? 1000 : -1000)) * (mover === 'w' ? 1 : -1);
     const cpAft = (afterRes.score.type === 'cp' ? afterRes.score.val : (afterRes.score.val > 0 ? 1000 : -1000)) * (mover === 'w' ? 1 : -1);
     const acc = cxMoveAccuracy(myBef, myAft);
-    const bookKey = CX.movesUci.slice(0, -1).join(' ');
-    const isBook = CX.movesUci.length <= 8 && CX_BOOK[bookKey] && CX_BOOK[bookKey].includes(playedUci);
+    const bookKey = CX.movesUci.slice(0, (plyCount || CX.movesUci.length) - 1).join(' ');
+    const isBook = (plyCount || CX.movesUci.length) <= 8 && CX_BOOK[bookKey] && CX_BOOK[bookKey].includes(playedUci);
     const cls = cxClassifyMove(playedUci, beforeRes.bestMove, myBef, myAft, cpBef, cpAft, isBook, isSac);
 
-    CX.liveEval.badge = cls;
-    CX.liveEval.badgeSq = playedUci.slice(2, 4);
-    CX.liveEval.bestMove = beforeRes.bestMove;
-    CX.liveEval.lastSan = san || playedUci;
-    CX.liveEval.acc = acc;
+    // O'yinchining o'z yurishi tahlilini saqlab ko'rsatamiz (kompyuter darhol yursa ham o'yinchi o'z bahosini ko'radi)
+    if (mover === CX.color || CX.movesUci.length === plyCount) {
+      CX.liveEval.badge = cls;
+      CX.liveEval.badgeSq = playedUci.slice(2, 4);
+      CX.liveEval.bestMove = beforeRes.bestMove;
+      CX.liveEval.bestSan = cxUciToSan(prevFen, beforeRes.bestMove);
+      CX.liveEval.lastSan = san || playedUci;
+      CX.liveEval.acc = acc;
+    }
     if (mover === CX.color) CX.liveEval.plyStats.push(acc);
 
     const avgAcc = CX.liveEval.plyStats.length
       ? (CX.liveEval.plyStats.reduce((a, b) => a + b, 0) / CX.liveEval.plyStats.length) : acc;
-    const meta = CX_CLS_META[cls];
+    const showCls = CX.liveEval.badge || cls;
+    const meta = CX_CLS_META[showCls];
     const panel = cxEl('anPanel');
     panel.classList.add('on');
     cxEl('anProgWrap').style.display = 'none';
@@ -4661,10 +4810,10 @@ async function cxRunLiveEval(prevFen, playedUci, san, isSac) {
     cxEl('revNav').style.display = 'none';
     cxEl('movesStrip').style.display = 'none';
     cxEl('anMoveInfo').style.display = 'block';
-    cxEl('anMoveTitle').innerHTML = `<span class="cx-an-pill" style="background:${meta.color}${cls==='inaccuracy'?';color:#111':''}">${meta.sym}</span> ${pEsc(san || playedUci)} — ${pEsc(cxT(meta.key))}`;
+    cxEl('anMoveTitle').innerHTML = `<span class="cx-an-pill" style="background:${meta.color}${showCls==='inaccuracy'?';color:#111':''}">${meta.sym}</span> ${pEsc(CX.liveEval.lastSan)} — ${pEsc(cxT(meta.key))}`;
     cxEl('anMoveAcc').textContent = `${cxT('cx_acc_title')}: ${avgAcc.toFixed(1)}%`;
-    cxEl('anMoveDesc').textContent = (['inaccuracy','mistake','blunder'].includes(cls) && beforeRes.bestMove)
-      ? `${cxT('cx_best_was')}: ${beforeRes.bestMove} · Eval: ${cxFormatEval(afterRes.score)}`
+    cxEl('anMoveDesc').textContent = (['inaccuracy','mistake','blunder'].includes(showCls) && CX.liveEval.bestSan)
+      ? `${cxT('cx_best_was')}: ${CX.liveEval.bestSan} · Eval: ${cxFormatEval(afterRes.score)}`
       : `Eval: ${cxFormatEval(afterRes.score)}`;
     cxRender();
   }
@@ -4685,9 +4834,8 @@ async function cxStartReview() {
   cxEl('modeTag').textContent = cxT('cx_rev_mode');
   cxUpdateLiveToggle();
 
-  // Barcha pozitsiyalarni qayta tiklash
   const tmp = new Chess();
-  const plies = [{ply:0, fen:tmp.fen(), uci:null, san:'Start', score:{type:'cp',val:20}, bestMove:null, cls:null, acc:null, mover:null}];
+  const plies = [{ply:0, fen:tmp.fen(), uci:null, san:'Start', score:{type:'cp',val:20}, bestMove:null, bestSan:'', cls:null, acc:null, mover:null}];
   for (let i = 0; i < CX.movesUci.length; i++) {
     const u = CX.movesUci[i];
     const mover = tmp.turn();
@@ -4695,7 +4843,7 @@ async function cxStartReview() {
     const mv = tmp.move({from: u.slice(0,2), to: u.slice(2,4), promotion: u[4]});
     if (!mv) break;
     const matAfter = cxMaterialSum(tmp, mover);
-    plies.push({ply:i+1, fen:tmp.fen(), uci:u, san:mv.san, mover, isSac: matAfter < matBefore, score:null, bestMove:null, cls:null, acc:null});
+    plies.push({ply:i+1, fen:tmp.fen(), uci:u, san:mv.san, mover, isSac: matAfter < matBefore, score:null, bestMove:null, bestSan:'', cls:null, acc:null});
   }
   CX.review.plies = plies;
   CX.review.idx = plies.length - 1;
@@ -4710,7 +4858,6 @@ async function cxStartReview() {
   cxPaintEvalAndWDL({type:'cp', val:20}, true);
   cxRender();
 
-  // Har bir pozitsiyani Stockfish orqali baholash
   const total = plies.length;
   for (let i = 0; i < total; i++) {
     if (runId !== CX.review.runId) return;
@@ -4721,8 +4868,7 @@ async function cxStartReview() {
 
     const tChk = new Chess(plies[i].fen);
     if (tChk.in_checkmate()) {
-      const winnerW = tChk.turn() === 'b';
-      plies[i].score = {type:'mate', val: winnerW ? 1 : -1};
+      plies[i].score = {type:'mate', val: tChk.turn() === 'b' ? 1 : -1};
       plies[i].bestMove = null;
     } else if (tChk.in_draw()) {
       plies[i].score = {type:'cp', val:0};
@@ -4735,7 +4881,6 @@ async function cxStartReview() {
     }
   }
 
-  // Har bir yurishni tasniflash va aniqlik hisoblash
   const accWList = [], accBList = [];
   const cntW = {best:0, good:0, inaccuracy:0, mistake:0, blunder:0};
   const cntB = {best:0, good:0, inaccuracy:0, mistake:0, blunder:0};
@@ -4751,7 +4896,8 @@ async function cxStartReview() {
     const isBook = i <= 8 && CX_BOOK[bookKey] && CX_BOOK[bookKey].includes(cur.uci);
 
     cur.acc = cxMoveAccuracy(myBef, myAft);
-    cur.bestMove = prev.bestMove; // bu yurishdan oldingi eng yaxshi yurish
+    cur.bestMove = prev.bestMove;
+    cur.bestSan = cxUciToSan(prev.fen, prev.bestMove);
     cur.cls = cxClassifyMove(cur.uci, prev.bestMove, myBef, myAft, cpBef, cpAft, isBook, cur.isSac);
 
     const bucket = (cur.cls === 'brilliant' || cur.cls === 'book') ? 'best' : cur.cls;
@@ -4817,9 +4963,7 @@ function cxRenderReviewStep() {
   cxEl('revLast').disabled = CX.review.idx >= CX.review.plies.length - 1;
 
   const chips = cxEl('movesStrip').children;
-  for (let i = 0; i < chips.length; i++) {
-    chips[i].classList.toggle('cur', i + 1 === CX.review.idx);
-  }
+  for (let i = 0; i < chips.length; i++) chips[i].classList.toggle('cur', i + 1 === CX.review.idx);
   if (CX.review.idx > 0 && chips[CX.review.idx - 1]) {
     chips[CX.review.idx - 1].scrollIntoView({inline: 'nearest', block: 'nearest'});
   }
@@ -4833,23 +4977,35 @@ function cxRenderReviewStep() {
     const mvNum = Math.ceil(CX.review.idx / 2) + (ply.mover === 'w' ? '.' : '…');
     cxEl('anMoveTitle').innerHTML = `<span class="cx-an-pill" style="background:${meta.color}${ply.cls==='inaccuracy'?';color:#111':''}">${meta.sym}</span> ${mvNum} ${pEsc(ply.san)} — ${pEsc(cxT(meta.key))}`;
     cxEl('anMoveAcc').textContent = ply.acc != null ? `${ply.acc.toFixed(0)}%` : '';
-    cxEl('anMoveDesc').textContent = (['inaccuracy','mistake','blunder'].includes(ply.cls) && ply.bestMove)
-      ? `${cxT('cx_best_was')}: ${ply.bestMove} · Eval: ${cxFormatEval(ply.score)}`
+    cxEl('anMoveDesc').textContent = (['inaccuracy','mistake','blunder'].includes(ply.cls) && (ply.bestSan || ply.bestMove))
+      ? `${cxT('cx_best_was')}: ${ply.bestSan || ply.bestMove} · Eval: ${cxFormatEval(ply.score)}`
       : `Eval: ${cxFormatEval(ply.score)}`;
   }
 }
 
-/* ---------- Soat ---------- */
+/* ---------- Soat (Onlayn + Kompyuter) ---------- */
 function cxPaint(id, t, run) {
   const e = cxEl(id); e.textContent = cxFmt(t);
   e.classList.toggle('run', run); e.classList.toggle('low', t < 20 && run);
 }
 setInterval(() => {
-  if (CX.mode !== 'online' || CX.screen !== 'game' || !CX.gid || !CX.active || CX.review.active) return;
+  if (CX.screen !== 'game' || !CX.active || CX.review.active) return;
+  if (!cxHasClock()) return;
+  if (CX.mode === 'online' && !CX.gid) return;
   const t = {...CX.clocks};
-  if (!CX.over) t[CX.turn] = Math.max(0, t[CX.turn] - (Date.now() - CX.sync) / 1000);
+  if (!CX.over) {
+    t[CX.turn] = Math.max(0, t[CX.turn] - (Date.now() - CX.sync) / 1000);
+    if (CX.mode === 'cpu' && t[CX.turn] <= 0) {
+      CX.clocks[CX.turn] = 0;
+      const opp = CX.color === 'w' ? 'b' : 'w';
+      cxPaint('topClock', t[opp], false); cxPaint('botClock', t[CX.color], false);
+      cxFinishCpuGame('timeout', CX.turn);
+      return;
+    }
+  }
   const opp = CX.color === 'w' ? 'b' : 'w';
-  cxPaint('topClock', t[opp], !CX.over && CX.turn === opp); cxPaint('botClock', t[CX.color], !CX.over && CX.turn === CX.color);
+  cxPaint('topClock', t[opp], !CX.over && CX.turn === opp);
+  cxPaint('botClock', t[CX.color], !CX.over && CX.turn === CX.color);
 }, 250);
 
 /* ---------- Kompyuter (Stockfish) ---------- */
@@ -4861,19 +5017,28 @@ function cxInitSF() {
   cxSf.onmessage = e => cxOnSF(String(e.data));
   cxSf.postMessage('uci'); cxSf.postMessage('isready');
 }
-function cxStopCpu() { CX.thinking = false; if (cxSf) { cxSf.terminate(); cxSf = null; } }
+function cxStopCpu() {
+  CX.thinking = false;
+  if (cxCpuTimer) { clearTimeout(cxCpuTimer); cxCpuTimer = null; }
+  if (cxSf) { cxSf.terminate(); cxSf = null; }
+}
 function cxStartCpu() {
   cxStopCpu(); cxStopAnSF(); cxCloseModal();
   CX.mode = 'cpu'; CX.gid = null; CX.chess = new Chess(); CX.over = false; CX.sel = null; CX.last = null;
   CX.movesUci = [];
   CX.review.active = false;
-  CX.liveEval = {score:{type:'cp',val:20}, badge:null, badgeSq:null, bestMove:null, lastSan:'', acc:null, plyStats:[]};
+  CX.liveEval = {score:{type:'cp',val:20}, badge:null, badgeSq:null, bestMove:null, bestSan:'', lastSan:'', acc:null, plyStats:[], queue:Promise.resolve()};
   CX.color = CX.cpu.color === 'r' ? (Math.random() < .5 ? 'w' : 'b') : CX.cpu.color;
+  const base = (CX.cpu.tc && CX.cpu.tc[0]) || 0;
+  CX.clocks = {w: base, b: base};
+  CX.turn = 'w';
+  CX.sync = Date.now();
   cxEl('playBtns').style.display = 'flex';
   cxEl('bDraw').style.display = 'none';
   cxEl('bAnalyze').style.display = 'none';
   cxEl('anPanel').classList.remove('on');
-  cxEl('modeTag').textContent = `🤖 ${cxT('cx_lv' + CX.cpu.level)} (${CX_LEVELS[CX.cpu.level].elo})`;
+  const tcTxt = base > 0 ? ` · ${base / 60}+${CX.cpu.tc[1]}` : '';
+  cxEl('modeTag').textContent = `🤖 ${cxT('cx_lv' + CX.cpu.level)} (${CX_LEVELS[CX.cpu.level].elo})${tcTxt}`;
   cxUpdateLiveToggle();
   cxPaintEvalAndWDL(CX.liveEval.score, CX.liveAnalysis);
   cxDrawArrow('arrows', null, CX.color === 'b');
@@ -4885,9 +5050,10 @@ function cxBookMove() {
   const c = CX_BOOK[key]; return c ? c[Math.floor(Math.random() * c.length)] : null;
 }
 function cxCpuMove() {
-  CX.thinking = true; CX.cpuT0 = Date.now(); CX.cpuMinMs = 800 + Math.random() * 600; cxRender();
+  CX.thinking = true; CX.cpuT0 = Date.now(); CX.cpuMinMs = 600 + Math.random() * 500; cxRender();
   const bm = cxBookMove();
-  if (bm) { setTimeout(() => cxApplyCpu(bm), 450 + Math.random() * 500); return; }
+  const game = CX.chess;
+  if (bm) { cxCpuTimer = setTimeout(() => { if (CX.chess === game) cxApplyCpu(bm); }, 450 + Math.random() * 400); return; }
   const L = CX_LEVELS[CX.cpu.level]; cxInitSF(); cxLines = [];
   cxSf.postMessage('setoption name Skill Level value ' + L.skill);
   cxSf.postMessage('setoption name MultiPV value ' + L.pv);
@@ -4910,22 +5076,25 @@ function cxOnSF(msg) {
     }
     const wait = Math.max(0, (CX.cpuT0 || 0) + (CX.cpuMinMs || 0) - Date.now());
     const game = CX.chess;
-    if (wait > 0) setTimeout(() => { if (CX.chess === game) cxApplyCpu(mv); }, wait);
+    if (wait > 0) cxCpuTimer = setTimeout(() => { if (CX.chess === game) cxApplyCpu(mv); }, wait);
     else cxApplyCpu(mv);
   }
 }
 function cxApplyCpu(uci) {
   if (!CX.thinking || CX.over) return;
+  const opp = CX.color === 'w' ? 'b' : 'w';
+  if (!cxUpdateCpuClockOnMove(opp)) return;
   const prevFen = CX.chess.fen();
   let mv = CX.chess.move({from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4]});
   if (!mv) { const all = CX.chess.moves({verbose: true}); const m = all[Math.floor(Math.random() * all.length)]; mv = CX.chess.move(m); uci = m.from + m.to + (m.promotion || ''); }
   CX.thinking = false;
+  const afterFen = CX.chess.fen();
   CX.movesUci.push(uci);
   CX.last = [mv.from, mv.to];
   cxBuzz();
   if (mv) cxPlayMoveSound(mv);
   cxRender();
-  if (CX.liveAnalysis) cxRunLiveEval(prevFen, uci, mv.san, false);
+  if (CX.liveAnalysis) cxQueueLiveEval(prevFen, uci, mv.san, false, afterFen, CX.movesUci.length);
   cxAfterCpuPly();
 }
 function cxAfterCpuPly() {
@@ -4945,7 +5114,8 @@ function cxApplyLocalCpuElo(score, level) {
   CX.cpuMe = c; cxSaveLocalCpu(c);
   return {old: oldR, new: newR};
 }
-function cxFinishCpuGame(forcedReason) {
+function cxFinishCpuGame(forcedReason, timeoutLoser) {
+  if (CX.over) return;
   CX.over = true;
   cxStopCpu();
   playChessSound('over');
@@ -4957,6 +5127,11 @@ function cxFinishCpuGame(forcedReason) {
   let title, sub, score, reason;
   if (forcedReason === 'resign') {
     title = cxT('cx_lose'); sub = cxT('cx_resigned'); score = 0; reason = 'resign';
+  } else if (forcedReason === 'timeout') {
+    const playerLost = timeoutLoser === CX.color;
+    score = playerLost ? 0 : 1;
+    title = playerLost ? cxT('cx_lose') : cxT('cx_win');
+    sub = cxReason('timeout'); reason = 'timeout';
   } else if (CX.chess.in_checkmate()) {
     const winner = CX.chess.turn() === 'w' ? 'b' : 'w';
     score = winner === CX.color ? 1 : 0;
@@ -4981,7 +5156,9 @@ function cxFinishCpuGame(forcedReason) {
   };
 
   if (cxSocket && cxSocket.connected && CX.movesUci.length >= 2) {
-    cxSocket.emit('cpu_finish', {level: CX.cpu.level, color: CX.color, moves: CX.movesUci, reason}, res => {
+    cxSocket.emit('cpu_finish', {
+      level: CX.cpu.level, color: CX.color, moves: CX.movesUci, reason, timeout_loser: timeoutLoser || ''
+    }, res => {
       if (res && res.ok && res.rating) {
         if (res.cpu_me) { CX.cpuMe = res.cpu_me; cxSaveLocalCpu(res.cpu_me); }
         cxRenderMe();
@@ -5002,7 +5179,7 @@ function cxShowEndCpu(t, x) {
   cxOpenModal(t, x, btns);
 }
 
-/* ---------- Shaxmat Maktabi (0 dan o'rgatish) ---------- */
+/* ---------- Shaxmat Maktabi (40 ta dars — 8 bo'lim) ---------- */
 function cxAllLessons() {
   const out = [];
   CX_ACADEMY.forEach(m => m.lessons.forEach(l => out.push({...l, mod: m})));
@@ -5017,19 +5194,30 @@ function cxRenderAcademyList() {
 
   const host = cxEl('learnModules');
   host.innerHTML = '';
-  let num = 1;
+  let num = 1, openedFirstUnfinished = false;
   CX_ACADEMY.forEach(m => {
-    const card = document.createElement('div'); card.className = 'cx-mod-card';
-    card.innerHTML = `<div class="cx-mod-hdr"><div class="cx-mod-title">${pEsc(cxLoc(m.title))}</div><span class="cx-mod-book">📘 ${pEsc(cxLoc(m.book))}</span></div>`;
+    const mDone = m.lessons.filter(l => doneSet.has(l.id)).length;
+    const isAllDone = mDone === m.lessons.length;
+    const shouldOpen = !isAllDone && !openedFirstUnfinished;
+    if (shouldOpen) openedFirstUnfinished = true;
+
+    const det = document.createElement('details');
+    det.className = 'cx-mod-card';
+    if (shouldOpen) det.open = true;
+
+    const sum = document.createElement('summary');
+    sum.innerHTML = `<div class="cx-mod-hdr"><div class="cx-mod-title">${pEsc(cxLoc(m.title))}</div><span class="cx-mod-cnt${isAllDone ? ' all' : ''}">${isAllDone ? '✓ ' : ''}${mDone}/${m.lessons.length}</span></div><div class="cx-mod-meta"><span class="cx-mod-book">📘 ${pEsc(cxLoc(m.book))}</span></div>`;
+    det.append(sum);
+
     m.lessons.forEach(l => {
       const isDone = doneSet.has(l.id);
       const item = document.createElement('div'); item.className = 'cx-les-item' + (isDone ? ' done' : '');
       item.innerHTML = `<div class="cx-les-num">${isDone ? '✓' : num}</div><div class="cx-les-info"><div class="cx-les-name">${pEsc(cxLoc(l.title))}</div><div class="cx-les-sub">${pEsc(cxLoc(l.goal))}</div></div><span style="color:var(--muted);font-size:16px;">→</span>`;
       item.onclick = () => cxOpenLesson(l.id);
-      card.append(item);
+      det.append(item);
       num++;
     });
-    host.append(card);
+    host.append(det);
   });
 }
 function cxOpenLesson(id) {
@@ -5060,7 +5248,7 @@ function cxRenderLesson() {
   cxEl('lesBookTag').textContent = '📘 ' + cxLoc(les.mod.book);
   cxEl('lesStepTag').textContent = `${les.idx + 1} / ${les.total}`;
   cxEl('lesTitle').textContent = cxLoc(les.title);
-  cxEl('lesDesc').textContent = cxLoc(les.desc);
+  cxEl('lesRule').textContent = cxLoc(les.desc);
   cxEl('lesGoal').textContent = cxLoc(les.goal);
 
   const flip = (les.fen.split(' ')[1] === 'b');
