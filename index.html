@@ -248,47 +248,130 @@ body.light .tk-form input[type=date]{color-scheme:light}
 
 /* ===== CHESS MODULE (♟ Shaxmat) ===== */
 #view-chess{--cx-light:#eeeed2;--cx-dark:#769656;--cx-bw:min(100vw - 32px,488px);user-select:none;-webkit-user-select:none}
+#view-chess .cx-board-wrap.has-eval{--cx-bw:min(100vw - 60px,460px)}
 body.chess-on .profile-header,body.chess-on .today-widget{display:none!important}
 .cx-screen{display:none;max-width:520px;margin:0 auto}
 .cx-screen.on{display:block}
 .cx-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--text)}
 .cx-hint{color:var(--muted);font-size:13px;margin-top:4px;line-height:1.4}
 .cx-h{font-family:'Syne',sans-serif;font-size:17px;font-weight:800;margin:4px 0 10px;color:var(--text)}
-.cx-big{display:block;width:100%;padding:14px;margin:8px 0;border:0;border-radius:14px;background:var(--accent);color:#fff;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;transition:transform .15s,opacity .15s}
+.cx-big{display:block;width:100%;padding:13px 14px;margin:7px 0;border:0;border-radius:14px;background:var(--accent);color:#fff;font-size:14.5px;font-weight:700;font-family:inherit;cursor:pointer;transition:transform .15s,opacity .15s}
 .cx-big:active{transform:scale(.97);opacity:.9}
 .cx-big.cx-alt{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
+.cx-big.cx-learn-btn{background:linear-gradient(135deg,#059669,#10b981);color:#fff}
+.cx-big.cx-review-btn{background:linear-gradient(135deg,#2563eb,#06b6d4);color:#fff}
 .cx-seg{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
-.cx-seg button{flex:1;min-width:64px;padding:10px 6px;border:1px solid var(--border);border-radius:11px;background:var(--surface2);color:var(--text);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.cx-seg button{flex:1;min-width:64px;padding:10px 6px;border:1px solid var(--border);border-radius:11px;background:var(--surface2);color:var(--text);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:all .18s}
 .cx-seg button.sel{background:var(--accent);color:#fff;border-color:var(--accent)}
-#cx-board{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);width:var(--cx-bw);aspect-ratio:1;margin:0 auto;border-radius:8px;overflow:hidden;touch-action:manipulation;box-shadow:var(--card-shadow)}
-.cx-sq{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;aspect-ratio:1/1;font-size:calc(var(--cx-bw) / 8 * .82);line-height:1}
+
+/* Board + Eval Bar + Arrows + Coordinates + Badges */
+.cx-board-wrap{display:flex;align-items:stretch;justify-content:center;gap:6px;margin:0 auto}
+.cx-eval-bar{display:none;position:relative;width:22px;border-radius:7px;overflow:hidden;background:#262421;border:1px solid var(--border);flex-shrink:0;box-shadow:var(--card-shadow)}
+.cx-board-wrap.has-eval .cx-eval-bar{display:block}
+.cx-eval-fill{position:absolute;left:0;right:0;bottom:0;background:#f4f4f0;transition:height .45s cubic-bezier(.4,0,.2,1)}
+.cx-eval-bar.flipped .cx-eval-fill{bottom:auto;top:0}
+.cx-eval-txt{position:absolute;left:0;right:0;text-align:center;font-size:9px;font-weight:800;line-height:1;padding:3px 1px;z-index:2;letter-spacing:-.3px;font-variant-numeric:tabular-nums}
+.cx-eval-txt.top{top:2px;color:#f4f4f0}
+.cx-eval-txt.bot{bottom:2px;color:#111}
+.cx-board-stage{position:relative;width:var(--cx-bw);aspect-ratio:1;border-radius:8px;overflow:hidden;box-shadow:var(--card-shadow);flex-shrink:0}
+#cx-board,#cx-learn-board{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);width:100%;height:100%;touch-action:manipulation}
+#cx-arrows,#cx-learn-arrows{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+.cx-sq{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;aspect-ratio:1/1;font-size:calc(var(--cx-bw) / 8 * .80);line-height:1}
 .cx-sq.l{background-color:var(--cx-light)}.cx-sq.d{background-color:var(--cx-dark)}
-.cx-sq.last{box-shadow:inset 0 0 0 100px rgba(255,235,59,.45)}
+.cx-sq.last{box-shadow:inset 0 0 0 100px rgba(246,246,105,.52)}
 .cx-sq.sel{box-shadow:inset 0 0 0 100px rgba(60,150,255,.55)}
 .cx-sq.chk{background-image:radial-gradient(circle,rgba(255,0,0,.95),rgba(255,0,0,0) 72%)}
-.cx-sq.mv::after{content:"";position:absolute;width:30%;height:30%;border-radius:50%;background:rgba(0,0,0,.28)}
-.cx-sq.cap::after{width:92%;height:92%;background:none;border:4px solid rgba(0,0,0,.3)}
+.cx-sq.mv::after{content:"";position:absolute;width:30%;height:30%;border-radius:50%;background:rgba(0,0,0,.28);z-index:2}
+.cx-sq.cap::after{width:90%;height:90%;background:none;border:4px solid rgba(0,0,0,.3);z-index:2}
+.cx-pc{position:relative;z-index:3}
 .cx-pc.w{color:#fff;text-shadow:0 0 2px #000,0 0 2px #000,0 0 3px #000}
 .cx-pc.b{color:#111;text-shadow:0 0 1px #fff,0 0 1px #fff}
-.cx-bar{display:flex;justify-content:space-between;align-items:center;width:var(--cx-bw);margin:8px auto}
+.cx-coord{position:absolute;font-size:9px;font-weight:800;line-height:1;pointer-events:none;z-index:2;opacity:.88}
+.cx-coord.rk{top:2px;left:3px}
+.cx-coord.fl{bottom:2px;right:3px}
+.cx-sq.l .cx-coord{color:#769656}
+.cx-sq.d .cx-coord{color:#eeeed2}
+.cx-badge{position:absolute;top:1px;right:1px;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#fff;z-index:6;box-shadow:0 1px 4px rgba(0,0,0,.45);border:1.5px solid #fff;line-height:1;pointer-events:none}
+.cx-badge.brilliant{background:#1baca6}
+.cx-badge.best{background:#81b64c}
+.cx-badge.good{background:#96bc4b}
+.cx-badge.book{background:#a88865;font-size:10px}
+.cx-badge.inaccuracy{background:#f7c631;color:#111}
+.cx-badge.mistake{background:#e68a2e}
+.cx-badge.blunder{background:#ca3431}
+
+/* WDL Bar & Analysis Panel */
+.cx-wdl-wrap{width:100%;max-width:488px;margin:6px auto 4px;display:none}
+.cx-wdl-wrap.on{display:block}
+.cx-wdl-bar{display:flex;height:20px;border-radius:10px;overflow:hidden;border:1px solid var(--border);font-size:10.5px;font-weight:800;line-height:20px;text-align:center;box-shadow:var(--card-shadow)}
+.cx-wdl-w{background:#f4f4f0;color:#111;transition:width .4s ease;white-space:nowrap;overflow:hidden}
+.cx-wdl-d{background:#64748b;color:#fff;transition:width .4s ease;white-space:nowrap;overflow:hidden}
+.cx-wdl-b{background:#1e293b;color:#f8fafc;transition:width .4s ease;white-space:nowrap;overflow:hidden}
+.cx-wdl-leg{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-top:3px;padding:0 2px}
+
+.cx-an-panel{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:10px 12px;margin:8px auto;max-width:488px;display:none;box-shadow:var(--card-shadow)}
+.cx-an-panel.on{display:block}
+.cx-an-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.cx-an-move{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:700;color:var(--text)}
+.cx-an-pill{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;border-radius:11px;font-size:11px;font-weight:800;color:#fff}
+.cx-an-sub{font-size:12px;color:var(--muted);line-height:1.4}
+.cx-acc-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 4px}
+.cx-acc-box{background:var(--surface2);border:1px solid var(--border);border-radius:11px;padding:8px 10px;text-align:center}
+.cx-acc-lbl{font-size:11px;color:var(--muted);margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cx-acc-val{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--accent3)}
+.cx-acc-counts{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:4px;font-size:10.5px;font-weight:700}
+.cx-nav-row{display:flex;gap:6px;margin-top:8px}
+.cx-nav-row button{flex:1;padding:8px 4px;border-radius:10px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
+.cx-nav-row button:disabled{opacity:.38;cursor:default}
+.cx-moves-strip{display:flex;gap:4px;overflow-x:auto;padding:6px 0 2px;scrollbar-width:none;margin-top:4px}
+.cx-moves-strip::-webkit-scrollbar{display:none}
+.cx-mchip{flex:none;padding:4px 8px;border-radius:8px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-size:11.5px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.cx-mchip.cur{background:var(--accent);color:#fff;border-color:var(--accent)}
+.cx-mchip i{font-style:normal;font-size:10px;font-weight:800}
+.cx-prog{height:6px;border-radius:4px;background:var(--surface2);overflow:hidden;margin:6px 0}
+.cx-prog>div{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .25s}
+.cx-live-toggle{display:inline-flex;align-items:center;gap:6px;background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:6px 11px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
+.cx-live-toggle.on{border-color:var(--green);color:var(--green);background:rgba(0,230,118,.1)}
+
+/* Player Bars, Clocks, Modals, Leaderboard */
+.cx-bar{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:488px;margin:7px auto}
 .cx-bar .cx-nm{font-weight:700;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
 .cx-user-wrap{display:flex;align-items:center;gap:8px;min-width:0;max-width:68%}
 .cx-avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12.5px;color:#fff;flex-shrink:0;overflow:hidden;border:1px solid var(--border)}
 .cx-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
 .cx-lb-left{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
-.cx-clock{font:700 19px ui-monospace,Menlo,monospace;background:var(--surface2);border:1px solid var(--border);padding:4px 10px;border-radius:9px;min-width:78px;text-align:center}
+.cx-clock{font:700 18px ui-monospace,Menlo,monospace;background:var(--surface2);border:1px solid var(--border);padding:4px 10px;border-radius:9px;min-width:74px;text-align:center}
 .cx-clock.run{background:var(--accent);color:#fff;border-color:var(--accent)}.cx-clock.low{background:#d33;color:#fff;border-color:#d33}
-#cx-status{text-align:center;margin:8px 0;min-height:22px;color:var(--muted);font-size:13.5px}
-.cx-row{display:flex;gap:8px;width:var(--cx-bw);margin:0 auto}.cx-row button{flex:1}
+#cx-status{text-align:center;margin:6px 0;min-height:20px;color:var(--muted);font-size:13px}
+.cx-row{display:flex;gap:8px;width:100%;max-width:488px;margin:0 auto}.cx-row button{flex:1}
 #cx-modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:800}
 #cx-modal.on{display:flex}
-.cx-box{background:var(--surface);color:var(--text);border:1px solid var(--border);padding:20px;border-radius:18px;width:min(86vw,340px);text-align:center;box-shadow:var(--card-shadow)}
+.cx-box{background:var(--surface);color:var(--text);border:1px solid var(--border);padding:20px;border-radius:18px;width:min(88vw,350px);text-align:center;box-shadow:var(--card-shadow)}
 .cx-box h2{font-family:'Syne',sans-serif;font-size:18px;margin-bottom:6px}
-.cx-box p{white-space:pre-line;color:var(--muted);font-size:13.5px;margin-bottom:6px}
-#cx-toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:rgba(0,0,0,.8);color:#fff;padding:10px 16px;border-radius:12px;display:none;z-index:801;max-width:90vw;text-align:center;font-size:13px}
+.cx-box p{white-space:pre-line;color:var(--muted);font-size:13.5px;margin-bottom:8px}
+#cx-toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:rgba(0,0,0,.84);color:#fff;padding:10px 16px;border-radius:12px;display:none;z-index:801;max-width:90vw;text-align:center;font-size:13px}
 .cx-lb{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;margin:6px 0;background:var(--surface);border:1px solid var(--border);border-radius:12px;font-size:13.5px}
-.cx-lb b{font-weight:700;white-space:nowrap;color:var(--accent3)}
+.cx-lb b{font-weight:700;white-space:nowrap;color:var(--accent3);font-size:12.5px}
 .cx-link{word-break:break-all;background:var(--surface2);border:1px solid var(--border);padding:10px;border-radius:12px;font-size:13px;user-select:text;-webkit-user-select:text;margin-bottom:8px}
+
+/* Chess Academy (0 dan o'rgatish) */
+.cx-mod-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:12px 14px;margin-bottom:10px;box-shadow:var(--card-shadow)}
+.cx-mod-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.cx-mod-title{font-family:'Syne',sans-serif;font-size:14.5px;font-weight:800;color:var(--text)}
+.cx-mod-book{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:20px;background:rgba(58,134,255,.15);color:var(--accent3)}
+.cx-les-item{display:flex;align-items:center;gap:10px;padding:9px 10px;margin-top:6px;border-radius:11px;background:var(--surface2);border:1px solid var(--border);cursor:pointer;transition:transform .15s}
+.cx-les-item:active{transform:scale(.98)}
+.cx-les-item.done{border-color:rgba(0,230,118,.45);background:rgba(0,230,118,.08)}
+.cx-les-num{width:26px;height:26px;border-radius:8px;background:var(--accent);color:#fff;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cx-les-item.done .cx-les-num{background:var(--green);color:#000}
+.cx-les-info{flex:1;min-width:0}
+.cx-les-name{font-size:13px;font-weight:700;color:var(--text)}
+.cx-les-sub{font-size:11px;color:var(--muted);margin-top:1px}
+.cx-learn-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 14px;margin-bottom:10px;border-left:4px solid #10b981}
+.cx-learn-fb{margin-top:8px;padding:9px 12px;border-radius:11px;font-size:12.5px;font-weight:600;line-height:1.4;display:none}
+.cx-learn-fb.ok{display:block;background:rgba(0,230,118,.14);border:1px solid rgba(0,230,118,.4);color:var(--green)}
+.cx-learn-fb.err{display:block;background:rgba(255,77,77,.14);border:1px solid rgba(255,77,77,.4);color:var(--red)}
+.cx-learn-fb.info{display:block;background:rgba(58,134,255,.14);border:1px solid rgba(58,134,255,.4);color:var(--accent3)}
 </style>
 </head>
 <body>
@@ -459,11 +542,16 @@ body.chess-on .profile-header,body.chess-on .today-widget{display:none!important
     <button class="cx-big" id="cx-bRandom" data-i18n="cx_random">🌍 Tasodifiy raqib</button>
     <button class="cx-big cx-alt" id="cx-bInvite" data-i18n="cx_invite">🔗 Do'stni taklif qilish</button>
     <button class="cx-big cx-alt" id="cx-bCpu" data-i18n="cx_cpu">🤖 Kompyuter bilan o'ynash</button>
-    <button class="cx-big cx-alt" id="cx-bTop" data-i18n="cx_top">🏆 Reyting</button>
+    <button class="cx-big cx-learn-btn" id="cx-bLearn" data-i18n="cx_learn">🎓 Shaxmatni 0 dan o'rganish</button>
+    <button class="cx-big cx-alt" id="cx-bTop" data-i18n="cx_top">🏆 Reyting jadvali</button>
   </section>
 
   <section id="cx-cpu" class="cx-screen">
     <div class="cx-h" data-i18n="cx_cpu_title">🤖 Kompyuter bilan</div>
+    <div class="card" style="padding:10px 12px;margin-bottom:10px;border-left:4px solid var(--accent3);">
+      <div id="cx-cpuMeInfo" style="font-size:13px;font-weight:700;color:var(--text);"></div>
+      <div class="cx-hint" data-i18n="cx_cpu_elo_hint">Har bir daraja o'z Elo reytingiga ega (600–2100). G'alabalar kompyuter reytingingizni oshiradi!</div>
+    </div>
     <div class="onboard-label" data-i18n="cx_level">Qiyinlik</div>
     <div class="cx-seg" id="cx-lvSeg"></div>
     <div class="onboard-label" data-i18n="cx_color">Rang</div>
@@ -479,6 +567,24 @@ body.chess-on .profile-header,body.chess-on .today-widget{display:none!important
   </section>
 
   <section id="cx-game" class="cx-screen">
+    <div style="display:flex;justify-content:space-between;align-items:center;max-width:488px;margin:0 auto 4px;gap:6px;">
+      <span id="cx-modeTag" style="font-size:11.5px;font-weight:700;color:var(--accent3);"></span>
+      <button type="button" id="cx-bLiveAn" class="cx-live-toggle" style="display:none;"></button>
+    </div>
+
+    <div class="cx-wdl-wrap" id="cx-wdlWrap">
+      <div class="cx-wdl-bar">
+        <div class="cx-wdl-w" id="cx-wdlW" style="width:24%">24%</div>
+        <div class="cx-wdl-d" id="cx-wdlD" style="width:52%">52%</div>
+        <div class="cx-wdl-b" id="cx-wdlB" style="width:24%">24%</div>
+      </div>
+      <div class="cx-wdl-leg">
+        <span id="cx-wdlLegW">⚪ Oq</span>
+        <span id="cx-wdlLegD">🤝 Durrang</span>
+        <span id="cx-wdlLegB">⚫ Qora</span>
+      </div>
+    </div>
+
     <div class="cx-bar">
       <div class="cx-user-wrap">
         <div class="cx-avatar" id="cx-topAvatar">U</div>
@@ -486,7 +592,19 @@ body.chess-on .profile-header,body.chess-on .today-widget{display:none!important
       </div>
       <span class="cx-clock" id="cx-topClock">--:--</span>
     </div>
-    <div id="cx-board"></div>
+
+    <div class="cx-board-wrap" id="cx-boardWrap">
+      <div class="cx-eval-bar" id="cx-evalBar">
+        <div class="cx-eval-fill" id="cx-evalFill" style="height:50%"></div>
+        <div class="cx-eval-txt top" id="cx-evalTop"></div>
+        <div class="cx-eval-txt bot" id="cx-evalBot">0.0</div>
+      </div>
+      <div class="cx-board-stage">
+        <div id="cx-board"></div>
+        <svg id="cx-arrows" viewBox="0 0 800 800"></svg>
+      </div>
+    </div>
+
     <div class="cx-bar">
       <div class="cx-user-wrap">
         <div class="cx-avatar" id="cx-botAvatar">U</div>
@@ -495,9 +613,50 @@ body.chess-on .profile-header,body.chess-on .today-widget{display:none!important
       <span class="cx-clock" id="cx-botClock">--:--</span>
     </div>
     <div id="cx-status"></div>
-    <div class="cx-row">
+
+    <!-- Analysis / Game Review Panel -->
+    <div class="cx-an-panel" id="cx-anPanel">
+      <div id="cx-anProgWrap" style="display:none;">
+        <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--accent3);">
+          <span id="cx-anProgTxt">Tahlil qilinmoqda…</span>
+          <span id="cx-anProgPct">0%</span>
+        </div>
+        <div class="cx-prog"><div id="cx-anProgFill" style="width:0%"></div></div>
+      </div>
+      <div id="cx-anMoveInfo" style="display:none;">
+        <div class="cx-an-head">
+          <div class="cx-an-move" id="cx-anMoveTitle"></div>
+          <span id="cx-anMoveAcc" style="font-size:12px;font-weight:800;color:var(--accent3);"></span>
+        </div>
+        <div class="cx-an-sub" id="cx-anMoveDesc"></div>
+      </div>
+      <div class="cx-acc-grid" id="cx-accGrid" style="display:none;">
+        <div class="cx-acc-box">
+          <div class="cx-acc-lbl" id="cx-accNameW">⚪ Oq</div>
+          <div class="cx-acc-val" id="cx-accValW">—</div>
+          <div class="cx-acc-counts" id="cx-accCntW"></div>
+        </div>
+        <div class="cx-acc-box">
+          <div class="cx-acc-lbl" id="cx-accNameB">⚫ Qora</div>
+          <div class="cx-acc-val" id="cx-accValB">—</div>
+          <div class="cx-acc-counts" id="cx-accCntB"></div>
+        </div>
+      </div>
+      <div class="cx-nav-row" id="cx-revNav" style="display:none;">
+        <button type="button" id="cx-revFirst">⏮</button>
+        <button type="button" id="cx-revPrev">◀</button>
+        <button type="button" id="cx-revNext">▶</button>
+        <button type="button" id="cx-revLast">⏭</button>
+      </div>
+      <div class="cx-moves-strip" id="cx-movesStrip" style="display:none;"></div>
+    </div>
+
+    <div class="cx-row" id="cx-playBtns">
       <button class="cx-big cx-alt" id="cx-bDraw" data-i18n="cx_draw">🤝 Durang</button>
       <button class="cx-big cx-alt" id="cx-bResign" data-i18n="cx_resign">🏳️ Taslim</button>
+    </div>
+    <div class="cx-row">
+      <button class="cx-big cx-review-btn" id="cx-bAnalyze" style="display:none;" data-i18n="cx_analyze">🔍 O'yinni tahlil qilish</button>
     </div>
     <div class="cx-row">
       <button class="cx-big cx-alt" id="cx-bLeave" data-i18n="cx_menu">Menyu</button>
@@ -505,9 +664,56 @@ body.chess-on .profile-header,body.chess-on .today-widget{display:none!important
   </section>
 
   <section id="cx-top" class="cx-screen">
-    <div class="cx-h" data-i18n="cx_top_title">🏆 Reyting</div>
+    <div class="cx-h" data-i18n="cx_top_title">🏆 Reyting jadvali</div>
+    <div class="cx-seg" id="cx-lbSeg"></div>
     <div id="cx-topList" class="cx-hint"></div>
     <button class="cx-big cx-alt" id="cx-bTopBack" data-i18n="cx_menu">Menyu</button>
+  </section>
+
+  <!-- Chess Academy: 0 dan o'rgatish -->
+  <section id="cx-learn" class="cx-screen">
+    <div id="cx-learnListWrap">
+      <div class="card" style="border-left:4px solid #10b981;">
+        <div class="cx-title" style="font-size:18px;">🎓 <span data-i18n="cx_learn_title">Shaxmat Maktabi (0 dan)</span></div>
+        <div class="cx-hint" data-i18n="cx_learn_sub">Kapablanka, Fisher va Seyravan klassik kitoblari asosida interaktiv darslar</div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--green);margin-top:8px;">
+          <span data-i18n="cx_learn_prog">O'zlashtirish</span>
+          <span id="cx-learnProgTxt">0 / 20</span>
+        </div>
+        <div class="cx-prog"><div id="cx-learnProgBar" style="width:0%;background:linear-gradient(90deg,#059669,#10b981)"></div></div>
+      </div>
+      <div id="cx-learnModules"></div>
+      <button class="cx-big cx-alt" id="cx-bLearnBack" data-i18n="cx_menu">Menyu</button>
+    </div>
+
+    <div id="cx-learnLessonWrap" style="display:none;">
+      <div class="cx-learn-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
+          <span id="cx-lesBookTag" class="cx-mod-book"></span>
+          <span id="cx-lesStepTag" style="font-size:11.5px;font-weight:700;color:var(--muted);"></span>
+        </div>
+        <div id="cx-lesTitle" style="font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:var(--text);"></div>
+        <div id="cx-lesDesc" style="font-size:13px;color:var(--text);margin-top:6px;line-height:1.45;"></div>
+        <div id="cx-lesGoal" style="font-size:12.5px;font-weight:700;color:var(--accent3);margin-top:6px;"></div>
+        <div id="cx-lesFb" class="cx-learn-fb"></div>
+      </div>
+      <div class="cx-board-wrap">
+        <div class="cx-board-stage">
+          <div id="cx-learn-board"></div>
+          <svg id="cx-learn-arrows" viewBox="0 0 800 800"></svg>
+        </div>
+      </div>
+      <div class="cx-row" style="margin-top:10px;">
+        <button class="cx-big cx-alt" id="cx-bLesHint" data-i18n="cx_hint_btn">💡 Maslahat</button>
+        <button class="cx-big cx-alt" id="cx-bLesReset" data-i18n="cx_reset_btn">🔄 Qayta</button>
+      </div>
+      <div class="cx-row">
+        <button class="cx-big cx-learn-btn" id="cx-bLesNext" style="display:none;" data-i18n="cx_next_les">Keyingi dars →</button>
+      </div>
+      <div class="cx-row">
+        <button class="cx-big cx-alt" id="cx-bLesToList" data-i18n="cx_back_lessons">← Darslar ro'yxati</button>
+      </div>
+    </div>
   </section>
 </div>
 
@@ -3257,29 +3463,314 @@ function renderProfs(filter) {
 }
 
 // ==========================================
-// ♟ SHAXMAT MODULI
+// ♟ SHAXMAT MODULI (v2: CPU Reyting + Tahlil + 0 dan Maktab)
 // ==========================================
+Object.assign(I18N.uz, {
+  cx_learn: "🎓 Shaxmatni 0 dan o'rganish",
+  cx_learn_title: "Shaxmat Maktabi (0 dan)",
+  cx_learn_sub: "Kapablanka, Fisher va Seyravan klassik kitoblari asosida interaktiv darslar",
+  cx_learn_prog: "O'zlashtirish",
+  cx_hint_btn: "💡 Maslahat",
+  cx_reset_btn: "🔄 Qayta",
+  cx_next_les: "Keyingi dars →",
+  cx_back_lessons: "← Darslar ro'yxati",
+  cx_cpu_elo_hint: "Har bir daraja o'z Elo reytingiga ega (600–2100). G'alabalar kompyuter reytingingizni oshiradi!",
+  cx_cpu_rating_lbl: "Kompyuter reytingingiz",
+  cx_lb_online: "🌍 Onlayn",
+  cx_lb_cpu: "🤖 Kompyuter",
+  cx_analyze: "🔍 O'yinni tahlil qilish",
+  cx_analyzing: "Stockfish tahlil qilmoqda…",
+  cx_live_on: "📊 Jonli tahlil: YOQ",
+  cx_live_off: "📊 Jonli tahlil: O'CH",
+  cx_wdl_w: "⚪ Oq",
+  cx_wdl_d: "🤝 Durrang",
+  cx_wdl_b: "⚫ Qora",
+  cx_acc_title: "Aniqlik",
+  cx_best_was: "Eng yaxshi yurish",
+  cx_cls_brilliant: "Ajoyib yurish!!",
+  cx_cls_best: "Eng yaxshi yurish ★",
+  cx_cls_good: "Yaxshi yurish",
+  cx_cls_book: "Kitob yurishi",
+  cx_cls_inaccuracy: "Noaniqlik",
+  cx_cls_mistake: "Xato",
+  cx_cls_blunder: "Qo'pol xato!",
+  cx_me_both: "{name} · Onlayn {online} · CPU {cpu}",
+  cx_rev_mode: "🔍 O'yin tahlili",
+  cx_les_ok: "✅ Barakalla! To'g'ri yurish!",
+  cx_les_wrong: "❌ Bu yurish maqsadga mos emas. Qayta urining yoki 💡 Maslahat tugmasini bosing.",
+  cx_les_hint_msg: "💡 Yashil strelka ko'rsatgan katakka yuring!",
+  cx_les_done_all: "🎉 Barcha 20 ta darsni yakunladingiz! Endi kompyuter yoki onlayn raqib bilan o'ynashingiz mumkin."
+});
+Object.assign(I18N.ru, {
+  cx_learn: "🎓 Обучение шахматам с 0",
+  cx_learn_title: "Шахматная школа (с 0)",
+  cx_learn_sub: "Интерактивные уроки по классике Капабланки, Фишера и Сейравана",
+  cx_learn_prog: "Прогресс",
+  cx_hint_btn: "💡 Подсказка",
+  cx_reset_btn: "🔄 Сброс",
+  cx_next_les: "Следующий урок →",
+  cx_back_lessons: "← Список уроков",
+  cx_cpu_elo_hint: "У каждого уровня свой рейтинг Эло (600–2100). Победы повышают ваш рейтинг против компьютера!",
+  cx_cpu_rating_lbl: "Ваш рейтинг против ПК",
+  cx_lb_online: "🌍 Онлайн",
+  cx_lb_cpu: "🤖 Компьютер",
+  cx_analyze: "🔍 Анализ партии",
+  cx_analyzing: "Stockfish анализирует…",
+  cx_live_on: "📊 Живой анализ: ВКЛ",
+  cx_live_off: "📊 Живой анализ: ВЫКЛ",
+  cx_wdl_w: "⚪ Белые",
+  cx_wdl_d: "🤝 Ничья",
+  cx_wdl_b: "⚫ Чёрные",
+  cx_acc_title: "Точность",
+  cx_best_was: "Лучший ход",
+  cx_cls_brilliant: "Блестящий ход!!",
+  cx_cls_best: "Лучший ход ★",
+  cx_cls_good: "Хороший ход",
+  cx_cls_book: "Книжный ход",
+  cx_cls_inaccuracy: "Неточность",
+  cx_cls_mistake: "Ошибка",
+  cx_cls_blunder: "Зевок!",
+  cx_me_both: "{name} · Онлайн {online} · ПК {cpu}",
+  cx_rev_mode: "🔍 Анализ партии",
+  cx_les_ok: "✅ Отлично! Верный ход!",
+  cx_les_wrong: "❌ Этот ход не решает задачу. Попробуйте ещё раз или нажмите 💡 Подсказка.",
+  cx_les_hint_msg: "💡 Сделайте ход по зелёной стрелке!",
+  cx_les_done_all: "🎉 Вы прошли все 20 уроков! Теперь можно играть с компьютером или онлайн."
+});
+Object.assign(I18N.en, {
+  cx_learn: "🎓 Learn Chess from 0",
+  cx_learn_title: "Chess Academy (From 0)",
+  cx_learn_sub: "Interactive lessons based on Capablanca, Fischer & Seirawan classics",
+  cx_learn_prog: "Progress",
+  cx_hint_btn: "💡 Hint",
+  cx_reset_btn: "🔄 Reset",
+  cx_next_les: "Next Lesson →",
+  cx_back_lessons: "← All Lessons",
+  cx_cpu_elo_hint: "Each bot level has its own Elo (600–2100). Wins increase your Computer rating!",
+  cx_cpu_rating_lbl: "Your Computer Rating",
+  cx_lb_online: "🌍 Online",
+  cx_lb_cpu: "🤖 Computer",
+  cx_analyze: "🔍 Analyze Game",
+  cx_analyzing: "Stockfish is analyzing…",
+  cx_live_on: "📊 Live Analysis: ON",
+  cx_live_off: "📊 Live Analysis: OFF",
+  cx_wdl_w: "⚪ White",
+  cx_wdl_d: "🤝 Draw",
+  cx_wdl_b: "⚫ Black",
+  cx_acc_title: "Accuracy",
+  cx_best_was: "Best move",
+  cx_cls_brilliant: "Brilliant!!",
+  cx_cls_best: "Best move ★",
+  cx_cls_good: "Good move",
+  cx_cls_book: "Book move",
+  cx_cls_inaccuracy: "Inaccuracy",
+  cx_cls_mistake: "Mistake",
+  cx_cls_blunder: "Blunder!",
+  cx_me_both: "{name} · Online {online} · CPU {cpu}",
+  cx_rev_mode: "🔍 Game Review",
+  cx_les_ok: "✅ Great job! Correct move!",
+  cx_les_wrong: "❌ Not quite right. Try again or tap 💡 Hint.",
+  cx_les_hint_msg: "💡 Follow the green arrow on the board!",
+  cx_les_done_all: "🎉 You completed all 20 lessons! You're ready for CPU and online matches."
+});
+
 const CHESS_SERVER_URL = 'https://chess-server-iin8.onrender.com';
 
 const CX_STOCKFISH_URL = 'https://cdnjs.cloudflare.com/ajax/libs/stockfish.js/10.0.2/stockfish.js';
 const CX_SOCKETIO_URL = 'https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.5/socket.io.min.js';
 const CX_CHESSJS_URL = 'https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js';
 const CX_LEVELS = [
-  {skill:0, depth:4, ms:400, thr:150, pv:5},
-  {skill:6, depth:8, ms:800, thr:80, pv:4},
-  {skill:13, depth:12, ms:1500, thr:40, pv:3},
-  {skill:20, depth:16, ms:2500, thr:15, pv:3}];
+  {skill:0, depth:4, ms:400, thr:150, pv:5, elo:600},
+  {skill:6, depth:8, ms:800, thr:80, pv:4, elo:1100},
+  {skill:13, depth:12, ms:1500, thr:40, pv:3, elo:1600},
+  {skill:20, depth:16, ms:2500, thr:15, pv:3, elo:2100}];
 const CX_TCS = [[180,0],[180,2],[300,0],[600,0],[900,10]];
 const CX_GL = {p:'\u265F', n:'\u265E', b:'\u265D', r:'\u265C', q:'\u265B', k:'\u265A'};
 const CX_FILES = 'abcdefgh';
+const LS_CX_CPU = 'npuu_chess_cpu_local';
+const LS_CX_LEARN = 'npuu_chess_learn_done';
 
-const CX_BOOK = {'':['e2e4','d2d4','g1f3','c2c4'],'e2e4':['e7e5','c7c5','e7e6','c7c6'],'d2d4':['d7d5','g8f6','e7e6'],
-  'g1f3':['d7d5','g8f6','c7c5'],'c2c4':['e7e5','g8f6','c7c5']};
+// Kengaytirilgan debyut kitobi (klassik ochilishlar: Italiya, Ispan, Sitsiliya, Fransiya, Karo-Kann, Farzin gambiti, London)
+const CX_BOOK = {
+  '': ['e2e4','d2d4','g1f3','c2c4'],
+  'e2e4': ['e7e5','c7c5','e7e6','c7c6'],
+  'e2e4 e7e5': ['g1f3','f1c4','b1c3'],
+  'e2e4 e7e5 g1f3': ['b8c6','g8f6'],
+  'e2e4 e7e5 g1f3 b8c6': ['f1c4','f1b5','d2d4'],
+  'e2e4 e7e5 g1f3 b8c6 f1c4': ['f8c5','g8f6'],
+  'e2e4 e7e5 g1f3 b8c6 f1b5': ['a7a6','g8f6'],
+  'e2e4 c7c5': ['g1f3','b1c3','c2c3'],
+  'e2e4 c7c5 g1f3': ['d7d6','b8c6','e7e6'],
+  'e2e4 e7e6': ['d2d4'],
+  'e2e4 e7e6 d2d4': ['d7d5'],
+  'e2e4 c7c6': ['d2d4'],
+  'e2e4 c7c6 d2d4': ['d7d5'],
+  'd2d4': ['d7d5','g8f6','e7e6'],
+  'd2d4 d7d5': ['c2c4','g1f3','c1f4'],
+  'd2d4 d7d5 c2c4': ['e7e6','c7c6','d5c4'],
+  'd2d4 g8f6': ['c2c4','g1f3','c1f4'],
+  'd2d4 g8f6 c2c4': ['e7e6','g7g6'],
+  'g1f3': ['d7d5','g8f6','c7c5'],
+  'c2c4': ['e7e5','g8f6','c7c5']
+};
 
-const CX = {mode:null, screen:'menu', chess:null, me:null, color:'w', over:false, sel:null, last:null, gid:null,
-  clocks:{w:0,b:0}, turn:'w', sync:0, names:{}, cpu:{level:1,color:'w'}, tc:CX_TCS[2], tcIdx:2, clIdx:0,
-  thinking:false, active:false, meState:'connecting', err:'', matchConfirmed: false};
+const CX_CLS_META = {
+  brilliant:  {sym:'!!', color:'#1baca6', key:'cx_cls_brilliant'},
+  best:       {sym:'★',  color:'#81b64c', key:'cx_cls_best'},
+  good:       {sym:'✓',  color:'#96bc4b', key:'cx_cls_good'},
+  book:       {sym:'📖', color:'#a88865', key:'cx_cls_book'},
+  inaccuracy: {sym:'?!', color:'#f7c631', key:'cx_cls_inaccuracy'},
+  mistake:    {sym:'?',  color:'#e68a2e', key:'cx_cls_mistake'},
+  blunder:    {sym:'??', color:'#ca3431', key:'cx_cls_blunder'}
+};
+
+// ===== SHAXMAT MAKTABI (20 ta interaktiv dars — Kapablanka, Fisher, Seyravan asosida) =====
+const CX_ACADEMY = [
+  {
+    id: 'm1', book: {uz:'Kapablanka · Asoslar', ru:'Капабланка · Основы', en:'Capablanca · Basics'},
+    title: {uz:'1-bo\'lim: Figuralar yurishi (0-daraja)', ru:'Раздел 1: Ходы фигур (с нуля)', en:'Module 1: Piece Movement (From 0)'},
+    lessons: [
+      { id:'l01', fen:'4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1', accept:['e4d5'], hint:'e4d5',
+        title:{uz:'Piyoda: oldinga va diagonal urish', ru:'Пешка: вперёд и взятие по диагонали', en:'Pawn: Forward & Diagonal Capture'},
+        desc:{uz:'Piyoda faqat oldinga yuradi, lekin raqib figurasini bir katak diagonal bo\'yicha uradi.', ru:'Пешка ходит только вперёд, но бьёт фигуры соперника на одну клетку по диагонали.', en:'Pawns move straight forward, but capture one square diagonally.'},
+        goal:{uz:'🎯 Vazifa: e4 piyodasi bilan d5 dagi qora piyodani uring.', ru:'🎯 Задача: побейте чёрную пешку на d5 пешкой e4.', en:'🎯 Goal: Capture the black pawn on d5 with your e4 pawn.'}},
+      { id:'l02', fen:'6k1/8/8/1r6/8/8/8/1R4K1 w - - 0 1', accept:['b1b5'], hint:'b1b5',
+        title:{uz:'Rux (To\'ra): vertikal va gorizontal', ru:'Ладья: вертикали и горизонтали', en:'Rook: Straight Ranks & Files'},
+        desc:{uz:'Rux to\'g\'ri chiziq bo\'ylab (oldinga, orqaga, chapga, o\'ngga) istalgan bo\'sh katakkacha yuradi.', ru:'Ладья ходит по прямым линиям (вверх, вниз, влево, вправо) на любое число клеток.', en:'The Rook moves any number of open squares horizontally or vertically.'},
+        goal:{uz:'🎯 Vazifa: b1 ruxi bilan b5 dagi qora ruxni yutib oling.', ru:'🎯 Задача: заберите чёрную ладью на b5 ладьёй с b1.', en:'🎯 Goal: Capture the black rook on b5 with your b1 rook.'}},
+      { id:'l03', fen:'6k1/8/5n2/8/8/2B5/8/6K1 w - - 0 1', accept:['c3f6'], hint:'c3f6',
+        title:{uz:'Fil: diagonal qiroli', ru:'Слон: хозяин диагоналей', en:'Bishop: Diagonal Power'},
+        desc:{uz:'Fil faqat o\'zi turgan rangdagi diagonal kataklar bo\'ylab uzoq masofaga yuradi.', ru:'Слон ходит только по диагоналям одного цвета на любое расстояние.', en:'The Bishop glides diagonally across squares of its own color.'},
+        goal:{uz:'🎯 Vazifa: c3 fili bilan f6 dagi qora otni uring.', ru:'🎯 Задача: побейте чёрного коня на f6 слоном с c3.', en:'🎯 Goal: Capture the black knight on f6 with your c3 bishop.'}},
+      { id:'l04', fen:'6k1/8/3q4/8/4N3/8/8/6K1 w - - 0 1', accept:['e4d6','e4f6'], hint:'e4d6',
+        title:{uz:'Ot: "G" harfi va sakrash', ru:'Конь: буква «Г» и прыжок', en:'Knight: L-Shape Jump'},
+        desc:{uz:'Ot 2 katak bir tomonga va 1 katak yonboshga ("G" shaklida) yuradi. U boshqa figuralar ustidan sakray oladigan yagona figura!', ru:'Конь ходит буквой «Г» (2 клетки + 1 в сторону) и умеет перепрыгивать фигуры.', en:'The Knight moves in an L-shape (2+1) and is the only piece that jumps over others.'},
+        goal:{uz:'🎯 Vazifa: e4 oti bilan d6 dagi qora farzinni yutib oling (yoki f6 ga shoh bering).', ru:'🎯 Задача: заберите чёрного ферзя на d6 конём с e4.', en:'🎯 Goal: Capture the black queen on d6 with your e4 knight.'}},
+      { id:'l05', fen:'6k1/8/6r1/8/8/8/2Q5/6K1 w - - 0 1', accept:['c2g6'], hint:'c2g6',
+        title:{uz:'Farzin: eng kuchli figura', ru:'Ферзь: сильнейшая фигура', en:'Queen: Ultimate Power'},
+        desc:{uz:'Farzin Rux va Filning kuchini birlashtiradi — ham to\'g\'ri chiziq, ham diagonal bo\'ylab yuradi.', ru:'Ферзь объединяет силу ладьи и слона — ходит и по прямым, и по диагоналям.', en:'The Queen combines the Rook and Bishop — moving straight or diagonally.'},
+        goal:{uz:'🎯 Vazifa: c2 farzini bilan g6 dagi qora ruxni diagonal bo\'yicha uring.', ru:'🎯 Задача: побейте чёрную ладью на g6 ферзём с c2.', en:'🎯 Goal: Capture the black rook on g6 with your c2 queen.'}},
+      { id:'l06', fen:'7k/8/8/8/8/4p3/4K3/8 w - - 0 1', accept:['e2e3'], hint:'e2e3',
+        title:{uz:'Shoh: 1 katak va xavfsizlik', ru:'Король: 1 клетка и безопасность', en:'King: One Step & Safety'},
+        desc:{uz:'Shoh har qanday yo\'nalishda faqat 1 katak yuradi va raqib hujumi ostidagi katakka bora olmaydi.', ru:'Король ходит на 1 клетку в любом направлении, но не может вставать под шах.', en:'The King steps 1 square in any direction, never into check.'},
+        goal:{uz:'🎯 Vazifa: e2 shohi bilan himoyasiz e3 piyodasini uring.', ru:'🎯 Задача: заберите незащищённую пешку на e3 королём.', en:'🎯 Goal: Capture the undefended pawn on e3 with your King.'}}
+    ]
+  },
+  {
+    id: 'm2', book: {uz:'FIDE & Kapablanka', ru:'ФИДЕ и Капабланка', en:'FIDE & Capablanca'},
+    title: {uz:'2-bo\'lim: Maxsus qoidalar', ru:'Раздел 2: Особые правила', en:'Module 2: Special Rules'},
+    lessons: [
+      { id:'l07', fen:'4r1k1/8/8/8/8/8/4R3/4K3 w - - 0 1', accept:['e2e8'], hint:'e2e8',
+        title:{uz:'Shohdan himoyalanish (Yopish/Urish)', ru:'Защита от шаха', en:'Escaping Check'},
+        desc:{uz:'Shohga hujum (shoh!) bo\'lganda 3 yo\'l bor: qochish, to\'sish yoki hujum qilgan figurani urish.', ru:'При шахе есть 3 пути: отойти королём, перекрыться или побить атакующую фигуру.', en:'When in check, you must Move the King, Block, or Capture the attacker.'},
+        goal:{uz:'🎯 Vazifa: e2 ruxi bilan shoh berayotgan e8 ruxini uring!', ru:'🎯 Задача: побейте ладью e8 вашей ладьёй с e2!', en:'🎯 Goal: Capture the checking rook on e8 with your e2 rook!'}},
+      { id:'l08', fen:'r3k2r/ppp2ppp/8/8/8/8/PPP2PPP/R3K2R w KQkq - 0 1', accept:['e1g1','e1c1'], hint:'e1g1',
+        title:{uz:'Rokirovka (Shoh qal\'asi)', ru:'Рокировка (крепость короля)', en:'Castling (King Safety)'},
+        desc:{uz:'Shoh va Rux hali yurmagan bo\'lsa va oralig\'i bo\'sh bo\'lsa, Shoh 2 katak rux tomonga siljiydi va rux uning ustidan o\'tadi.', ru:'Если король и ладья не ходили, а между ними пусто — король идёт на 2 клетки к ладье.', en:'Move your King 2 squares toward an unmoved Rook to tuck it safely away.'},
+        goal:{uz:'🎯 Vazifa: Shohni e1 dan g1 ga (qisqa rokirovka) olib o\'ting.', ru:'🎯 Задача: сделайте короткую рокировку (король с e1 на g1).', en:'🎯 Goal: Castle kingside by moving your King from e1 to g1.'}},
+      { id:'l09', fen:'7k/4P3/8/8/8/8/8/6K1 w - - 0 1', accept:['e7e8q','e7e8r','e7e8b','e7e8n'], hint:'e7e8q',
+        title:{uz:'Piyodaning Farzinga aylanishi', ru:'Превращение пешки в ферзя', en:'Pawn Promotion'},
+        desc:{uz:'Piyoda oxirgi 8-qatorga yetib borsa, u Farzin, Rux, Fil yoki Otga aylanadi. Odatda Farzin tanlanadi!', ru:'Дойдя до 8-й горизонтали, пешка превращается в ферзя, ладью, слона или коня.', en:'A pawn reaching the 8th rank promotes — usually to a powerful Queen!'},
+        goal:{uz:'🎯 Vazifa: e7 piyodasini e8 ga surib, Farzinga aylantiring.', ru:'🎯 Задача: продвиньте пешку e7 на e8 и превратите в ферзя.', en:'🎯 Goal: Push e7 to e8 and promote to a Queen.'}},
+      { id:'l10', fen:'6k1/8/8/3pP3/8/8/8/6K1 w - d6 0 1', accept:['e5d6'], hint:'e5d6',
+        title:{uz:'O\'tishda urish (En Passant)', ru:'Взятие на проходе (En Passant)', en:'En Passant Capture'},
+        desc:{uz:'Raqib piyodasi 2 katak sakrab sizning piyodangiz yoniga tushsa, uni darhol keyingi yurishda bo\'sh d6 katagiga o\'tib urishingiz mumkin.', ru:'Если пешка соперника шагнула на 2 клетки рядом с вашей, её можно сразу побить «на проходе» на d6.', en:'When an enemy pawn advances 2 squares past yours, capture it immediately on d6.'},
+        goal:{uz:'🎯 Vazifa: e5 piyodasi bilan d6 katagiga o\'tib qora piyodani uring.', ru:'🎯 Задача: возьмите пешку на проходе ходом e5-d6.', en:'🎯 Goal: Capture en passant by moving e5 to d6.'}}
+    ]
+  },
+  {
+    id: 'm3', book: {uz:'Kapablanka & Fisher', ru:'Капабланка и Фишер', en:'Capablanca & Fischer'},
+    title: {uz:'3-bo\'lim: Asosiy matlar', ru:'Раздел 3: Базовые маты', en:'Module 3: Essential Checkmates'},
+    lessons: [
+      { id:'l11', fen:'3k4/R7/8/8/8/8/1R6/6K1 w - - 0 1', accept:['b2b8'], hint:'b2b8',
+        title:{uz:'Ikki rux ("Zina") mati', ru:'Мат двумя ладьями («лестница»)', en:'Two-Rook Ladder Mate'},
+        desc:{uz:'Kapablankaning 1-darsi: bir rux 7-qatorni yopib turadi, ikkinchi rux 8-qatorga chiqib mat qo\'yadi.', ru:'Первый урок Капабланки: одна ладья отрезает 7-й ряд, вторая ставит мат по 8-му.', en:'Capablanca\'s Lesson 1: one rook seals the 7th rank while the other delivers mate on the 8th.'},
+        goal:{uz:'🎯 Vazifa: b2 ruxini b8 ga chiqarib 1 yurishda mat qo\'ying!', ru:'🎯 Задача: поставьте мат в 1 ход ладьёй b2-b8!', en:'🎯 Goal: Deliver checkmate in 1 with Rb8!'}},
+      { id:'l12', fen:'4k3/1Q6/4K3/8/8/8/8/8 w - - 0 1', accept:['b7e7','b7b8','b7a8','b7c8'], hint:'b7e7',
+        title:{uz:'Farzin va Shoh mati', ru:'Мат ферзём и королём', en:'Queen & King Checkmate'},
+        desc:{uz:'Shohingiz farzinni himoya qilib turganda, farzin raqib shohining yoniga borib uni butunlay qamab qo\'yadi.', ru:'Под защитой своего короля ферзь вплотную подходит к королю соперника и ставит мат.', en:'Supported by your King, the Queen steps right in front of the enemy King for mate.'},
+        goal:{uz:'🎯 Vazifa: Farzin bilan 1 yurishda mat qo\'ying (e7 ga yuring).', ru:'🎯 Задача: поставьте мат в 1 ход (ферзь на e7).', en:'🎯 Goal: Checkmate in 1 move (Qe7#).'}},
+      { id:'l13', fen:'4k3/8/4K3/8/8/8/8/R7 w - - 0 1', accept:['a1a8'], hint:'a1a8',
+        title:{uz:'Bir rux bilan mat (Opozitsiya)', ru:'Мат одной ладьёй (оппозиция)', en:'Single Rook Checkmate'},
+        desc:{uz:'Shohlar bir-biriga qarama-qarshi (e6–e8) turganda, rux chekka qatordan shoh berib mat qo\'yadi.', ru:'Когда короли стоят напротив друг друга (e6–e8), ладья даёт мат по последней линии.', en:'With Kings in opposition (e6 vs e8), the Rook delivers mate along the back rank.'},
+        goal:{uz:'🎯 Vazifa: a1 ruxini a8 ga olib chiqib mat qo\'ying!', ru:'🎯 Задача: поставьте мат ходом ладьи a1-a8!', en:'🎯 Goal: Checkmate with Ra8#!'}},
+      { id:'l14', fen:'6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1', accept:['d1d8'], hint:'d1d8',
+        title:{uz:'Orqa qator mati (Fisher uslubi)', ru:'Мат по последней горизонтали (Фишер)', en:'Back-Rank Mate (Fischer)'},
+        desc:{uz:'Bobbi Fisher kitobidagi eng mashhur motiv: qora shoh o\'z piyodalari (f7-g7-h7) ortida qamalib qolgan!', ru:'Любимый приём Бобби Фишера: чёрный король заперт собственными пешками на 8-м ряду!', en:'Bobby Fischer\'s classic motif: the Black King is trapped behind its own f7-g7-h7 pawns!'},
+        goal:{uz:'🎯 Vazifa: Rux bilan 8-qatorga kirib darhol mat qo\'ying!', ru:'🎯 Задача: ворвитесь ладьёй на 8-й ряд с матом!', en:'🎯 Goal: Invade the 8th rank for instant checkmate!'}}
+    ]
+  },
+  {
+    id: 'm4', book: {uz:'Seyravan · G\'alaba sirlari', ru:'Сейраван · Секреты побед', en:'Seirawan · Winning Chess'},
+    title: {uz:'4-bo\'lim: Debyut qoidalari', ru:'Раздел 4: Принципы дебюта', en:'Module 4: Opening Principles'},
+    lessons: [
+      { id:'l15', fen:'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1', accept:['e2e4','d2d4'], hint:'e2e4',
+        title:{uz:'1-qoida: Markazni egallang!', ru:'Правило 1: Захватите центр!', en:'Rule 1: Control the Center!'},
+        desc:{uz:'Seyravan va Kapablanka aytganidek, o\'yinni markaziy piyodalar (e4 yoki d4) bilan boshlang — bu fil va farzinga yo\'l ochadi.', ru:'Начинайте партию центральными пешками (e4 или d4) — они захватывают пространство и открывают фигуры.', en:'Start with central pawns (e4 or d4) to claim space and open lines for your pieces.'},
+        goal:{uz:'🎯 Vazifa: Markaziy piyodani 2 katak oldinga suring (e4 yoki d4).', ru:'🎯 Задача: выдвиньте центральную пешку на 2 клетки (e4 или d4).', en:'🎯 Goal: Advance a central pawn 2 squares (e4 or d4).'}},
+      { id:'l16', fen:'rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2', accept:['g1f3','b1c3','f1c4'], hint:'g1f3',
+        title:{uz:'2-qoida: Yengil figuralarni chiqaring', ru:'Правило 2: Развивайте лёгкие фигуры', en:'Rule 2: Develop Minor Pieces'},
+        desc:{uz:'Debyutda ot va fillarni markazga chiqaring. g1-f3 yurishi ham otni rivojlantiradi, ham e5 piyodasiga hujum qiladi!', ru:'Развивайте коней и слонов к центру. Ход Kf3 развивает фигуру и сразу атакует пешку e5!', en:'Develop Knights and Bishops early. Nf3 develops a piece while attacking the e5 pawn!'},
+        goal:{uz:'🎯 Vazifa: Otni f3 ga chiqaring va e5 ga hujum qiling.', ru:'🎯 Задача: выведите коня на f3 с нападением на e5.', en:'🎯 Goal: Develop your Knight to f3 to attack e5.'}},
+      { id:'l17', fen:'r1bqk1nr/pppp1ppp/2n5/2b1p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 4 4', accept:['g7g6','d8e7','d8f6'], hint:'g7g6',
+        title:{uz:'Bolalar matidan himoyalanish', ru:'Защита от «детского мата»', en:'Defending Scholar\'s Mate'},
+        desc:{uz:'Oq farzin h5 da f7 ga mat tahdid qilmoqda! Ko\'p boshlovchilar shu tuzoqqa tushadi. g7-g6 yurishi matni to\'sadi va farzinni quvadi.', ru:'Белый ферзь на h5 грозит матом на f7! Ход g7-g6 перекрывает угрозу и прогоняет ферзя.', en:'White threatens Qxf7#! Push g6 to block the mate and chase the Queen away.'},
+        goal:{uz:'🎯 Vazifa: Qoralar yurishi — g6 yurib matdan himoyalaning!', ru:'🎯 Задача: ход чёрных — сыграйте g6, чтобы отразить мат!', en:'🎯 Goal: Black to move — play g6 to stop checkmate!'}}
+    ]
+  },
+  {
+    id: 'm5', book: {uz:'Fisher · Taktika', ru:'Фишер · Тактика', en:'Fischer · Tactics'},
+    title: {uz:'5-bo\'lim: Taktik zarbalar', ru:'Раздел 5: Тактические удары', en:'Module 5: Tactical Strikes'},
+    lessons: [
+      { id:'l18', fen:'4k3/2q5/8/8/5N2/8/8/6K1 w - - 0 1', accept:['f4d5','f4e6'], hint:'f4e6',
+        title:{uz:'Ot vilkasi (Sanchqi)', ru:'Коневая вилка', en:'Knight Fork'},
+        desc:{uz:'Vilka — bitta figura bilan bir vaqtning o\'zida 2 ta muhim figuraga (masalan, Shoh va Farzinga) hujum qilish.', ru:'Вилка — одновременное нападение одной фигурой на две цели (например, на короля и ферзя).', en:'A Fork attacks two valuable pieces at once — especially King and Queen!'},
+        goal:{uz:'🎯 Vazifa: Otni e6 ga qo\'yib Shoh va Farzinga birga hujum qiling!', ru:'🎯 Задача: поставьте коня на e6 — вилка на короля и ферзя!', en:'🎯 Goal: Jump your Knight to e6 to fork the King and Queen!'}},
+      { id:'l19', fen:'4k3/4r3/8/8/8/8/8/4R1K1 w - - 0 1', accept:['e1e7'], hint:'e1e7',
+        title:{uz:'Bog\'lash (Pin) — qotirib qo\'yish', ru:'Связка (Pin)', en:'The Absolute Pin'},
+        desc:{uz:'Qora rux e7 da o\'z shohini to\'sib turibdi — u yonboshga qocholmaydi! Bog\'langan figuraga hujum qilish uni yutib olish demakdir.', ru:'Чёрная ладья на e7 связана со своим королём и не может уйти в сторону.', en:'The Black Rook on e7 is pinned to its King and cannot step off the e-file.'},
+        goal:{uz:'🎯 Vazifa: e1 ruxi bilan bog\'langan e7 ruxini uring!', ru:'🎯 Задача: заберите связанную ладью на e7!', en:'🎯 Goal: Capture the pinned rook on e7!'}},
+      { id:'l20', fen:'6k1/8/4r3/8/8/1B6/8/6K1 w - - 0 1', accept:['b3e6'], hint:'b3e6',
+        title:{uz:'Diagonal zarba va Bog\'lash', ru:'Диагональный удар и связка', en:'Diagonal Skewer & Pin'},
+        desc:{uz:'Fil b3 dan e6 ruxi orqali g8 shohini nishonga olgan. e6 dagi rux himoyasiz — uni darhol shoh bilan yutib olasiz!', ru:'Слон с b3 простреливает диагональ через ладью e6 до короля g8.', en:'Your Bishop on b3 pierces through e6 straight to the g8 King!'},
+        goal:{uz:'🎯 Vazifa: b3 fili bilan e6 ruxini shoh bilan yutib oling!', ru:'🎯 Задача: побейте ладью e6 слоном с шахом!', en:'🎯 Goal: Capture the e6 rook with check using your Bishop!'}}
+    ]
+  }
+];
+
+function cxLoadLocalCpu() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(LS_CX_CPU) || 'null');
+    if (raw && typeof raw.rating === 'number') return raw;
+  } catch (e) {}
+  return {rating: 800, games: 0, wins: 0, draws: 0, losses: 0, best_level: -1};
+}
+function cxSaveLocalCpu(c) {
+  try { localStorage.setItem(LS_CX_CPU, JSON.stringify(c)); } catch (e) {}
+}
+function cxLoadLocalLearn() {
+  try {
+    const a = JSON.parse(localStorage.getItem(LS_CX_LEARN) || '[]');
+    return Array.isArray(a) ? a : [];
+  } catch (e) { return []; }
+}
+function cxSaveLocalLearn(arr) {
+  try { localStorage.setItem(LS_CX_LEARN, JSON.stringify(arr)); } catch (e) {}
+}
+
+const CX = {
+  mode:null, screen:'menu', chess:null, me:null, cpuMe:cxLoadLocalCpu(), color:'w', over:false,
+  sel:null, last:null, gid:null, clocks:{w:0,b:0}, turn:'w', sync:0, names:{},
+  cpu:{level:1,color:'w'}, tc:CX_TCS[2], tcIdx:2, clIdx:0, lbMode:'online',
+  thinking:false, active:false, meState:'connecting', err:'', matchConfirmed:false,
+  liveAnalysis:true, movesUci:[],
+  review:{active:false, running:false, runId:0, plies:[], idx:0, accW:null, accB:null, cntW:null, cntB:null},
+  liveEval:{score:{type:'cp',val:20}, badge:null, badgeSq:null, bestMove:null, lastSan:'', acc:null, plyStats:[]},
+  learn:{completed:cxLoadLocalLearn(), current:null, chess:null, sel:null, solved:false, hintArrow:null}
+};
+
 let cxSocket = null, cxCfg = {bot_link:''}, cxHandled = false, cxSf = null, cxLines = [];
+let cxAnSf = null, cxAnResolve = null, cxAnBest = null, cxAnScore = null;
 let cxInit = false, cxLaunched = false, cxLibsP = null, cxBound = false;
 let cxPendingMatchData = null, cxMatchTimerInterval = null;
 let cxMatchTimeLeft = 0, cxMatchAccepted = false, cxWaitKind = null, cxEndRender = null, cxWasDisconnected = false;
@@ -3291,6 +3782,7 @@ function cxT(k, vars) {
   if (vars) for (const n in vars) s = s.split('{' + n + '}').join(vars[n]);
   return s;
 }
+function cxLoc(obj) { return (obj && (obj[currentLang] || obj.uz || obj.en)) || ''; }
 function cxReason(r) {
   const k = 'cx_r_' + r;
   return (I18N[currentLang] && I18N[currentLang][k]) || I18N.uz[k] || r;
@@ -3308,6 +3800,173 @@ function cxLibs() {
       .catch(e => { cxLibsP = null; throw e; });
   }
   return cxLibsP;
+}
+
+/* ---------- Matematik tahlil: Eval -> WDL % -> Accuracy % -> Badge ---------- */
+function cxScoreToWhiteWinPct(sc) {
+  if (!sc) return 50;
+  if (sc.type === 'mate') return sc.val > 0 ? 100 : 0;
+  return 100 / (1 + Math.exp(-0.00368208 * sc.val));
+}
+function cxCalcWDL(sc) {
+  if (!sc) return {w:24, d:52, b:24};
+  if (sc.type === 'mate') return sc.val > 0 ? {w:100, d:0, b:0} : {w:0, d:0, b:100};
+  const cp = sc.val;
+  const winE = 100 / (1 + Math.exp(-0.00368208 * cp));
+  const d = Math.round(Math.max(2, 52 * Math.exp(-Math.pow(Math.abs(cp) / 220, 1.35))));
+  const w = Math.max(0, Math.min(100 - d, Math.round(winE - d / 2)));
+  const b = Math.max(0, 100 - d - w);
+  return {w, d, b};
+}
+function cxMoveAccuracy(winBefore, winAfter) {
+  const drop = Math.max(0, winBefore - winAfter);
+  const raw = 103.1668 * Math.exp(-0.04354 * drop) - 3.1669;
+  return Math.max(0, Math.min(100, raw));
+}
+function cxFormatEval(sc) {
+  if (!sc) return '0.0';
+  if (sc.type === 'mate') return (sc.val > 0 ? '+' : '-') + 'M' + Math.abs(sc.val);
+  const v = sc.val / 100;
+  return (v > 0 ? '+' : '') + v.toFixed(1);
+}
+function cxClassifyMove(uci, bestUci, winBefore, winAfter, cpBefore, cpAfter, isBook, isSac) {
+  if (isBook) return 'book';
+  const drop = Math.max(0, winBefore - winAfter);
+  const cpDrop = Math.max(0, cpBefore - cpAfter);
+  if ((bestUci && uci === bestUci) || drop <= 1.8 || cpDrop <= 12) {
+    if (isSac && winAfter >= 55) return 'brilliant';
+    return 'best';
+  }
+  if (drop <= 5.5) return 'good';
+  if (drop <= 11.5) return 'inaccuracy';
+  if (drop <= 21) return 'mistake';
+  return 'blunder';
+}
+function cxMaterialSum(chessObj, color) {
+  const vals = {p:1, n:3, b:3, r:5, q:9, k:0};
+  let s = 0;
+  chessObj.board().forEach(r => r.forEach(c => { if (c && c.color === color) s += vals[c.type] || 0; }));
+  return s;
+}
+
+/* ---------- Stockfish Tahlil Worker (cxAnSf) ---------- */
+function cxInitAnSF() {
+  if (cxAnSf) return;
+  const url = new URL(CX_STOCKFISH_URL, location.href).href;
+  const blob = new Blob([`importScripts('${url}');`], {type: 'application/javascript'});
+  cxAnSf = new Worker(URL.createObjectURL(blob));
+  cxAnSf.onmessage = e => {
+    const msg = String(e.data);
+    if (msg.startsWith('info') && / score /.test(msg)) {
+      const cp = msg.match(/score cp (-?\d+)/);
+      const mt = msg.match(/score mate (-?\d+)/);
+      if (cp) cxAnScore = {type:'cp', val:+cp[1]};
+      else if (mt) cxAnScore = {type:'mate', val:+mt[1]};
+      const pv = msg.match(/ pv (\S+)/);
+      if (pv) cxAnBest = pv[1];
+    } else if (msg.startsWith('bestmove')) {
+      const bm = msg.split(' ')[1];
+      if (bm && bm !== '(none)') cxAnBest = bm;
+      if (cxAnResolve) {
+        const fn = cxAnResolve;
+        cxAnResolve = null;
+        fn({score: cxAnScore || {type:'cp', val:0}, bestMove: cxAnBest || null});
+      }
+    }
+  };
+  cxAnSf.postMessage('uci');
+  cxAnSf.postMessage('setoption name MultiPV value 1');
+  cxAnSf.postMessage('isready');
+}
+function cxStopAnSF() {
+  CX.review.runId++;
+  CX.review.running = false;
+  if (cxAnResolve) { const fn = cxAnResolve; cxAnResolve = null; fn(null); }
+  if (cxAnSf) { cxAnSf.terminate(); cxAnSf = null; }
+}
+function cxAnalyzeFen(fen, depth, ms) {
+  return new Promise(resolve => {
+    cxInitAnSF();
+    if (cxAnResolve) {
+      const prev = cxAnResolve;
+      cxAnResolve = null;
+      cxAnSf.postMessage('stop');
+      prev(null);
+    }
+    cxAnScore = {type:'cp', val:0};
+    cxAnBest = null;
+    const turn = (fen.split(' ')[1] || 'w');
+    const timer = setTimeout(() => {
+      if (cxAnResolve) {
+        cxAnSf && cxAnSf.postMessage('stop');
+      }
+    }, (ms || 250) + 600);
+    cxAnResolve = res => {
+      clearTimeout(timer);
+      if (!res) return resolve(null);
+      // Stockfish bahosi navbatdagi tomon nuqtai nazaridan -> Oq nuqtai nazariga o'giramiz
+      const sign = turn === 'w' ? 1 : -1;
+      const normScore = {type: res.score.type, val: res.score.val * sign};
+      resolve({score: normScore, bestMove: res.bestMove});
+    };
+    cxAnSf.postMessage('position fen ' + fen);
+    cxAnSf.postMessage(`go depth ${depth || 10} movetime ${ms || 220}`);
+  });
+}
+
+/* ---------- SVG Strelka va Eval/WDL UI ---------- */
+function cxDrawArrow(svgId, uci, flip, color) {
+  const svg = cxEl(svgId);
+  if (!svg) return;
+  svg.innerHTML = '';
+  if (!uci || uci.length < 4) return;
+  const f1 = CX_FILES.indexOf(uci[0]), r1 = parseInt(uci[1], 10);
+  const f2 = CX_FILES.indexOf(uci[2]), r2 = parseInt(uci[3], 10);
+  if (f1 < 0 || f2 < 0 || isNaN(r1) || isNaN(r2)) return;
+  const cx1 = (flip ? 7 - f1 : f1) * 100 + 50;
+  const cy1 = (flip ? r1 - 1 : 8 - r1) * 100 + 50;
+  const cx2 = (flip ? 7 - f2 : f2) * 100 + 50;
+  const cy2 = (flip ? r2 - 1 : 8 - r2) * 100 + 50;
+  const dx = cx2 - cx1, dy = cy2 - cy1, len = Math.hypot(dx, dy);
+  if (len < 1) return;
+  const ux = dx / len, uy = dy / len;
+  const x2 = cx2 - ux * 26, y2 = cy2 - uy * 26;
+  const col = color || 'rgba(129,182,76,0.88)';
+  svg.innerHTML = `<defs><marker id="cx-ah-${svgId}" markerWidth="4" markerHeight="4" refX="2" refY="2" orient="auto"><polygon points="0 0, 4 2, 0 4" fill="${col}"/></marker></defs>` +
+    `<line x1="${cx1}" y1="${cy1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="18" stroke-linecap="round" marker-end="url(#cx-ah-${svgId})"/>`;
+}
+
+function cxPaintEvalAndWDL(sc, show) {
+  const wrap = cxEl('boardWrap'), wdlWrap = cxEl('wdlWrap');
+  if (!wrap || !wdlWrap) return;
+  wrap.classList.toggle('has-eval', !!show);
+  wdlWrap.classList.toggle('on', !!show);
+  if (!show || !sc) return;
+
+  const flip = CX.color === 'b';
+  const bar = cxEl('evalBar');
+  bar.classList.toggle('flipped', flip);
+  const wPct = Math.max(4, Math.min(96, cxScoreToWhiteWinPct(sc)));
+  cxEl('evalFill').style.height = wPct.toFixed(1) + '%';
+  const txt = cxFormatEval(sc);
+  const whiteAhead = sc.val >= 0;
+  const topEl = cxEl('evalTop'), botEl = cxEl('evalBot');
+  if (!flip) {
+    botEl.textContent = whiteAhead ? txt : '';
+    topEl.textContent = whiteAhead ? '' : txt;
+  } else {
+    topEl.textContent = whiteAhead ? txt : '';
+    botEl.textContent = whiteAhead ? '' : txt;
+  }
+
+  const wdl = cxCalcWDL(sc);
+  const ew = cxEl('wdlW'), ed = cxEl('wdlD'), eb = cxEl('wdlB');
+  ew.style.width = wdl.w + '%'; ew.textContent = wdl.w >= 12 ? wdl.w + '%' : '';
+  ed.style.width = wdl.d + '%'; ed.textContent = wdl.d >= 12 ? wdl.d + '%' : '';
+  eb.style.width = wdl.b + '%'; eb.textContent = wdl.b >= 12 ? wdl.b + '%' : '';
+  cxEl('wdlLegW').textContent = `${cxT('cx_wdl_w')} ${wdl.w}%`;
+  cxEl('wdlLegD').textContent = `${cxT('cx_wdl_d')} ${wdl.d}%`;
+  cxEl('wdlLegB').textContent = `${cxT('cx_wdl_b')} ${wdl.b}%`;
 }
 
 /* ---------- Bo'limga kirish / chiqish ---------- */
@@ -3328,7 +3987,9 @@ function cxLeave() { CX.active = false; cxUpdateBack(); }
 function cxLangChanged() {
   if (!cxInit || !cxBound) return;
   cxBuildSegs(); cxRenderMe();
-  if (CX.screen === 'game') cxRender();
+  if (CX.screen === 'game') { cxRender(); if (CX.review.active) cxRenderReviewStep(); }
+  if (CX.screen === 'learn') { cxRenderAcademyList(); if (CX.learn.current) cxRenderLesson(); }
+  if (CX.screen === 'cpu') cxRenderCpuInfo();
   cxRenderWaitTexts();
   const modalOn = cxEl('modal').classList.contains('on');
   if (modalOn && cxPendingMatchData) cxShowMatchConfirmation(cxPendingMatchData, true);
@@ -3345,7 +4006,6 @@ function cxRenderWaitTexts() {
     cxEl('waitBody').querySelectorAll('[data-k]').forEach(b => b.textContent = cxT(b.dataset.k));
   }
 }
-
 function cxLaunch() {
   if (cxLaunched) return;
   const sp = (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) || '';
@@ -3369,7 +4029,8 @@ function cxUpdateBack() {
 }
 function cxBack() {
   if (!CX.active) return;
-  if (CX.screen === 'game' && CX.mode === 'cpu' && !CX.over) cxConfirm(cxT('cx_leave_q'), cxToMenu);
+  if (CX.screen === 'learn' && CX.learn.current) { cxCloseLesson(); return; }
+  if (CX.screen === 'game' && CX.mode === 'cpu' && !CX.over && !CX.review.active) cxConfirm(cxT('cx_leave_q'), cxToMenu);
   else if (CX.screen === 'wait') cxCancelWait();
   else cxToMenu();
 }
@@ -3387,7 +4048,8 @@ function cxOpenModal(title, text, btns) {
   if (text) { const p = document.createElement('p'); p.textContent = text; box.append(p); }
   btns.forEach(b => {
     const e = document.createElement('button');
-    e.className = 'cx-big' + (b.alt ? ' cx-alt' : ''); e.textContent = b.label;
+    e.className = 'cx-big' + (b.cls ? ' ' + b.cls : b.alt ? ' cx-alt' : '');
+    e.textContent = b.label;
     e.onclick = () => { cxCloseModal(); b.fn && b.fn(); };
     box.append(e);
   });
@@ -3395,6 +4057,7 @@ function cxOpenModal(title, text, btns) {
 }
 function cxCloseModal() { cxEl('modal').classList.remove('on'); cxEndRender = null; }
 function cxSeg(el, items, sel, pick) {
+  if (!el) return;
   el.innerHTML = '';
   items.forEach((t, i) => {
     const b = document.createElement('button'); b.textContent = t; b.className = i === sel ? 'sel' : '';
@@ -3404,19 +4067,83 @@ function cxSeg(el, items, sel, pick) {
 }
 const cxBuzz = () => { try { tg && tg.HapticFeedback && tg.HapticFeedback.impactOccurred('light'); } catch (e) {} };
 function cxFmt(t) { t = Math.max(0, Math.ceil(t)); return String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0'); }
-function cxToMenu() { cxStopCpu(); CX.mode = null; CX.gid = null; CX.over = false; cxWaitKind = null; cxCloseModal(); cxShow('menu'); }
+function cxToMenu() {
+  cxStopCpu(); cxStopAnSF();
+  CX.mode = null; CX.gid = null; CX.over = false; CX.review.active = false;
+  cxWaitKind = null; cxCloseModal(); cxRenderMe(); cxShow('menu');
+}
 function cxRenderMe() {
   const s = CX.meState, e = cxEl('me');
-  e.textContent = s === 'me' && CX.me ? cxT('cx_me', {name: CX.me.name, rating: CX.me.rating})
+  if (!e) return;
+  const cpuR = Math.round((CX.cpuMe && CX.cpuMe.rating) || 800);
+  e.textContent = s === 'me' && CX.me ? cxT('cx_me_both', {name: CX.me.name, online: CX.me.rating, cpu: cpuR})
     : s === 'err' ? cxT('cx_conn_fail', {err: CX.err})
     : s === 'noserver' ? cxT('cx_no_server')
     : s === 'fail' ? cxT('cx_load_fail')
     : cxT('cx_connecting');
 }
+function cxRenderCpuInfo() {
+  const el = cxEl('cpuMeInfo');
+  if (!el) return;
+  const c = CX.cpuMe || cxLoadLocalCpu();
+  el.textContent = `🏆 ${cxT('cx_cpu_rating_lbl')}: ${Math.round(c.rating)}  (${c.wins || 0}/${c.draws || 0}/${c.losses || 0})`;
+}
 function cxBuildSegs() {
   cxSeg(cxEl('tcSeg'), CX_TCS.map(([t, i]) => `${t / 60}+${i}`), CX.tcIdx, i => { CX.tcIdx = i; CX.tc = CX_TCS[i]; });
-  cxSeg(cxEl('lvSeg'), [0, 1, 2, 3].map(i => cxT('cx_lv' + i)), CX.cpu.level, i => CX.cpu.level = i);
+  cxSeg(cxEl('lvSeg'), CX_LEVELS.map((L, i) => `${cxT('cx_lv' + i)} (${L.elo})`), CX.cpu.level, i => CX.cpu.level = i);
   cxSeg(cxEl('clSeg'), [cxT('cx_white'), cxT('cx_black'), cxT('cx_rand')], CX.clIdx, i => { CX.clIdx = i; CX.cpu.color = ['w', 'b', 'r'][i]; });
+  cxSeg(cxEl('lbSeg'), [cxT('cx_lb_online'), cxT('cx_lb_cpu')], CX.lbMode === 'cpu' ? 1 : 0, i => {
+    CX.lbMode = i === 1 ? 'cpu' : 'online';
+    cxLoadLeaderboard();
+  });
+}
+
+/* ---------- Reyting jadvali (Onlayn & Kompyuter) ---------- */
+async function cxLoadLeaderboard() {
+  const box = cxEl('topList');
+  box.textContent = cxT('cx_loading');
+  const isCpu = CX.lbMode === 'cpu';
+  let rows = [];
+  if (CHESS_SERVER_URL) {
+    try {
+      const res = await fetch(`${CHESS_SERVER_URL}/api/leaderboard?mode=${isCpu ? 'cpu' : 'online'}`);
+      if (res.ok) rows = await res.json();
+    } catch (e) {
+      if (!isCpu) { box.textContent = cxT('cx_load_fail'); return; }
+    }
+  }
+  // Agar serverda hali CPU yozuvlari bo'lmasa yoki oflayn bo'lsa, foydalanuvchining lokal CPU statistikasi ko'rsatiladi
+  if (isCpu && (!rows || !rows.length) && CX.cpuMe && CX.cpuMe.games > 0) {
+    const nm = (CX.me && CX.me.name) || (userProfile && userProfile.name) || cxT('cx_you');
+    rows = [{name: nm, rating: CX.cpuMe.rating, wins: CX.cpuMe.wins, draws: CX.cpuMe.draws, losses: CX.cpuMe.losses, best_level: CX.cpuMe.best_level}];
+  }
+  box.innerHTML = '';
+  if (!rows || !rows.length) { box.textContent = cxT('cx_no_games'); return; }
+  rows.forEach((r, i) => {
+    const d = document.createElement('div'); d.className = 'cx-lb';
+    const left = document.createElement('div'); left.className = 'cx-lb-left';
+    const rank = document.createElement('span');
+    rank.style.cssText = 'font-weight:800;color:var(--accent3);min-width:20px;';
+    rank.textContent = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : `${i + 1}.`;
+
+    const av = document.createElement('div'); av.className = 'cx-avatar';
+    av.style.cssText = 'width:28px;height:28px;font-size:12px;';
+    let photo = r.photo || r.photo_url || r.avatar || r.avatar_url || '';
+    if (!photo && userProfile && userProfile.name && r.name === userProfile.name) {
+      photo = window.Telegram?.WebApp?.initDataUnsafe?.user?.photo_url || '';
+    }
+    cxSetAvatar(av, r.name, photo);
+
+    const a = document.createElement('span');
+    a.style.cssText = 'font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;';
+    a.textContent = r.name;
+    left.append(rank, av, a);
+
+    const b = document.createElement('b');
+    const lvTag = (isCpu && typeof r.best_level === 'number' && r.best_level >= 0) ? ` · Lv${r.best_level + 1}` : '';
+    b.textContent = `${Math.round(r.rating)} (${r.wins}/${r.draws}/${r.losses})${lvTag}`;
+    d.append(left, b); box.append(d);
+  });
 }
 
 /* ---------- Menyu tugmalari ---------- */
@@ -3425,56 +4152,41 @@ function cxBind() {
   cxBound = true;
   if (tg && tg.BackButton) tg.BackButton.onClick(cxBack);
   if (tg && tg.disableVerticalSwipes) { try { tg.disableVerticalSwipes(); } catch (e) {} }
-  cxEl('bCpu').onclick = () => cxShow('cpu');
+  cxEl('bCpu').onclick = () => { cxRenderCpuInfo(); cxShow('cpu'); };
   cxEl('bCpuStart').onclick = cxStartCpu;
   cxEl('bCpuBack').onclick = cxToMenu;
   cxEl('bTopBack').onclick = cxToMenu;
   cxEl('bLeave').onclick = cxBack;
   cxEl('bCancel').onclick = cxCancelWait;
-  cxEl('bTop').onclick = async () => {
-    cxShow('top'); const box = cxEl('topList'); box.textContent = cxT('cx_loading');
-    if (!CHESS_SERVER_URL) { box.textContent = cxT('cx_no_server'); return; }
-    try {
-      const rows = await (await fetch(CHESS_SERVER_URL + '/api/leaderboard')).json();
-      box.innerHTML = '';
-      if (!rows.length) { box.textContent = cxT('cx_no_games'); return; }
-      rows.forEach((r, i) => {
-        const d = document.createElement('div'); d.className = 'cx-lb';
-        
-        const left = document.createElement('div'); left.className = 'cx-lb-left';
-        
-        const rank = document.createElement('span');
-        rank.style.fontWeight = '700';
-        rank.style.color = 'var(--accent3)';
-        rank.textContent = `${i + 1}.`;
+  cxEl('bLearn').onclick = () => { cxCloseLesson(); cxRenderAcademyList(); cxShow('learn'); };
+  cxEl('bLearnBack').onclick = cxToMenu;
+  cxEl('bLesToList').onclick = cxCloseLesson;
+  cxEl('bLesHint').onclick = cxLessonHint;
+  cxEl('bLesReset').onclick = () => { if (CX.learn.current) cxOpenLesson(CX.learn.current.id); };
+  cxEl('bLesNext').onclick = cxNextLesson;
+  cxEl('learn-board').onclick = e => { const s = e.target.closest('.cx-sq'); if (s) cxOnLearnSquare(s.dataset.sq); };
 
-        const av = document.createElement('div'); av.className = 'cx-avatar';
-        av.style.width = '28px';
-        av.style.height = '28px';
-        av.style.fontSize = '12px';
-        
-        let photo = r.photo || r.photo_url || r.avatar || r.avatar_url || '';
-        if (!photo && userProfile && userProfile.name && r.name === userProfile.name) {
-          photo = window.Telegram?.WebApp?.initDataUnsafe?.user?.photo_url || '';
-        }
-        cxSetAvatar(av, r.name, photo);
-
-        const a = document.createElement('span');
-        a.style.fontWeight = '600';
-        a.style.whiteSpace = 'nowrap';
-        a.style.overflow = 'hidden';
-        a.style.textOverflow = 'ellipsis';
-        a.textContent = r.name;
-
-        left.append(rank, av, a);
-
-        const b = document.createElement('b');
-        b.textContent = `${Math.round(r.rating)}  (${r.wins}/${r.draws}/${r.losses})`;
-        
-        d.append(left, b); box.append(d);
-      });
-    } catch (e) { box.textContent = cxT('cx_load_fail'); }
+  cxEl('bTop').onclick = () => { cxShow('top'); cxBuildSegs(); cxLoadLeaderboard(); };
+  cxEl('bLiveAn').onclick = () => {
+    if (CX.mode !== 'cpu' || CX.review.active) return;
+    CX.liveAnalysis = !CX.liveAnalysis;
+    cxUpdateLiveToggle();
+    if (!CX.liveAnalysis) {
+      cxPaintEvalAndWDL(null, false);
+      cxEl('anPanel').classList.remove('on');
+      cxDrawArrow('arrows', null, CX.color === 'b');
+    } else {
+      cxPaintEvalAndWDL(CX.liveEval.score, true);
+      cxRunLiveEval(null, null, null);
+    }
+    cxRender();
   };
+  cxEl('bAnalyze').onclick = () => cxStartReview();
+  cxEl('revFirst').onclick = () => cxReviewGoto(0);
+  cxEl('revPrev').onclick = () => cxReviewGoto(CX.review.idx - 1);
+  cxEl('revNext').onclick = () => cxReviewGoto(CX.review.idx + 1);
+  cxEl('revLast').onclick = () => cxReviewGoto(CX.review.plies.length - 1);
+
   cxEl('bRandom').onclick = () => {
     if (!cxSocket || !cxSocket.connected) return cxToast(cxT('cx_not_connected'));
     cxWaitKind = 'random';
@@ -3513,13 +4225,22 @@ function cxBind() {
   cxEl('bResign').onclick = () => cxConfirm(cxT('cx_resign_q'), () => {
     if (CX.over) return;
     if (CX.mode === 'online') cxSocket.emit('resign', CX.gid);
-    else { CX.over = true; cxStopCpu(); playChessSound('over'); cxRender(); cxUpdateBack(); cxEndRender = () => cxShowEndCpu(cxT('cx_lose'), cxT('cx_resigned')); cxEndRender(); }
+    else cxFinishCpuGame('resign');
   });
   cxEl('bDraw').onclick = () => {
     if (CX.mode === 'online' && !CX.over) { cxSocket.emit('draw_offer', CX.gid); cxToast(cxT('cx_draw_sent')); }
   };
 }
 function cxCancelWait() { cxWaitKind = null; if (cxSocket) cxSocket.emit('cancel'); cxShow('menu'); }
+function cxUpdateLiveToggle() {
+  const b = cxEl('bLiveAn');
+  if (!b) return;
+  const show = CX.mode === 'cpu' && !CX.review.active;
+  b.style.display = show ? 'inline-flex' : 'none';
+  if (!show) return;
+  b.classList.toggle('on', CX.liveAnalysis);
+  b.textContent = CX.liveAnalysis ? cxT('cx_live_on') : cxT('cx_live_off');
+}
 
 /* ---------- Socket & Match Confirmation ---------- */
 function cxDevInit() {
@@ -3532,7 +4253,6 @@ function cxDrawModal() {
     {label: cxT('cx_accept'), fn: () => cxSocket.emit('draw_accept', CX.gid)},
     {label: cxT('cx_decline'), alt: true, fn: () => cxSocket.emit('draw_decline', CX.gid)}]);
 }
-
 function cxExtractOpponentInfo(st, oppColor) {
   if (st.opponent) return st.opponent;
   if (st.names && st.names[oppColor]) {
@@ -3544,117 +4264,58 @@ function cxExtractOpponentInfo(st, oppColor) {
   if (typeof oppVal === 'object' && oppVal !== null) return { name: oppVal.name || cxT('cx_opponent'), rating: oppVal.rating || '', photo: oppVal.photo || '' };
   return { name: String(oppVal || cxT('cx_opponent')), rating: '', photo: '' };
 }
-
 function cxShowMatchConfirmation(st, keepState) {
   cxPendingMatchData = st;
   if (!keepState) { cxMatchAccepted = false; cxMatchTimeLeft = CX_MATCH_SECONDS; }
   const oppColor = st.color === 'w' ? 'b' : 'w';
   const oppInfo = cxExtractOpponentInfo(st, oppColor);
-
-  const box = cxEl('modalBox');
-  box.innerHTML = '';
-
-  const h2 = document.createElement('h2');
-  h2.textContent = cxT('cx_opp_found');
-
+  const box = cxEl('modalBox'); box.innerHTML = '';
+  const h2 = document.createElement('h2'); h2.textContent = cxT('cx_opp_found');
   const card = document.createElement('div');
   card.style.cssText = 'background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:12px;margin:12px 0;display:flex;align-items:center;gap:10px;text-align:left;';
-
-  const av = document.createElement('div');
-  av.className = 'cx-avatar';
-  av.style.cssText = 'width:42px;height:42px;font-size:18px;flex-shrink:0;';
+  const av = document.createElement('div'); av.className = 'cx-avatar'; av.style.cssText = 'width:42px;height:42px;font-size:18px;flex-shrink:0;';
   cxSetAvatar(av, oppInfo.name, oppInfo.photo);
-
-  const details = document.createElement('div');
-  details.style.cssText = 'min-width:0;flex:1;';
-
-  const nameEl = document.createElement('div');
-  nameEl.style.cssText = 'font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text);';
+  const details = document.createElement('div'); details.style.cssText = 'min-width:0;flex:1;';
+  const nameEl = document.createElement('div'); nameEl.style.cssText = 'font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text);';
   nameEl.textContent = oppInfo.name;
-
-  const subEl = document.createElement('div');
-  subEl.style.cssText = 'font-size:12px;color:var(--muted);margin-top:2px;';
+  const subEl = document.createElement('div'); subEl.style.cssText = 'font-size:12px;color:var(--muted);margin-top:2px;';
   subEl.textContent = oppInfo.rating ? `${cxT('cx_rating')}: ${oppInfo.rating}` : cxT('cx_player');
-
-  details.append(nameEl, subEl);
-  card.append(av, details);
-
-  const promptP = document.createElement('p');
-  promptP.style.cssText = 'font-size:13.5px;margin-bottom:10px;color:var(--text);font-weight:600;';
+  details.append(nameEl, subEl); card.append(av, details);
+  const promptP = document.createElement('p'); promptP.style.cssText = 'font-size:13.5px;margin-bottom:10px;color:var(--text);font-weight:600;';
   promptP.textContent = cxT('cx_opp_found_desc_short');
-
-  const timerEl = document.createElement('div');
-  timerEl.style.cssText = 'font-size:12.5px;color:var(--orange);font-weight:700;margin-bottom:12px;';
-
+  const timerEl = document.createElement('div'); timerEl.style.cssText = 'font-size:12.5px;color:var(--orange);font-weight:700;margin-bottom:12px;';
   const paintTimer = () => {
-    timerEl.textContent = cxMatchAccepted
-      ? `${cxT('cx_waiting_opp_accept')} ${cxMatchTimeLeft}s`
-      : `⏱️ ${cxMatchTimeLeft}s`;
+    timerEl.textContent = cxMatchAccepted ? `${cxT('cx_waiting_opp_accept')} ${cxMatchTimeLeft}s` : `⏱️ ${cxMatchTimeLeft}s`;
   };
   paintTimer();
-
   if (cxMatchTimerInterval) clearInterval(cxMatchTimerInterval);
   cxMatchTimerInterval = setInterval(() => {
     cxMatchTimeLeft--;
-    if (cxMatchTimeLeft <= 0) {
-      clearInterval(cxMatchTimerInterval);
-      cxDeclineMatch();
-    } else {
-      paintTimer();
-    }
+    if (cxMatchTimeLeft <= 0) { clearInterval(cxMatchTimerInterval); cxDeclineMatch(); }
+    else paintTimer();
   }, 1000);
-
-  const btnAccept = document.createElement('button');
-  btnAccept.className = 'cx-big';
+  const btnAccept = document.createElement('button'); btnAccept.className = 'cx-big';
   btnAccept.style.cssText = 'background:var(--green);color:#000;font-weight:800;margin-bottom:8px;';
   btnAccept.textContent = cxT('cx_accept_match');
-
-  const btnDecline = document.createElement('button');
-  btnDecline.className = 'cx-big cx-alt';
-  btnDecline.style.margin = '0';
+  const btnDecline = document.createElement('button'); btnDecline.className = 'cx-big cx-alt'; btnDecline.style.margin = '0';
   btnDecline.textContent = cxT('cx_decline_match');
-
-  const lockAccepted = () => {
-    btnAccept.disabled = true;
-    btnAccept.style.opacity = '0.6';
-    btnDecline.style.display = 'none';
-  };
+  const lockAccepted = () => { btnAccept.disabled = true; btnAccept.style.opacity = '0.6'; btnDecline.style.display = 'none'; };
   if (cxMatchAccepted) lockAccepted();
-
   btnAccept.onclick = () => {
     if (cxMatchAccepted) return;
-    cxMatchAccepted = true;
-    lockAccepted();
-
-    if (cxSocket) {
-      cxSocket.emit('accept_match', { gid: st.gid });
-      cxSocket.emit('match_accept', { gid: st.gid });
-    }
-
+    cxMatchAccepted = true; lockAccepted();
+    if (cxSocket) { cxSocket.emit('accept_match', { gid: st.gid }); cxSocket.emit('match_accept', { gid: st.gid }); }
     if (st.isDirectStart) {
-      // Eski server: o'yin serverda allaqachon yaratilgan, kutish shart emas
       if (cxMatchTimerInterval) clearInterval(cxMatchTimerInterval);
-      CX.matchConfirmed = true;
-      cxPendingMatchData = null;
-      cxMatchAccepted = false;
-      cxCloseModal();
+      CX.matchConfirmed = true; cxPendingMatchData = null; cxMatchAccepted = false; cxCloseModal();
       cxStartOnlineGameActual(st);
-    } else {
-      // Yangi oqim: ikkala o'yinchi qabul qilguncha kutamiz (server 'start' yuboradi)
-      paintTimer();
-    }
+    } else paintTimer();
   };
-
-  btnDecline.onclick = () => {
-    if (cxMatchTimerInterval) clearInterval(cxMatchTimerInterval);
-    cxDeclineMatch();
-  };
-
+  btnDecline.onclick = () => { if (cxMatchTimerInterval) clearInterval(cxMatchTimerInterval); cxDeclineMatch(); };
   box.append(h2, card, promptP, timerEl, btnAccept, btnDecline);
   cxEl('modal').classList.add('on');
   if (!keepState) playChessSound('check');
 }
-
 function cxDeclineMatch() {
   if (cxMatchTimerInterval) clearInterval(cxMatchTimerInterval);
   if (cxPendingMatchData && cxSocket) {
@@ -3662,15 +4323,9 @@ function cxDeclineMatch() {
     cxSocket.emit('match_decline', { gid: cxPendingMatchData.gid });
     cxSocket.emit('cancel');
   }
-  cxPendingMatchData = null;
-  cxMatchAccepted = false;
-  cxWaitKind = null;
-  CX.matchConfirmed = false;
-  cxCloseModal();
-  cxToast(cxT('cx_match_declined'));
-  cxShow('menu');
+  cxPendingMatchData = null; cxMatchAccepted = false; cxWaitKind = null; CX.matchConfirmed = false;
+  cxCloseModal(); cxToast(cxT('cx_match_declined')); cxShow('menu');
 }
-
 function cxConnect() {
   cxSocket = io(CHESS_SERVER_URL, {auth: {initData: (tg && tg.initData) || cxDevInit()}});
   cxSocket.on('connect', () => cxSocket.emit('hello', cxOnHello));
@@ -3679,27 +4334,19 @@ function cxConnect() {
     cxWasDisconnected = true;
     if (cxPendingMatchData) {
       if (cxMatchTimerInterval) clearInterval(cxMatchTimerInterval);
-      cxPendingMatchData = null; cxMatchAccepted = false; CX.matchConfirmed = false;
-      cxCloseModal();
+      cxPendingMatchData = null; cxMatchAccepted = false; CX.matchConfirmed = false; cxCloseModal();
     }
     if (cxWaitKind || CX.screen === 'game') cxToast(cxT('cx_conn_lost'));
   });
   cxSocket.on('match_found', st => {
     if (!st) return;
-    if (CX.mode === 'online' && CX.gid && !CX.over) return; // allaqachon o'yinda
-    CX.matchConfirmed = false;
-    st.isDirectStart = false;
-    cxShowMatchConfirmation(st);
+    if (CX.mode === 'online' && CX.gid && !CX.over) return;
+    CX.matchConfirmed = false; st.isDirectStart = false; cxShowMatchConfirmation(st);
   });
   cxSocket.on('match_declined', () => {
     if (cxMatchTimerInterval) clearInterval(cxMatchTimerInterval);
-    cxPendingMatchData = null;
-    cxMatchAccepted = false;
-    cxWaitKind = null;
-    CX.matchConfirmed = false;
-    cxCloseModal();
-    cxToast(cxT('cx_match_declined'));
-    cxShow('menu');
+    cxPendingMatchData = null; cxMatchAccepted = false; cxWaitKind = null; CX.matchConfirmed = false;
+    cxCloseModal(); cxToast(cxT('cx_match_declined')); cxShow('menu');
   });
   cxSocket.on('start', cxStartOnline);
   cxSocket.on('moved', cxOnMoved);
@@ -3707,14 +4354,18 @@ function cxConnect() {
   cxSocket.on('draw_offered', o => { if (o.gid !== CX.gid || CX.over) return; cxDrawModal(); });
   cxSocket.on('draw_declined', () => cxToast(cxT('cx_draw_declined')));
 }
-
 function cxOnHello(res) {
   if (!res || res.error) return;
-  CX.me = res.me; CX.meState = 'me'; cxRenderMe();
+  CX.me = res.me;
+  if (res.cpu_me) { CX.cpuMe = res.cpu_me; cxSaveLocalCpu(res.cpu_me); }
+  if (Array.isArray(res.learn_completed) && res.learn_completed.length) {
+    const merged = [...new Set([...CX.learn.completed, ...res.learn_completed])];
+    CX.learn.completed = merged; cxSaveLocalLearn(merged);
+  }
+  CX.meState = 'me'; cxRenderMe();
   if (res.game) { res.game.resume = true; cxWasDisconnected = false; cxStartOnline(res.game); return; }
   if (cxWasDisconnected) {
     cxWasDisconnected = false;
-    // Aloqa uzilgan paytda tasodifiy raqib qidirayotgan bo'lsa, navbatga qayta qo'shamiz
     if (CX.screen === 'wait' && cxWaitKind === 'random') {
       cxSocket.emit('find', {time: CX.tc[0], inc: CX.tc[1]}, r => {
         if (r && r.error) { cxWaitKind = null; cxToast(r.error); cxShow('menu'); }
@@ -3726,51 +4377,65 @@ function cxOnHello(res) {
   const gid = sp.startsWith('game_') ? sp.slice(5) : (new URLSearchParams(location.search).get('join') || '');
   if (gid) cxSocket.emit('join', gid, r => { if (r && r.error) cxToast(r.error); });
 }
-
 function cxStartOnline(st) {
   if (!st) return;
-  // 1) Yangi oqim: match_found -> ikkala o'yinchi qabul qildi -> server 'start' yubordi
   if (cxPendingMatchData && cxPendingMatchData.gid === st.gid) {
-    if (cxPendingMatchData.isDirectStart) return; // takroriy 'start'
+    if (cxPendingMatchData.isDirectStart) return;
     if (cxMatchTimerInterval) clearInterval(cxMatchTimerInterval);
     cxPendingMatchData = null; cxMatchAccepted = false; CX.matchConfirmed = true;
-    cxStartOnlineGameActual(st);
-    return;
+    cxStartOnlineGameActual(st); return;
   }
-  // 2) Eski server: tasodifiy qidiruvda 'start' bevosita keldi -> avval tasdiqlash so'raymiz
   if (cxWaitKind === 'random' && !CX.matchConfirmed && !st.resume) {
-    st.isDirectStart = true;
-    cxShowMatchConfirmation(st);
-    return;
+    st.isDirectStart = true; cxShowMatchConfirmation(st); return;
   }
   cxStartOnlineGameActual(st);
 }
-
 function cxStartOnlineGameActual(st) {
   if (!CX.active) switchView('chess');
   if (cxMatchTimerInterval) clearInterval(cxMatchTimerInterval);
   cxPendingMatchData = null; cxMatchAccepted = false; cxWaitKind = null;
-  cxStopCpu(); cxCloseModal();
+  cxStopCpu(); cxStopAnSF(); cxCloseModal();
   CX.mode = 'online'; CX.gid = st.gid; CX.over = false; CX.color = st.color || 'w';
-  CX.chess = new Chess(st.fen); CX.last = st.last ? [st.last.slice(0, 2), st.last.slice(2, 4)] : null; CX.sel = null;
+  CX.review.active = false;
+  CX.movesUci = Array.isArray(st.moves) ? st.moves.slice() : [];
+  CX.chess = new Chess();
+  if (CX.movesUci.length) {
+    CX.movesUci.forEach(u => CX.chess.move({from: u.slice(0,2), to: u.slice(2,4), promotion: u[4]}));
+    if (CX.chess.fen().split(' ')[0] !== st.fen.split(' ')[0]) CX.chess = new Chess(st.fen);
+  } else {
+    CX.chess = new Chess(st.fen);
+  }
+  CX.last = st.last ? [st.last.slice(0, 2), st.last.slice(2, 4)] : null; CX.sel = null;
   CX.names = {w: st.white, b: st.black}; CX.clocks = st.clocks; CX.turn = st.turn; CX.sync = Date.now();
   CX.matchConfirmed = false;
+  // Onlayn o'yinda Fair-Play: o'yin paytida eval/WDL/tahlil yashirin!
+  cxPaintEvalAndWDL(null, false);
+  cxDrawArrow('arrows', null, CX.color === 'b');
+  cxEl('anPanel').classList.remove('on');
+  cxEl('bAnalyze').style.display = 'none';
+  cxEl('playBtns').style.display = 'flex';
   cxEl('bDraw').style.display = '';
+  cxEl('modeTag').textContent = '🌍 Online';
+  cxUpdateLiveToggle();
   cxShow('game'); cxRender();
   if (st.draw_from && st.draw_from !== CX.color) cxDrawModal();
 }
-
 function cxOnMoved(m) {
   if (m.gid !== CX.gid) return;
   const mv = CX.chess.move({from: m.uci.slice(0, 2), to: m.uci.slice(2, 4), promotion: m.uci[4]});
   if (!mv) CX.chess = new Chess(m.fen);
+  CX.movesUci.push(m.uci);
   CX.last = [m.uci.slice(0, 2), m.uci.slice(2, 4)]; CX.clocks = m.clocks; CX.turn = m.turn; CX.sync = Date.now(); CX.sel = null;
   cxCloseModal(); cxBuzz(); if (mv) cxPlayMoveSound(mv); cxRender();
 }
 function cxOnOver(o) {
   if (o.gid !== CX.gid) return;
   CX.over = true;
+  if (Array.isArray(o.moves) && o.moves.length) CX.movesUci = o.moves.slice();
+  if (o.rating && o.rating[CX.color] && CX.me) CX.me.rating = o.rating[CX.color].new;
   playChessSound('over');
+  cxEl('playBtns').style.display = 'none';
+  if (CX.movesUci.length >= 2) cxEl('bAnalyze').style.display = '';
   cxRender(); cxUpdateBack();
   cxEndRender = () => cxShowOverModal(o);
   cxEndRender();
@@ -3783,7 +4448,10 @@ function cxShowOverModal(o) {
     const r = o.rating[CX.color], d = r.new - r.old;
     text += `\n${cxT('cx_rating')}: ${r.old} → ${r.new} (${d >= 0 ? '+' : ''}${d})`;
   }
-  cxOpenModal(title, text, [{label: cxT('cx_menu'), fn: cxToMenu}]);
+  const btns = [];
+  if (CX.movesUci.length >= 2) btns.push({label: cxT('cx_analyze'), cls: 'cx-review-btn', fn: () => cxStartReview()});
+  btns.push({label: cxT('cx_menu'), alt: true, fn: cxToMenu});
+  cxOpenModal(title, text, btns);
 }
 
 /* ---------- Taxta va Avatarlar ---------- */
@@ -3795,91 +4463,122 @@ function cxGetPlayerInfo(c) {
       name = p.name || '';
       rating = p.rating !== undefined ? ` (${p.rating})` : '';
       photo = p.photo || p.photo_url || p.avatar || p.avatar_url || '';
-    } else if (typeof p === 'string') {
-      name = p;
-    }
-    if (c === CX.color && !photo) {
-      photo = window.Telegram?.WebApp?.initDataUnsafe?.user?.photo_url || '';
-    }
+    } else if (typeof p === 'string') name = p;
+    if (c === CX.color && !photo) photo = window.Telegram?.WebApp?.initDataUnsafe?.user?.photo_url || '';
   } else {
     if (c === CX.color) {
       name = (CX.me && CX.me.name) || (userProfile && userProfile.name) || cxT('cx_you');
+      rating = CX.cpuMe ? ` (${Math.round(CX.cpuMe.rating)})` : '';
       photo = window.Telegram?.WebApp?.initDataUnsafe?.user?.photo_url || '';
     } else {
+      const L = CX_LEVELS[CX.cpu.level];
       name = '🤖 ' + cxT('cx_lv' + CX.cpu.level);
+      rating = ` (${L.elo})`;
       photo = 'robot';
     }
   }
   return { name, rating, photo };
 }
-
 function cxSetAvatar(el, name, photo) {
   if (!el) return;
-  if (photo === 'robot') {
-    el.innerHTML = '🤖';
-    el.style.background = 'var(--surface2)';
-  } else if (photo) {
+  if (photo === 'robot') { el.innerHTML = '🤖'; el.style.background = 'var(--surface2)'; }
+  else if (photo) {
     el.innerHTML = `<img src="${photo}" alt="Avatar" onerror="this.onerror=null;this.parentElement.textContent='${(name || 'U').replace(/^🤖\s*/, '').charAt(0).toUpperCase() || 'U'}';">`;
     el.style.background = 'transparent';
   } else {
-    const firstChar = (name || 'U').replace(/^🤖\s*/, '').charAt(0).toUpperCase() || 'U';
-    el.textContent = firstChar;
+    el.textContent = (name || 'U').replace(/^🤖\s*/, '').charAt(0).toUpperCase() || 'U';
     el.style.background = 'linear-gradient(135deg,var(--accent),var(--accent2))';
   }
 }
 
-function cxRender() {
-  if (!CX.chess) return;
-  const b = cxEl('board'); b.innerHTML = '';
-  const flip = CX.color === 'b';
-  const targets = new Map();
-  if (CX.sel) CX.chess.moves({square: CX.sel, verbose: true}).forEach(m => targets.set(m.to, m));
+function cxRenderBoardInto(boardEl, chessObj, flip, opts) {
+  boardEl.innerHTML = '';
+  const targets = opts.targets || new Map();
   let kingSq = null;
-  if (CX.chess.in_check()) {
-    const t = CX.chess.turn(), bd = CX.chess.board();
+  if (chessObj.in_check()) {
+    const t = chessObj.turn(), bd = chessObj.board();
     for (let r = 0; r < 8; r++) for (let f = 0; f < 8; f++) {
       const c = bd[r][f]; if (c && c.type === 'k' && c.color === t) kingSq = CX_FILES[f] + (8 - r);
     }
   }
   for (let r = 0; r < 8; r++) for (let f = 0; f < 8; f++) {
-    const rank = flip ? r + 1 : 8 - r, file = flip ? 7 - f : f, sq = CX_FILES[file] + rank, p = CX.chess.get(sq);
+    const rank = flip ? r + 1 : 8 - r, file = flip ? 7 - f : f, sq = CX_FILES[file] + rank, p = chessObj.get(sq);
     const d = document.createElement('div');
     d.className = 'cx-sq ' + ((file + rank) % 2 ? 'd' : 'l'); d.dataset.sq = sq;
-    if (CX.last && (CX.last[0] === sq || CX.last[1] === sq)) d.classList.add('last');
-    if (CX.sel === sq) d.classList.add('sel');
+    if (opts.last && (opts.last[0] === sq || opts.last[1] === sq)) d.classList.add('last');
+    if (opts.sel === sq) d.classList.add('sel');
     if (kingSq === sq) d.classList.add('chk');
     if (targets.has(sq)) d.classList.add(/[ce]/.test(targets.get(sq).flags) ? 'cap' : 'mv');
-    if (p) { const s = document.createElement('span'); s.className = 'cx-pc ' + p.color; s.textContent = CX_GL[p.type] + '\uFE0E'; d.append(s); }
-    b.append(d);
+    if (f === 0) {
+      const rk = document.createElement('span'); rk.className = 'cx-coord rk'; rk.textContent = rank; d.append(rk);
+    }
+    if (r === 7) {
+      const fl = document.createElement('span'); fl.className = 'cx-coord fl'; fl.textContent = CX_FILES[file]; d.append(fl);
+    }
+    if (p) {
+      const s = document.createElement('span'); s.className = 'cx-pc ' + p.color; s.textContent = CX_GL[p.type] + '\uFE0E'; d.append(s);
+    }
+    if (opts.badge && opts.badgeSq === sq) {
+      const meta = CX_CLS_META[opts.badge];
+      if (meta) {
+        const bg = document.createElement('span');
+        bg.className = 'cx-badge ' + opts.badge;
+        bg.textContent = meta.sym;
+        d.append(bg);
+      }
+    }
+    boardEl.append(d);
   }
+}
+
+function cxRender() {
+  if (!CX.chess) return;
+  const flip = CX.color === 'b';
+  let boardChess = CX.chess, last = CX.last, badge = null, badgeSq = null, arrowUci = null;
+  const targets = new Map();
+
+  if (CX.review.active && CX.review.plies.length) {
+    const ply = CX.review.plies[CX.review.idx];
+    boardChess = new Chess(ply.fen);
+    last = ply.uci ? [ply.uci.slice(0,2), ply.uci.slice(2,4)] : null;
+    badge = ply.cls || null;
+    badgeSq = ply.uci ? ply.uci.slice(2,4) : null;
+    if (ply.bestMove && ply.cls && ['inaccuracy','mistake','blunder'].includes(ply.cls)) arrowUci = ply.bestMove;
+  } else {
+    if (CX.sel) CX.chess.moves({square: CX.sel, verbose: true}).forEach(m => targets.set(m.to, m));
+    if (CX.mode === 'cpu' && CX.liveAnalysis && CX.liveEval.badge && CX.liveEval.badgeSq) {
+      badge = CX.liveEval.badge;
+      badgeSq = CX.liveEval.badgeSq;
+      if (CX.liveEval.bestMove && ['inaccuracy','mistake','blunder'].includes(badge)) arrowUci = CX.liveEval.bestMove;
+    }
+  }
+
+  cxRenderBoardInto(cxEl('board'), boardChess, flip, {targets, last, sel: CX.review.active ? null : CX.sel, badge, badgeSq});
+  cxDrawArrow('arrows', arrowUci, flip);
+
   const opp = CX.color === 'w' ? 'b' : 'w';
   const topInfo = cxGetPlayerInfo(opp);
   const botInfo = cxGetPlayerInfo(CX.color);
-
   cxEl('topName').textContent = topInfo.name + topInfo.rating;
   cxEl('botName').textContent = botInfo.name + botInfo.rating;
-
   cxSetAvatar(cxEl('topAvatar'), topInfo.name, topInfo.photo);
   cxSetAvatar(cxEl('botAvatar'), botInfo.name, botInfo.photo);
 
   const online = CX.mode === 'online';
-  cxEl('topClock').style.visibility = cxEl('botClock').style.visibility = online ? 'visible' : 'hidden';
+  cxEl('topClock').style.visibility = cxEl('botClock').style.visibility = (online && !CX.review.active) ? 'visible' : 'hidden';
   cxEl('bLeave').style.display = (online && !CX.over) ? 'none' : '';
+
   let st = '';
-  if (CX.over) st = cxT('cx_over');
+  if (CX.review.active) st = cxT('cx_rev_mode');
+  else if (CX.over) st = cxT('cx_over');
   else if (CX.thinking) st = cxT('cx_thinking');
   else if (CX.chess.turn() === CX.color) st = cxT('cx_your_turn') + (CX.chess.in_check() ? cxT('cx_check') : '');
   else st = cxT('cx_opp_turn');
   cxEl('status').textContent = st;
 }
 
-function cxNameOf(c) {
-  const info = cxGetPlayerInfo(c);
-  return info.name + info.rating;
-}
-
 function cxOnSquare(sq) {
-  if (CX.over || CX.thinking || CX.chess.turn() !== CX.color) return;
+  if (CX.review.active || CX.over || CX.thinking || CX.chess.turn() !== CX.color) return;
   if (CX.sel) {
     const mv = CX.chess.moves({square: CX.sel, verbose: true}).filter(m => m.to === sq);
     if (mv.length) {
@@ -3897,16 +4596,247 @@ function cxAskPromotion(cb) {
 }
 function cxDoMove(from, to, promo) {
   CX.sel = null;
+  const uci = from + to + (promo || '');
   if (CX.mode === 'online') {
-    cxSocket.emit('move', {gid: CX.gid, uci: from + to + (promo || '')}, r => { if (r && r.error) cxToast(r.error); });
+    cxSocket.emit('move', {gid: CX.gid, uci}, r => { if (r && r.error) cxToast(r.error); });
     cxRender(); return;
   }
+  const prevFen = CX.chess.fen();
+  const matBefore = cxMaterialSum(CX.chess, CX.color);
   const mv = CX.chess.move({from, to, promotion: promo});
+  if (!mv) return;
+  const matAfter = cxMaterialSum(CX.chess, CX.color);
+  CX.movesUci.push(uci);
   CX.last = [from, to];
   cxBuzz();
-  if (mv) cxPlayMoveSound(mv);
+  cxPlayMoveSound(mv);
   cxRender();
+  if (CX.liveAnalysis) cxRunLiveEval(prevFen, uci, mv.san, matAfter < matBefore);
   cxAfterCpuPly();
+}
+
+/* ---------- Jonli tahlil (CPU o'yinida) ---------- */
+async function cxRunLiveEval(prevFen, playedUci, san, isSac) {
+  if (CX.mode !== 'cpu' || !CX.liveAnalysis || CX.review.active) return;
+  const myRun = ++CX.review.runId;
+  const curFen = CX.chess.fen();
+  let beforeRes = null;
+  if (prevFen && playedUci) {
+    beforeRes = await cxAnalyzeFen(prevFen, 9, 160);
+    if (myRun !== CX.review.runId || CX.review.active) return;
+  }
+  const afterRes = await cxAnalyzeFen(curFen, 9, 180);
+  if (!afterRes || myRun !== CX.review.runId || CX.review.active) return;
+
+  CX.liveEval.score = afterRes.score;
+  cxPaintEvalAndWDL(afterRes.score, true);
+
+  if (beforeRes && playedUci) {
+    const mover = prevFen.split(' ')[1];
+    const wBef = cxScoreToWhiteWinPct(beforeRes.score);
+    const wAft = cxScoreToWhiteWinPct(afterRes.score);
+    const myBef = mover === 'w' ? wBef : 100 - wBef;
+    const myAft = mover === 'w' ? wAft : 100 - wAft;
+    const cpBef = (beforeRes.score.type === 'cp' ? beforeRes.score.val : (beforeRes.score.val > 0 ? 1000 : -1000)) * (mover === 'w' ? 1 : -1);
+    const cpAft = (afterRes.score.type === 'cp' ? afterRes.score.val : (afterRes.score.val > 0 ? 1000 : -1000)) * (mover === 'w' ? 1 : -1);
+    const acc = cxMoveAccuracy(myBef, myAft);
+    const bookKey = CX.movesUci.slice(0, -1).join(' ');
+    const isBook = CX.movesUci.length <= 8 && CX_BOOK[bookKey] && CX_BOOK[bookKey].includes(playedUci);
+    const cls = cxClassifyMove(playedUci, beforeRes.bestMove, myBef, myAft, cpBef, cpAft, isBook, isSac);
+
+    CX.liveEval.badge = cls;
+    CX.liveEval.badgeSq = playedUci.slice(2, 4);
+    CX.liveEval.bestMove = beforeRes.bestMove;
+    CX.liveEval.lastSan = san || playedUci;
+    CX.liveEval.acc = acc;
+    if (mover === CX.color) CX.liveEval.plyStats.push(acc);
+
+    const avgAcc = CX.liveEval.plyStats.length
+      ? (CX.liveEval.plyStats.reduce((a, b) => a + b, 0) / CX.liveEval.plyStats.length) : acc;
+    const meta = CX_CLS_META[cls];
+    const panel = cxEl('anPanel');
+    panel.classList.add('on');
+    cxEl('anProgWrap').style.display = 'none';
+    cxEl('accGrid').style.display = 'none';
+    cxEl('revNav').style.display = 'none';
+    cxEl('movesStrip').style.display = 'none';
+    cxEl('anMoveInfo').style.display = 'block';
+    cxEl('anMoveTitle').innerHTML = `<span class="cx-an-pill" style="background:${meta.color}${cls==='inaccuracy'?';color:#111':''}">${meta.sym}</span> ${pEsc(san || playedUci)} — ${pEsc(cxT(meta.key))}`;
+    cxEl('anMoveAcc').textContent = `${cxT('cx_acc_title')}: ${avgAcc.toFixed(1)}%`;
+    cxEl('anMoveDesc').textContent = (['inaccuracy','mistake','blunder'].includes(cls) && beforeRes.bestMove)
+      ? `${cxT('cx_best_was')}: ${beforeRes.bestMove} · Eval: ${cxFormatEval(afterRes.score)}`
+      : `Eval: ${cxFormatEval(afterRes.score)}`;
+    cxRender();
+  }
+}
+
+/* ---------- O'yindan keyingi to'liq tahlil (Game Review — CPU & Online) ---------- */
+async function cxStartReview() {
+  if (!CX.movesUci.length) { cxToast(cxT('cx_no_games')); return; }
+  cxStopCpu(); cxStopAnSF(); cxCloseModal();
+  const runId = ++CX.review.runId;
+  CX.review.active = true;
+  CX.review.running = true;
+  CX.review.plies = [];
+  CX.review.idx = 0;
+
+  cxEl('playBtns').style.display = 'none';
+  cxEl('bAnalyze').style.display = 'none';
+  cxEl('modeTag').textContent = cxT('cx_rev_mode');
+  cxUpdateLiveToggle();
+
+  // Barcha pozitsiyalarni qayta tiklash
+  const tmp = new Chess();
+  const plies = [{ply:0, fen:tmp.fen(), uci:null, san:'Start', score:{type:'cp',val:20}, bestMove:null, cls:null, acc:null, mover:null}];
+  for (let i = 0; i < CX.movesUci.length; i++) {
+    const u = CX.movesUci[i];
+    const mover = tmp.turn();
+    const matBefore = cxMaterialSum(tmp, mover);
+    const mv = tmp.move({from: u.slice(0,2), to: u.slice(2,4), promotion: u[4]});
+    if (!mv) break;
+    const matAfter = cxMaterialSum(tmp, mover);
+    plies.push({ply:i+1, fen:tmp.fen(), uci:u, san:mv.san, mover, isSac: matAfter < matBefore, score:null, bestMove:null, cls:null, acc:null});
+  }
+  CX.review.plies = plies;
+  CX.review.idx = plies.length - 1;
+
+  const panel = cxEl('anPanel');
+  panel.classList.add('on');
+  cxEl('anProgWrap').style.display = 'block';
+  cxEl('anMoveInfo').style.display = 'none';
+  cxEl('accGrid').style.display = 'none';
+  cxEl('revNav').style.display = 'flex';
+  cxEl('movesStrip').style.display = 'flex';
+  cxPaintEvalAndWDL({type:'cp', val:20}, true);
+  cxRender();
+
+  // Har bir pozitsiyani Stockfish orqali baholash
+  const total = plies.length;
+  for (let i = 0; i < total; i++) {
+    if (runId !== CX.review.runId) return;
+    const pct = Math.round(((i + 1) / total) * 100);
+    cxEl('anProgTxt').textContent = `${cxT('cx_analyzing')} (${i + 1}/${total})`;
+    cxEl('anProgPct').textContent = pct + '%';
+    cxEl('anProgFill').style.width = pct + '%';
+
+    const tChk = new Chess(plies[i].fen);
+    if (tChk.in_checkmate()) {
+      const winnerW = tChk.turn() === 'b';
+      plies[i].score = {type:'mate', val: winnerW ? 1 : -1};
+      plies[i].bestMove = null;
+    } else if (tChk.in_draw()) {
+      plies[i].score = {type:'cp', val:0};
+      plies[i].bestMove = null;
+    } else {
+      const res = await cxAnalyzeFen(plies[i].fen, 10, 180);
+      if (runId !== CX.review.runId) return;
+      plies[i].score = res ? res.score : {type:'cp', val:0};
+      plies[i].bestMove = res ? res.bestMove : null;
+    }
+  }
+
+  // Har bir yurishni tasniflash va aniqlik hisoblash
+  const accWList = [], accBList = [];
+  const cntW = {best:0, good:0, inaccuracy:0, mistake:0, blunder:0};
+  const cntB = {best:0, good:0, inaccuracy:0, mistake:0, blunder:0};
+
+  for (let i = 1; i < plies.length; i++) {
+    const prev = plies[i - 1], cur = plies[i];
+    const wBef = cxScoreToWhiteWinPct(prev.score), wAft = cxScoreToWhiteWinPct(cur.score);
+    const myBef = cur.mover === 'w' ? wBef : 100 - wBef;
+    const myAft = cur.mover === 'w' ? wAft : 100 - wAft;
+    const cpBef = (prev.score.type === 'cp' ? prev.score.val : (prev.score.val > 0 ? 1000 : -1000)) * (cur.mover === 'w' ? 1 : -1);
+    const cpAft = (cur.score.type === 'cp' ? cur.score.val : (cur.score.val > 0 ? 1000 : -1000)) * (cur.mover === 'w' ? 1 : -1);
+    const bookKey = CX.movesUci.slice(0, i - 1).join(' ');
+    const isBook = i <= 8 && CX_BOOK[bookKey] && CX_BOOK[bookKey].includes(cur.uci);
+
+    cur.acc = cxMoveAccuracy(myBef, myAft);
+    cur.bestMove = prev.bestMove; // bu yurishdan oldingi eng yaxshi yurish
+    cur.cls = cxClassifyMove(cur.uci, prev.bestMove, myBef, myAft, cpBef, cpAft, isBook, cur.isSac);
+
+    const bucket = (cur.cls === 'brilliant' || cur.cls === 'book') ? 'best' : cur.cls;
+    if (cur.mover === 'w') { accWList.push(cur.acc); if (cntW[bucket] !== undefined) cntW[bucket]++; }
+    else { accBList.push(cur.acc); if (cntB[bucket] !== undefined) cntB[bucket]++; }
+  }
+
+  CX.review.accW = accWList.length ? accWList.reduce((a,b)=>a+b,0)/accWList.length : 100;
+  CX.review.accB = accBList.length ? accBList.reduce((a,b)=>a+b,0)/accBList.length : 100;
+  CX.review.cntW = cntW;
+  CX.review.cntB = cntB;
+  CX.review.running = false;
+
+  cxEl('anProgWrap').style.display = 'none';
+  cxEl('anMoveInfo').style.display = 'block';
+  cxEl('accGrid').style.display = 'grid';
+  const wInfo = cxGetPlayerInfo('w'), bInfo = cxGetPlayerInfo('b');
+  cxEl('accNameW').textContent = `⚪ ${wInfo.name}`;
+  cxEl('accNameB').textContent = `⚫ ${bInfo.name}`;
+  cxEl('accValW').textContent = CX.review.accW.toFixed(1) + '%';
+  cxEl('accValB').textContent = CX.review.accB.toFixed(1) + '%';
+  const fmtCnt = c => `<span style="color:#81b64c">★${c.best}</span><span style="color:#f7c631">?!${c.inaccuracy}</span><span style="color:#e68a2e">?${c.mistake}</span><span style="color:#ca3431">??${c.blunder}</span>`;
+  cxEl('accCntW').innerHTML = fmtCnt(cntW);
+  cxEl('accCntB').innerHTML = fmtCnt(cntB);
+
+  cxBuildMovesStrip();
+  cxReviewGoto(plies.length - 1);
+}
+
+function cxBuildMovesStrip() {
+  const strip = cxEl('movesStrip');
+  strip.innerHTML = '';
+  CX.review.plies.forEach((p, idx) => {
+    if (idx === 0) return;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'cx-mchip' + (idx === CX.review.idx ? ' cur' : '');
+    const moveNum = Math.ceil(idx / 2);
+    const prefix = idx % 2 === 1 ? `${moveNum}.` : `${moveNum}…`;
+    const meta = p.cls ? CX_CLS_META[p.cls] : null;
+    btn.innerHTML = `${prefix}${pEsc(p.san)}${meta ? `<i style="color:${meta.color}">${meta.sym}</i>` : ''}`;
+    btn.onclick = () => cxReviewGoto(idx);
+    strip.append(btn);
+  });
+}
+
+function cxReviewGoto(idx) {
+  if (!CX.review.active || !CX.review.plies.length) return;
+  idx = Math.max(0, Math.min(CX.review.plies.length - 1, idx));
+  CX.review.idx = idx;
+  cxRenderReviewStep();
+}
+
+function cxRenderReviewStep() {
+  const ply = CX.review.plies[CX.review.idx];
+  if (!ply) return;
+  cxPaintEvalAndWDL(ply.score, true);
+  cxRender();
+
+  cxEl('revFirst').disabled = CX.review.idx === 0;
+  cxEl('revPrev').disabled = CX.review.idx === 0;
+  cxEl('revNext').disabled = CX.review.idx >= CX.review.plies.length - 1;
+  cxEl('revLast').disabled = CX.review.idx >= CX.review.plies.length - 1;
+
+  const chips = cxEl('movesStrip').children;
+  for (let i = 0; i < chips.length; i++) {
+    chips[i].classList.toggle('cur', i + 1 === CX.review.idx);
+  }
+  if (CX.review.idx > 0 && chips[CX.review.idx - 1]) {
+    chips[CX.review.idx - 1].scrollIntoView({inline: 'nearest', block: 'nearest'});
+  }
+
+  if (CX.review.idx === 0) {
+    cxEl('anMoveTitle').textContent = '♟ Start';
+    cxEl('anMoveAcc').textContent = '';
+    cxEl('anMoveDesc').textContent = `Eval: ${cxFormatEval(ply.score)}`;
+  } else {
+    const meta = CX_CLS_META[ply.cls] || CX_CLS_META.good;
+    const mvNum = Math.ceil(CX.review.idx / 2) + (ply.mover === 'w' ? '.' : '…');
+    cxEl('anMoveTitle').innerHTML = `<span class="cx-an-pill" style="background:${meta.color}${ply.cls==='inaccuracy'?';color:#111':''}">${meta.sym}</span> ${mvNum} ${pEsc(ply.san)} — ${pEsc(cxT(meta.key))}`;
+    cxEl('anMoveAcc').textContent = ply.acc != null ? `${ply.acc.toFixed(0)}%` : '';
+    cxEl('anMoveDesc').textContent = (['inaccuracy','mistake','blunder'].includes(ply.cls) && ply.bestMove)
+      ? `${cxT('cx_best_was')}: ${ply.bestMove} · Eval: ${cxFormatEval(ply.score)}`
+      : `Eval: ${cxFormatEval(ply.score)}`;
+  }
 }
 
 /* ---------- Soat ---------- */
@@ -3915,7 +4845,7 @@ function cxPaint(id, t, run) {
   e.classList.toggle('run', run); e.classList.toggle('low', t < 20 && run);
 }
 setInterval(() => {
-  if (CX.mode !== 'online' || CX.screen !== 'game' || !CX.gid || !CX.active) return;
+  if (CX.mode !== 'online' || CX.screen !== 'game' || !CX.gid || !CX.active || CX.review.active) return;
   const t = {...CX.clocks};
   if (!CX.over) t[CX.turn] = Math.max(0, t[CX.turn] - (Date.now() - CX.sync) / 1000);
   const opp = CX.color === 'w' ? 'b' : 'w';
@@ -3933,10 +4863,20 @@ function cxInitSF() {
 }
 function cxStopCpu() { CX.thinking = false; if (cxSf) { cxSf.terminate(); cxSf = null; } }
 function cxStartCpu() {
-  cxStopCpu(); cxCloseModal();
+  cxStopCpu(); cxStopAnSF(); cxCloseModal();
   CX.mode = 'cpu'; CX.gid = null; CX.chess = new Chess(); CX.over = false; CX.sel = null; CX.last = null;
+  CX.movesUci = [];
+  CX.review.active = false;
+  CX.liveEval = {score:{type:'cp',val:20}, badge:null, badgeSq:null, bestMove:null, lastSan:'', acc:null, plyStats:[]};
   CX.color = CX.cpu.color === 'r' ? (Math.random() < .5 ? 'w' : 'b') : CX.cpu.color;
+  cxEl('playBtns').style.display = 'flex';
   cxEl('bDraw').style.display = 'none';
+  cxEl('bAnalyze').style.display = 'none';
+  cxEl('anPanel').classList.remove('on');
+  cxEl('modeTag').textContent = `🤖 ${cxT('cx_lv' + CX.cpu.level)} (${CX_LEVELS[CX.cpu.level].elo})`;
+  cxUpdateLiveToggle();
+  cxPaintEvalAndWDL(CX.liveEval.score, CX.liveAnalysis);
+  cxDrawArrow('arrows', null, CX.color === 'b');
   cxShow('game'); cxRender();
   if (CX.color === 'b') cxCpuMove(); else cxInitSF();
 }
@@ -3945,9 +4885,9 @@ function cxBookMove() {
   const c = CX_BOOK[key]; return c ? c[Math.floor(Math.random() * c.length)] : null;
 }
 function cxCpuMove() {
-  CX.thinking = true; CX.cpuT0 = Date.now(); CX.cpuMinMs = 1000 + Math.random() * 900; cxRender();
+  CX.thinking = true; CX.cpuT0 = Date.now(); CX.cpuMinMs = 800 + Math.random() * 600; cxRender();
   const bm = cxBookMove();
-  if (bm) { setTimeout(() => cxApplyCpu(bm), 500 + Math.random() * 700); return; }
+  if (bm) { setTimeout(() => cxApplyCpu(bm), 450 + Math.random() * 500); return; }
   const L = CX_LEVELS[CX.cpu.level]; cxInitSF(); cxLines = [];
   cxSf.postMessage('setoption name Skill Level value ' + L.skill);
   cxSf.postMessage('setoption name MultiPV value ' + L.pv);
@@ -3976,38 +4916,223 @@ function cxOnSF(msg) {
 }
 function cxApplyCpu(uci) {
   if (!CX.thinking || CX.over) return;
+  const prevFen = CX.chess.fen();
   let mv = CX.chess.move({from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4]});
-  if (!mv) { const all = CX.chess.moves({verbose: true}); const m = all[Math.floor(Math.random() * all.length)]; mv = CX.chess.move(m); uci = m.from + m.to; }
+  if (!mv) { const all = CX.chess.moves({verbose: true}); const m = all[Math.floor(Math.random() * all.length)]; mv = CX.chess.move(m); uci = m.from + m.to + (m.promotion || ''); }
   CX.thinking = false;
+  CX.movesUci.push(uci);
   CX.last = [mv.from, mv.to];
   cxBuzz();
   if (mv) cxPlayMoveSound(mv);
   cxRender();
+  if (CX.liveAnalysis) cxRunLiveEval(prevFen, uci, mv.san, false);
   cxAfterCpuPly();
 }
 function cxAfterCpuPly() {
-  if (CX.chess.game_over()) { cxEndCpu(); return; }
+  if (CX.chess.game_over()) { cxFinishCpuGame(null); return; }
   if (CX.chess.turn() !== CX.color) cxCpuMove();
 }
-function cxEndCpu() {
+function cxApplyLocalCpuElo(score, level) {
+  const c = CX.cpuMe || cxLoadLocalCpu();
+  const oldR = Math.round(c.rating);
+  const botR = CX_LEVELS[level].elo;
+  const exp = 1 / (1 + Math.pow(10, (botR - oldR) / 400));
+  const newR = Math.max(100, Math.round(oldR + 32 * (score - exp)));
+  c.rating = newR; c.games = (c.games || 0) + 1;
+  if (score === 1) { c.wins = (c.wins || 0) + 1; c.best_level = Math.max(c.best_level ?? -1, level); }
+  else if (score === 0) c.losses = (c.losses || 0) + 1;
+  else c.draws = (c.draws || 0) + 1;
+  CX.cpuMe = c; cxSaveLocalCpu(c);
+  return {old: oldR, new: newR};
+}
+function cxFinishCpuGame(forcedReason) {
   CX.over = true;
   cxStopCpu();
   playChessSound('over');
+  cxEl('playBtns').style.display = 'none';
+  if (CX.movesUci.length >= 2) cxEl('bAnalyze').style.display = '';
   cxRender();
   cxUpdateBack();
-  if (CX.chess.in_checkmate()) {
+
+  let title, sub, score, reason;
+  if (forcedReason === 'resign') {
+    title = cxT('cx_lose'); sub = cxT('cx_resigned'); score = 0; reason = 'resign';
+  } else if (CX.chess.in_checkmate()) {
     const winner = CX.chess.turn() === 'w' ? 'b' : 'w';
-    cxEndRender = () => cxShowEndCpu(winner === CX.color ? cxT('cx_win') : cxT('cx_lose'), cxReason('checkmate'));
+    score = winner === CX.color ? 1 : 0;
+    title = score === 1 ? cxT('cx_win') : cxT('cx_lose');
+    sub = cxReason('checkmate'); reason = 'checkmate';
   } else {
-    const why = CX.chess.in_stalemate() ? 'stalemate' : CX.chess.insufficient_material() ? 'insufficient_material' :
+    score = 0.5;
+    title = cxT('cx_drawn');
+    reason = CX.chess.in_stalemate() ? 'stalemate' : CX.chess.insufficient_material() ? 'insufficient_material' :
       CX.chess.in_threefold_repetition() ? 'threefold_repetition' : 'fifty_moves';
-    cxEndRender = () => cxShowEndCpu(cxT('cx_drawn'), cxReason(why));
+    sub = cxReason(reason);
   }
-  cxEndRender();
+
+  const showWithRating = ratingObj => {
+    let txt = sub;
+    if (ratingObj) {
+      const d = ratingObj.new - ratingObj.old;
+      txt += `\n🤖 ${cxT('cx_rating')}: ${ratingObj.old} → ${ratingObj.new} (${d >= 0 ? '+' : ''}${d})`;
+    }
+    cxEndRender = () => cxShowEndCpu(title, txt);
+    cxEndRender();
+  };
+
+  if (cxSocket && cxSocket.connected && CX.movesUci.length >= 2) {
+    cxSocket.emit('cpu_finish', {level: CX.cpu.level, color: CX.color, moves: CX.movesUci, reason}, res => {
+      if (res && res.ok && res.rating) {
+        if (res.cpu_me) { CX.cpuMe = res.cpu_me; cxSaveLocalCpu(res.cpu_me); }
+        cxRenderMe();
+        showWithRating(res.rating);
+      } else {
+        showWithRating(CX.movesUci.length >= 2 ? cxApplyLocalCpuElo(score, CX.cpu.level) : null);
+      }
+    });
+  } else {
+    showWithRating(CX.movesUci.length >= 2 ? cxApplyLocalCpuElo(score, CX.cpu.level) : null);
+  }
 }
 function cxShowEndCpu(t, x) {
-  cxOpenModal(t, x, [{label: cxT('cx_replay'), fn: cxStartCpu}, {label: cxT('cx_menu'), alt: true, fn: cxToMenu}]);
+  const btns = [];
+  if (CX.movesUci.length >= 2) btns.push({label: cxT('cx_analyze'), cls: 'cx-review-btn', fn: () => cxStartReview()});
+  btns.push({label: cxT('cx_replay'), fn: cxStartCpu});
+  btns.push({label: cxT('cx_menu'), alt: true, fn: cxToMenu});
+  cxOpenModal(t, x, btns);
 }
+
+/* ---------- Shaxmat Maktabi (0 dan o'rgatish) ---------- */
+function cxAllLessons() {
+  const out = [];
+  CX_ACADEMY.forEach(m => m.lessons.forEach(l => out.push({...l, mod: m})));
+  return out;
+}
+function cxRenderAcademyList() {
+  const all = cxAllLessons();
+  const doneSet = new Set(CX.learn.completed);
+  const doneCnt = all.filter(l => doneSet.has(l.id)).length;
+  cxEl('learnProgTxt').textContent = `${doneCnt} / ${all.length}`;
+  cxEl('learnProgBar').style.width = Math.round((doneCnt / all.length) * 100) + '%';
+
+  const host = cxEl('learnModules');
+  host.innerHTML = '';
+  let num = 1;
+  CX_ACADEMY.forEach(m => {
+    const card = document.createElement('div'); card.className = 'cx-mod-card';
+    card.innerHTML = `<div class="cx-mod-hdr"><div class="cx-mod-title">${pEsc(cxLoc(m.title))}</div><span class="cx-mod-book">📘 ${pEsc(cxLoc(m.book))}</span></div>`;
+    m.lessons.forEach(l => {
+      const isDone = doneSet.has(l.id);
+      const item = document.createElement('div'); item.className = 'cx-les-item' + (isDone ? ' done' : '');
+      item.innerHTML = `<div class="cx-les-num">${isDone ? '✓' : num}</div><div class="cx-les-info"><div class="cx-les-name">${pEsc(cxLoc(l.title))}</div><div class="cx-les-sub">${pEsc(cxLoc(l.goal))}</div></div><span style="color:var(--muted);font-size:16px;">→</span>`;
+      item.onclick = () => cxOpenLesson(l.id);
+      card.append(item);
+      num++;
+    });
+    host.append(card);
+  });
+}
+function cxOpenLesson(id) {
+  const all = cxAllLessons();
+  const idx = all.findIndex(l => l.id === id);
+  if (idx < 0) return;
+  const les = all[idx];
+  CX.learn.current = {...les, idx, total: all.length};
+  CX.learn.chess = new Chess(les.fen);
+  CX.learn.sel = null;
+  CX.learn.solved = false;
+  CX.learn.hintArrow = null;
+  cxEl('learnListWrap').style.display = 'none';
+  cxEl('learnLessonWrap').style.display = 'block';
+  cxEl('bLesNext').style.display = 'none';
+  const fb = cxEl('lesFb'); fb.className = 'cx-learn-fb'; fb.textContent = '';
+  cxRenderLesson();
+}
+function cxCloseLesson() {
+  CX.learn.current = null;
+  cxEl('learnLessonWrap').style.display = 'none';
+  cxEl('learnListWrap').style.display = 'block';
+  cxRenderAcademyList();
+}
+function cxRenderLesson() {
+  const les = CX.learn.current;
+  if (!les || !CX.learn.chess) return;
+  cxEl('lesBookTag').textContent = '📘 ' + cxLoc(les.mod.book);
+  cxEl('lesStepTag').textContent = `${les.idx + 1} / ${les.total}`;
+  cxEl('lesTitle').textContent = cxLoc(les.title);
+  cxEl('lesDesc').textContent = cxLoc(les.desc);
+  cxEl('lesGoal').textContent = cxLoc(les.goal);
+
+  const flip = (les.fen.split(' ')[1] === 'b');
+  const targets = new Map();
+  if (CX.learn.sel && !CX.learn.solved) {
+    CX.learn.chess.moves({square: CX.learn.sel, verbose: true}).forEach(m => targets.set(m.to, m));
+  }
+  const last = CX.learn.solved && CX.learn.lastMove ? CX.learn.lastMove : null;
+  cxRenderBoardInto(cxEl('learn-board'), CX.learn.chess, flip, {
+    targets, last, sel: CX.learn.sel,
+    badge: CX.learn.solved ? 'best' : null,
+    badgeSq: last ? last[1] : null
+  });
+  cxDrawArrow('learn-arrows', CX.learn.hintArrow, flip);
+}
+function cxOnLearnSquare(sq) {
+  const les = CX.learn.current;
+  if (!les || !CX.learn.chess || CX.learn.solved) return;
+  const side = les.fen.split(' ')[1] || 'w';
+  if (CX.learn.sel) {
+    const mvs = CX.learn.chess.moves({square: CX.learn.sel, verbose: true}).filter(m => m.to === sq);
+    if (mvs.length) {
+      const from = CX.learn.sel;
+      const promo = mvs[0].flags.includes('p') ? 'q' : '';
+      const uci = from + sq + promo;
+      const mv = CX.learn.chess.move({from, to: sq, promotion: promo || undefined});
+      CX.learn.sel = null;
+      const fb = cxEl('lesFb');
+      if (les.accept.includes(uci)) {
+        CX.learn.solved = true;
+        CX.learn.lastMove = [from, sq];
+        CX.learn.hintArrow = null;
+        cxPlayMoveSound(mv);
+        fb.className = 'cx-learn-fb ok';
+        fb.textContent = cxT('cx_les_ok');
+        if (!CX.learn.completed.includes(les.id)) {
+          CX.learn.completed.push(les.id);
+          cxSaveLocalLearn(CX.learn.completed);
+          if (cxSocket && cxSocket.connected) cxSocket.emit('learn_save', {completed: CX.learn.completed});
+        }
+        cxEl('bLesNext').style.display = '';
+        cxRenderLesson();
+      } else {
+        CX.learn.chess.undo();
+        fb.className = 'cx-learn-fb err';
+        fb.textContent = cxT('cx_les_wrong');
+        cxRenderLesson();
+      }
+      return;
+    }
+  }
+  const p = CX.learn.chess.get(sq);
+  CX.learn.sel = (p && p.color === side) ? sq : null;
+  cxRenderLesson();
+}
+function cxLessonHint() {
+  const les = CX.learn.current;
+  if (!les || CX.learn.solved) return;
+  CX.learn.hintArrow = les.hint;
+  const fb = cxEl('lesFb');
+  fb.className = 'cx-learn-fb info';
+  fb.textContent = cxT('cx_les_hint_msg');
+  cxRenderLesson();
+}
+function cxNextLesson() {
+  const les = CX.learn.current;
+  if (!les) return;
+  const all = cxAllLessons();
+  if (les.idx + 1 < all.length) cxOpenLesson(all[les.idx + 1].id);
+  else { cxToast(cxT('cx_les_done_all')); cxCloseLesson(); }
+}
+
  function detectLessonType(lesson) {
   const ex = ttExtraUI();
   const rawType = String(lesson.type || '').toLowerCase();
