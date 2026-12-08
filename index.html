@@ -250,6 +250,10 @@ body.light .tk-form input[type=date]{color-scheme:light}
 #view-chess{--cx-light:#eeeed2;--cx-dark:#769656;--cx-bw:min(100vw - 32px,488px);user-select:none;-webkit-user-select:none}
 #view-chess .cx-board-wrap.has-eval{--cx-bw:min(100vw - 60px,460px)}
 body.chess-on .profile-header,body.chess-on .today-widget{display:none!important}
+body.chess-fs .top-bar,body.chess-fs .nav-bar{display:none!important}
+body.chess-fs{padding-bottom:14px!important;padding-top:calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px))}
+body.chess-fs #view-chess{padding-top:8px;--cx-bw:min(100vw - 24px,520px)}
+body.chess-fs #view-chess .cx-board-wrap.has-eval{--cx-bw:min(100vw - 52px,494px)}
 .cx-screen{display:none;max-width:520px;margin:0 auto}
 .cx-screen.on{display:block}
 .cx-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--text)}
@@ -260,9 +264,12 @@ body.chess-on .profile-header,body.chess-on .today-widget{display:none!important
 .cx-big.cx-alt{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
 .cx-big.cx-learn-btn{background:linear-gradient(135deg,#059669,#10b981);color:#fff}
 .cx-big.cx-review-btn{background:linear-gradient(135deg,#2563eb,#06b6d4);color:#fff}
+.cx-big.cx-resume-btn{background:linear-gradient(135deg,#d97706,#f59e0b);color:#111;font-weight:800}
 .cx-seg{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
 .cx-seg button{flex:1;min-width:56px;padding:9px 6px;border:1px solid var(--border);border-radius:11px;background:var(--surface2);color:var(--text);font-family:inherit;font-size:12.5px;font-weight:600;cursor:pointer;transition:all .18s}
 .cx-seg button.sel{background:var(--accent);color:#fff;border-color:var(--accent)}
+.cx-fs-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;flex-shrink:0}
+.cx-fs-btn.on{border-color:var(--accent3);color:var(--accent3);background:rgba(58,134,255,.14)}
 
 /* Board + Eval Bar + Arrows + Coordinates + Badges */
 .cx-board-wrap{display:flex;align-items:stretch;justify-content:center;gap:6px;margin:0 auto}
@@ -330,14 +337,17 @@ body.chess-on .profile-header,body.chess-on .today-widget{display:none!important
 .cx-mchip i{font-style:normal;font-size:10px;font-weight:800}
 .cx-prog{height:6px;border-radius:4px;background:var(--surface2);overflow:hidden;margin:6px 0}
 .cx-prog>div{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .25s}
-.cx-live-toggle{display:inline-flex;align-items:center;gap:6px;background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:6px 11px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
+.cx-live-toggle{display:inline-flex;align-items:center;gap:5px;background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:6px 10px;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit}
 .cx-live-toggle.on{border-color:var(--green);color:var(--green);background:rgba(0,230,118,.1)}
 
-/* Player Bars, Clocks, Modals, Leaderboard */
-.cx-bar{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:488px;margin:7px auto}
-.cx-bar .cx-nm{font-weight:700;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
-.cx-user-wrap{display:flex;align-items:center;gap:8px;min-width:0;max-width:68%}
-.cx-avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12.5px;color:#fff;flex-shrink:0;overflow:hidden;border:1px solid var(--border)}
+/* Player Bars, Captured Pieces, Clocks, Modals, Leaderboard, History */
+.cx-bar{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:488px;margin:6px auto}
+.cx-bar .cx-nm{font-weight:700;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%;display:block}
+.cx-user-wrap{display:flex;align-items:center;gap:8px;min-width:0;max-width:70%}
+.cx-user-meta{min-width:0;flex:1}
+.cx-cap-row{font-size:12px;line-height:1.15;color:var(--muted);min-height:14px;letter-spacing:-1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.cx-cap-row b{letter-spacing:0;font-size:10.5px;color:var(--green);margin-left:4px;font-weight:800}
+.cx-avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12.5px;color:#fff;flex-shrink:0;overflow:hidden;border:1px solid var(--border)}
 .cx-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
 .cx-lb-left{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
 .cx-clock{font:700 18px ui-monospace,Menlo,monospace;background:var(--surface2);border:1px solid var(--border);padding:4px 10px;border-radius:9px;min-width:74px;text-align:center}
@@ -352,6 +362,12 @@ body.chess-on .profile-header,body.chess-on .today-widget{display:none!important
 #cx-toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:rgba(0,0,0,.84);color:#fff;padding:10px 16px;border-radius:12px;display:none;z-index:801;max-width:90vw;text-align:center;font-size:13px}
 .cx-lb{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;margin:6px 0;background:var(--surface);border:1px solid var(--border);border-radius:12px;font-size:13.5px}
 .cx-lb b{font-weight:700;white-space:nowrap;color:var(--accent3);font-size:12.5px}
+.cx-hist-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 12px;margin:7px 0;background:var(--surface);border:1px solid var(--border);border-radius:14px;cursor:pointer;transition:transform .15s}
+.cx-hist-item:active{transform:scale(.98)}
+.cx-hist-res{font-size:11px;font-weight:800;padding:3px 8px;border-radius:8px;flex-shrink:0}
+.cx-hist-res.win{background:rgba(0,230,118,.15);color:var(--green)}
+.cx-hist-res.lose{background:rgba(255,77,77,.15);color:var(--red)}
+.cx-hist-res.draw{background:rgba(148,163,184,.2);color:var(--muted)}
 .cx-link{word-break:break-all;background:var(--surface2);border:1px solid var(--border);padding:10px;border-radius:12px;font-size:13px;user-select:text;-webkit-user-select:text;margin-bottom:8px}
 
 /* Chess Academy (0 dan o'rgatish — 40 ta dars) */
@@ -540,16 +556,23 @@ body.chess-on .profile-header,body.chess-on .today-widget{display:none!important
 
   <section id="cx-menu" class="cx-screen on">
     <div class="card" style="border-left:4px solid var(--accent2);">
-      <div class="cx-title">♞ <span data-i18n="cx_title">Shaxmat</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <div class="cx-title">♞ <span data-i18n="cx_title">Shaxmat</span></div>
+        <button type="button" class="cx-fs-btn" id="cx-bFsMenu" onclick="cxToggleFs()">⛶</button>
+      </div>
       <div id="cx-me" class="cx-hint"></div>
     </div>
+    <button class="cx-big cx-resume-btn" id="cx-bResumeMenu" style="display:none;" data-i18n="cx_resume_cpu">▶️ Kompyuter o'yinini davom ettirish</button>
     <div class="onboard-label" data-i18n="cx_tc_title">Vaqt nazorati (daqiqa + soniya)</div>
     <div class="cx-seg" id="cx-tcSeg"></div>
     <button class="cx-big" id="cx-bRandom" data-i18n="cx_random">🌍 Tasodifiy raqib</button>
     <button class="cx-big cx-alt" id="cx-bInvite" data-i18n="cx_invite">🔗 Do'stni taklif qilish</button>
     <button class="cx-big cx-alt" id="cx-bCpu" data-i18n="cx_cpu">🤖 Kompyuter bilan o'ynash</button>
     <button class="cx-big cx-learn-btn" id="cx-bLearn" data-i18n="cx_learn">🎓 Shaxmatni 0 dan o'rganish</button>
-    <button class="cx-big cx-alt" id="cx-bTop" data-i18n="cx_top">🏆 Reyting jadvali</button>
+    <div class="cx-row" style="margin-top:0;">
+      <button class="cx-big cx-alt" id="cx-bTop" data-i18n="cx_top">🏆 Reyting</button>
+      <button class="cx-big cx-alt" id="cx-bHistory" data-i18n="cx_history">📜 O'yinlarim</button>
+    </div>
   </section>
 
   <section id="cx-cpu" class="cx-screen">
@@ -558,6 +581,7 @@ body.chess-on .profile-header,body.chess-on .today-widget{display:none!important
       <div id="cx-cpuMeInfo" style="font-size:13px;font-weight:700;color:var(--text);"></div>
       <div class="cx-hint" data-i18n="cx_cpu_elo_hint">Har bir daraja o'z Elo reytingiga ega (600–2100). G'alabalar kompyuter reytingingizni oshiradi!</div>
     </div>
+    <button class="cx-big cx-resume-btn" id="cx-bResumeCpu" style="display:none;" data-i18n="cx_resume_cpu">▶️ O'yinni davom ettirish</button>
     <div class="onboard-label" data-i18n="cx_level">Qiyinlik</div>
     <div class="cx-seg" id="cx-lvSeg"></div>
     <div class="onboard-label" data-i18n="cx_tc_title">Vaqt nazorati (daqiqa + soniya)</div>
@@ -576,8 +600,11 @@ body.chess-on .profile-header,body.chess-on .today-widget{display:none!important
 
   <section id="cx-game" class="cx-screen">
     <div style="display:flex;justify-content:space-between;align-items:center;max-width:488px;margin:0 auto 4px;gap:6px;">
-      <span id="cx-modeTag" style="font-size:11.5px;font-weight:700;color:var(--accent3);"></span>
-      <button type="button" id="cx-bLiveAn" class="cx-live-toggle" style="display:none;"></button>
+      <span id="cx-modeTag" style="font-size:11.5px;font-weight:700;color:var(--accent3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span>
+      <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+        <button type="button" id="cx-bLiveAn" class="cx-live-toggle" style="display:none;"></button>
+        <button type="button" id="cx-bFsGame" class="cx-fs-btn" onclick="cxToggleFs()">⛶</button>
+      </div>
     </div>
 
     <div class="cx-wdl-wrap" id="cx-wdlWrap">
@@ -596,7 +623,10 @@ body.chess-on .profile-header,body.chess-on .today-widget{display:none!important
     <div class="cx-bar">
       <div class="cx-user-wrap">
         <div class="cx-avatar" id="cx-topAvatar">U</div>
-        <span class="cx-nm" id="cx-topName"></span>
+        <div class="cx-user-meta">
+          <span class="cx-nm" id="cx-topName"></span>
+          <div class="cx-cap-row" id="cx-topCap"></div>
+        </div>
       </div>
       <span class="cx-clock" id="cx-topClock">--:--</span>
     </div>
@@ -616,7 +646,10 @@ body.chess-on .profile-header,body.chess-on .today-widget{display:none!important
     <div class="cx-bar">
       <div class="cx-user-wrap">
         <div class="cx-avatar" id="cx-botAvatar">U</div>
-        <span class="cx-nm" id="cx-botName"></span>
+        <div class="cx-user-meta">
+          <span class="cx-nm" id="cx-botName"></span>
+          <div class="cx-cap-row" id="cx-botCap"></div>
+        </div>
       </div>
       <span class="cx-clock" id="cx-botClock">--:--</span>
     </div>
@@ -676,6 +709,13 @@ body.chess-on .profile-header,body.chess-on .today-widget{display:none!important
     <div class="cx-seg" id="cx-lbSeg"></div>
     <div id="cx-topList" class="cx-hint"></div>
     <button class="cx-big cx-alt" id="cx-bTopBack" data-i18n="cx_menu">Menyu</button>
+  </section>
+
+  <section id="cx-history" class="cx-screen">
+    <div class="cx-h" data-i18n="cx_history_title">📜 Mening o'yinlarim</div>
+    <div class="cx-hint" style="margin-bottom:8px;" data-i18n="cx_history_sub">Istalgan o'yinni bosib Stockfish bilan tahlil qiling</div>
+    <div id="cx-historyList" class="cx-hint"></div>
+    <button class="cx-big cx-alt" id="cx-bHistBack" data-i18n="cx_menu">Menyu</button>
   </section>
 
   <!-- Chess Academy: 0 dan o'rgatish (40 ta dars) -->
@@ -3471,7 +3511,7 @@ function renderProfs(filter) {
 }
 
 // ==========================================
-// ♟ SHAXMAT MODULI (v3: CPU Soat + CPU Reyting + Tahlil + 40 darslik Maktab)
+// ♟ SHAXMAT MODULI (v4: Readyok Fix + Tarix + Avatarlar + Material + CPU Save + Fullscreen)
 // ==========================================
 Object.assign(I18N.uz, {
   cx_learn: "🎓 Shaxmatni 0 dan o'rganish",
@@ -3487,10 +3527,15 @@ Object.assign(I18N.uz, {
   cx_tc_unlimited: "∞ Cheksiz",
   cx_lb_online: "🌍 Onlayn",
   cx_lb_cpu: "🤖 Kompyuter",
+  cx_history: "📜 O'yinlarim",
+  cx_history_title: "📜 Mening o'yinlarim",
+  cx_history_sub: "Istalgan o'yinni bosib Stockfish bilan tahlil qiling",
+  cx_resume_cpu: "▶️ Kompyuter o'yinini davom ettirish",
   cx_analyze: "🔍 O'yinni tahlil qilish",
   cx_analyzing: "Stockfish tahlil qilmoqda…",
-  cx_live_on: "📊 Jonli tahlil: YOQ",
-  cx_live_off: "📊 Jonli tahlil: O'CH",
+  cx_sf_loading: "Stockfish yuklanmoqda…",
+  cx_live_on: "📊 Tahlil: YOQ",
+  cx_live_off: "📊 Tahlil: O'CH",
   cx_wdl_w: "⚪ Oq",
   cx_wdl_d: "🤝 Durrang",
   cx_wdl_b: "⚫ Qora",
@@ -3505,6 +3550,10 @@ Object.assign(I18N.uz, {
   cx_cls_blunder: "Qo'pol xato!",
   cx_me_both: "{name} · Onlayn {online} · CPU {cpu}",
   cx_rev_mode: "🔍 O'yin tahlili",
+  cx_res_w: "G'alaba",
+  cx_res_l: "Mag'lubiyat",
+  cx_res_d: "Durrang",
+  cx_moves_cnt: "yurish",
   cx_les_ok: "✅ Barakalla! To'g'ri yurish!",
   cx_les_wrong: "❌ Bu yurish maqsadga mos emas. Qayta urining yoki 💡 Maslahat tugmasini bosing.",
   cx_les_hint_msg: "💡 Yashil strelka ko'rsatgan katakka yuring!",
@@ -3524,10 +3573,15 @@ Object.assign(I18N.ru, {
   cx_tc_unlimited: "∞ Без часов",
   cx_lb_online: "🌍 Онлайн",
   cx_lb_cpu: "🤖 Компьютер",
+  cx_history: "📜 Мои партии",
+  cx_history_title: "📜 Мои партии",
+  cx_history_sub: "Нажмите на любую партию для анализа в Stockfish",
+  cx_resume_cpu: "▶️ Продолжить игру с ПК",
   cx_analyze: "🔍 Анализ партии",
   cx_analyzing: "Stockfish анализирует…",
-  cx_live_on: "📊 Живой анализ: ВКЛ",
-  cx_live_off: "📊 Живой анализ: ВЫКЛ",
+  cx_sf_loading: "Загрузка Stockfish…",
+  cx_live_on: "📊 Анализ: ВКЛ",
+  cx_live_off: "📊 Анализ: ВЫКЛ",
   cx_wdl_w: "⚪ Белые",
   cx_wdl_d: "🤝 Ничья",
   cx_wdl_b: "⚫ Чёрные",
@@ -3542,6 +3596,10 @@ Object.assign(I18N.ru, {
   cx_cls_blunder: "Зевок!",
   cx_me_both: "{name} · Онлайн {online} · ПК {cpu}",
   cx_rev_mode: "🔍 Анализ партии",
+  cx_res_w: "Победа",
+  cx_res_l: "Поражение",
+  cx_res_d: "Ничья",
+  cx_moves_cnt: "ходов",
   cx_les_ok: "✅ Отлично! Верный ход!",
   cx_les_wrong: "❌ Этот ход не решает задачу. Попробуйте ещё раз или нажмите 💡 Подсказка.",
   cx_les_hint_msg: "💡 Сделайте ход по зелёной стрелке!",
@@ -3561,10 +3619,15 @@ Object.assign(I18N.en, {
   cx_tc_unlimited: "∞ No Clock",
   cx_lb_online: "🌍 Online",
   cx_lb_cpu: "🤖 Computer",
+  cx_history: "📜 My Games",
+  cx_history_title: "📜 My Games",
+  cx_history_sub: "Tap any past game to run Stockfish analysis",
+  cx_resume_cpu: "▶️ Resume CPU Game",
   cx_analyze: "🔍 Analyze Game",
   cx_analyzing: "Stockfish is analyzing…",
-  cx_live_on: "📊 Live Analysis: ON",
-  cx_live_off: "📊 Live Analysis: OFF",
+  cx_sf_loading: "Loading Stockfish…",
+  cx_live_on: "📊 Analysis: ON",
+  cx_live_off: "📊 Analysis: OFF",
   cx_wdl_w: "⚪ White",
   cx_wdl_d: "🤝 Draw",
   cx_wdl_b: "⚫ Black",
@@ -3579,6 +3642,10 @@ Object.assign(I18N.en, {
   cx_cls_blunder: "Blunder!",
   cx_me_both: "{name} · Online {online} · CPU {cpu}",
   cx_rev_mode: "🔍 Game Review",
+  cx_res_w: "Win",
+  cx_res_l: "Loss",
+  cx_res_d: "Draw",
+  cx_moves_cnt: "moves",
   cx_les_ok: "✅ Great job! Correct move!",
   cx_les_wrong: "❌ Not quite right. Try again or tap 💡 Hint.",
   cx_les_hint_msg: "💡 Follow the green arrow on the board!",
@@ -3601,6 +3668,8 @@ const CX_GL = {p:'\u265F', n:'\u265E', b:'\u265D', r:'\u265C', q:'\u265B', k:'\u
 const CX_FILES = 'abcdefgh';
 const LS_CX_CPU = 'npuu_chess_cpu_local';
 const LS_CX_LEARN = 'npuu_chess_learn_done';
+const LS_CX_CPU_SAVE = 'npuu_chess_cpu_save';
+const LS_CX_HIST_LOCAL = 'npuu_chess_history_local';
 
 const CX_BOOK = {
   '': ['e2e4','d2d4','g1f3','c2c4'],
@@ -3799,7 +3868,7 @@ const CX_ACADEMY = [
         title:{uz:'Diagonal bog\'lash va zarba', ru:'Диагональная связка и удар', en:'Diagonal Pin & Capture'},
         desc:{uz:'📖 Qoida: Fil b3 dan e6 orqali g8 shohini nishonga olgan. Qora rux himoyasiz!', ru:'📖 Правило: Слон с b3 простреливает диагональ через ладью e6 до короля g8.', en:'📖 Rule: Your b3 Bishop pierces e6 straight to the g8 King.'},
         goal:{uz:'🎯 Vazifa: Fil bilan e6 ruxini shoh bilan yutib oling!', ru:'🎯 Задача: побейте ладью e6 слоном с шахом!', en:'🎯 Goal: Capture the e6 rook with Bxe6+!'}},
-      { id:'l33', fen:'8/8/3k4/8/8/8/3q4/R5K1 w - - 0 1', accept:['a1a6','a1d1'], hint:'a1a6',
+      { id:'l33', fen:'8/8/3k4/8/8/8/3q4/R5K1 w - - 0 1', accept:['a1a6','a1d1'], hint:'a1d1',
         title:{uz:'Shashlik (Skewer) — Shoh ortidagi Farzin', ru:'Сквозной удар (шампур)', en:'The Skewer'},
         desc:{uz:'📖 Qoida: Shashlik — bog\'lashning aksi: avval qimmatli figura (Shoh) hujumga uchraydi, u qochganda ortidagi figura (Farzin) qo\'lga tushadi!', ru:'📖 Правило: Сквозной удар — обратная связка: атакуем короля, он уходит, и мы забираем фигуру за ним!', en:'📖 Rule: A Skewer attacks the King first — when it moves, you win the piece behind it!'},
         goal:{uz:'🎯 Vazifa: Rux bilan d1 ga yurib Shoh va Farzinni bitta chiziqqa tizing!', ru:'🎯 Задача: сыграйте Лa1-d1, пробивая короля и ферзя по линии «d»!', en:'🎯 Goal: Play Rd1 to skewer the King and Queen along the d-file!'}},
@@ -3854,24 +3923,45 @@ function cxLoadLocalCpu() {
   } catch (e) {}
   return {rating: 800, games: 0, wins: 0, draws: 0, losses: 0, best_level: -1};
 }
-function cxSaveLocalCpu(c) {
-  try { localStorage.setItem(LS_CX_CPU, JSON.stringify(c)); } catch (e) {}
-}
+function cxSaveLocalCpu(c) { try { localStorage.setItem(LS_CX_CPU, JSON.stringify(c)); } catch (e) {} }
 function cxLoadLocalLearn() {
-  try {
-    const a = JSON.parse(localStorage.getItem(LS_CX_LEARN) || '[]');
-    return Array.isArray(a) ? a : [];
-  } catch (e) { return []; }
+  try { const a = JSON.parse(localStorage.getItem(LS_CX_LEARN) || '[]'); return Array.isArray(a) ? a : []; }
+  catch (e) { return []; }
 }
-function cxSaveLocalLearn(arr) {
-  try { localStorage.setItem(LS_CX_LEARN, JSON.stringify(arr)); } catch (e) {}
+function cxSaveLocalLearn(arr) { try { localStorage.setItem(LS_CX_LEARN, JSON.stringify(arr)); } catch (e) {} }
+function cxLoadSavedCpuGame() {
+  try {
+    const g = JSON.parse(localStorage.getItem(LS_CX_CPU_SAVE) || 'null');
+    return (g && Array.isArray(g.movesUci) && g.movesUci.length > 0) ? g : null;
+  } catch (e) { return null; }
+}
+function cxSaveCpuGame() {
+  if (CX.mode !== 'cpu' || CX.over || CX.review.active || !CX.movesUci.length) return;
+  try {
+    localStorage.setItem(LS_CX_CPU_SAVE, JSON.stringify({
+      level: CX.cpu.level, color: CX.color, tcIdx: CX.cpu.tcIdx,
+      clocks: CX.clocks, turn: CX.turn, movesUci: CX.movesUci, ts: Date.now()
+    }));
+  } catch (e) {}
+}
+function cxClearSavedCpuGame() { try { localStorage.removeItem(LS_CX_CPU_SAVE); } catch (e) {} }
+function cxLoadLocalHistory() {
+  try { const a = JSON.parse(localStorage.getItem(LS_CX_HIST_LOCAL) || '[]'); return Array.isArray(a) ? a : []; }
+  catch (e) { return []; }
+}
+function cxPushLocalHistory(entry) {
+  try {
+    const list = cxLoadLocalHistory().filter(x => x.id !== entry.id);
+    list.unshift(entry);
+    localStorage.setItem(LS_CX_HIST_LOCAL, JSON.stringify(list.slice(0, 20)));
+  } catch (e) {}
 }
 
 const CX = {
   mode:null, screen:'menu', chess:null, me:null, cpuMe:cxLoadLocalCpu(), color:'w', over:false,
   sel:null, last:null, gid:null, clocks:{w:0,b:0}, turn:'w', sync:0, names:{},
   cpu:{level:1,color:'w',tcIdx:3,tc:CX_CPU_TCS[3]}, tc:CX_TCS[2], tcIdx:2, clIdx:0, lbMode:'online',
-  thinking:false, active:false, meState:'connecting', err:'', matchConfirmed:false,
+  thinking:false, active:false, fs:false, meState:'connecting', err:'', matchConfirmed:false,
   liveAnalysis:true, movesUci:[],
   review:{active:false, running:false, runId:0, plies:[], idx:0, accW:null, accB:null, cntW:null, cntB:null},
   liveEval:{score:{type:'cp',val:20}, badge:null, badgeSq:null, bestMove:null, bestSan:'', lastSan:'', acc:null, plyStats:[], queue:Promise.resolve()},
@@ -3879,7 +3969,7 @@ const CX = {
 };
 
 let cxSocket = null, cxCfg = {bot_link:''}, cxHandled = false, cxSf = null, cxLines = [], cxCpuTimer = null;
-let cxAnSf = null, cxAnResolve = null, cxAnBest = null, cxAnScore = null;
+let cxAnSf = null, cxAnReadyP = null, cxAnReadyRes = null, cxAnResolve = null, cxAnBest = null, cxAnScore = null;
 let cxInit = false, cxLaunched = false, cxLibsP = null, cxBound = false;
 let cxPendingMatchData = null, cxMatchTimerInterval = null;
 let cxMatchTimeLeft = 0, cxMatchAccepted = false, cxWaitKind = null, cxEndRender = null, cxWasDisconnected = false;
@@ -3917,6 +4007,49 @@ function cxUciToSan(fen, uci) {
     const mv = tmp.move({from: uci.slice(0,2), to: uci.slice(2,4), promotion: uci[4]});
     return mv ? mv.san : uci;
   } catch (e) { return uci; }
+}
+
+/* ---------- Fullscreen (Telegram Mini App + Browser) ---------- */
+function cxSetFs(on) {
+  CX.fs = !!on;
+  document.body.classList.toggle('chess-fs', CX.fs);
+  ['bFsMenu', 'bFsGame'].forEach(id => {
+    const b = cxEl(id);
+    if (b) { b.classList.toggle('on', CX.fs); b.textContent = CX.fs ? '✕' : '⛶'; }
+  });
+  try {
+    if (CX.fs) {
+      if (tg && tg.requestFullscreen) tg.requestFullscreen();
+      else if (tg && tg.expand) tg.expand();
+      else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+    } else {
+      if (tg && tg.isFullscreen && tg.exitFullscreen) tg.exitFullscreen();
+      else if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+    }
+  } catch (e) {}
+}
+function cxToggleFs() { cxSetFs(!CX.fs); }
+
+/* ---------- Yutilgan figuralar va Material (+N) ---------- */
+function cxCalcCaptured(chessObj) {
+  const start = {p:8, n:2, b:2, r:2, q:1};
+  const vals = {p:1, n:3, b:3, r:5, q:9};
+  const cur = {w:{p:0,n:0,b:0,r:0,q:0}, b:{p:0,n:0,b:0,r:0,q:0}};
+  chessObj.board().forEach(row => row.forEach(c => {
+    if (c && cur[c.color][c.type] !== undefined) cur[c.color][c.type]++;
+  }));
+  const capByW = [], capByB = [];
+  let matW = 0, matB = 0;
+  ['q','r','b','n','p'].forEach(t => {
+    matW += cur.w[t] * vals[t];
+    matB += cur.b[t] * vals[t];
+    for (let i = 0; i < Math.max(0, start[t] - cur.b[t]); i++) capByW.push(CX_GL[t] + '\uFE0E');
+    for (let i = 0; i < Math.max(0, start[t] - cur.w[t]); i++) capByB.push(CX_GL[t] + '\uFE0E');
+  });
+  return {
+    w: {pcs: capByW.join(''), adv: matW - matB},
+    b: {pcs: capByB.join(''), adv: matB - matW}
+  };
 }
 
 /* ---------- Matematik tahlil: Eval -> WDL % -> Accuracy % -> Badge ---------- */
@@ -3966,15 +4099,26 @@ function cxMaterialSum(chessObj, color) {
   return s;
 }
 
-/* ---------- Stockfish Tahlil Worker (cxAnSf) ---------- */
+/* ---------- Stockfish Tahlil Worker (readyok + hard-timeout himoyasi bilan!) ---------- */
 function cxInitAnSF() {
-  if (cxAnSf) return;
+  if (cxAnSf && cxAnReadyP) return cxAnReadyP;
   const url = new URL(CX_STOCKFISH_URL, location.href).href;
   const blob = new Blob([`importScripts('${url}');`], {type: 'application/javascript'});
   cxAnSf = new Worker(URL.createObjectURL(blob));
+  cxAnReadyP = new Promise(res => {
+    let done = false;
+    const finish = () => { if (!done) { done = true; cxAnReadyRes = null; res(true); } };
+    cxAnReadyRes = finish;
+    setTimeout(finish, 12000);
+  });
   cxAnSf.onmessage = e => {
     const msg = String(e.data);
-    if (msg.startsWith('info') && / score /.test(msg)) {
+    if (msg.includes('uciok')) {
+      cxAnSf.postMessage('setoption name MultiPV value 1');
+      cxAnSf.postMessage('isready');
+    } else if (msg.includes('readyok')) {
+      if (cxAnReadyRes) cxAnReadyRes();
+    } else if (msg.startsWith('info') && / score /.test(msg)) {
       const cp = msg.match(/score cp (-?\d+)/);
       const mt = msg.match(/score mate (-?\d+)/);
       if (cp) cxAnScore = {type:'cp', val:+cp[1]};
@@ -3991,39 +4135,55 @@ function cxInitAnSF() {
       }
     }
   };
+  cxAnSf.onerror = () => { if (cxAnReadyRes) cxAnReadyRes(); if (cxAnResolve) { const fn = cxAnResolve; cxAnResolve = null; fn(null); } };
   cxAnSf.postMessage('uci');
-  cxAnSf.postMessage('setoption name MultiPV value 1');
-  cxAnSf.postMessage('isready');
+  return cxAnReadyP;
 }
 function cxStopAnSF() {
   CX.review.runId++;
   CX.review.running = false;
   if (cxAnResolve) { const fn = cxAnResolve; cxAnResolve = null; fn(null); }
-  if (cxAnSf) { cxAnSf.terminate(); cxAnSf = null; }
+  if (cxAnSf) { cxAnSf.terminate(); cxAnSf = null; cxAnReadyP = null; cxAnReadyRes = null; }
 }
-function cxAnalyzeFen(fen, depth, ms) {
+async function cxAnalyzeFen(fen, depth, ms) {
+  await cxInitAnSF();
+  if (!cxAnSf) return null;
   return new Promise(resolve => {
-    cxInitAnSF();
     if (cxAnResolve) {
       const prev = cxAnResolve;
       cxAnResolve = null;
-      cxAnSf.postMessage('stop');
+      try { cxAnSf.postMessage('stop'); } catch (e) {}
       prev(null);
     }
     cxAnScore = {type:'cp', val:0};
     cxAnBest = null;
     const turn = (fen.split(' ')[1] || 'w');
-    const timer = setTimeout(() => {
-      if (cxAnResolve) cxAnSf && cxAnSf.postMessage('stop');
-    }, (ms || 250) + 600);
+    const waitMs = ms || 140;
+    const softTimer = setTimeout(() => {
+      if (cxAnResolve && cxAnSf) { try { cxAnSf.postMessage('stop'); } catch (e) {} }
+    }, waitMs + 500);
+    const hardTimer = setTimeout(() => {
+      if (cxAnResolve) {
+        const fn = cxAnResolve;
+        cxAnResolve = null;
+        fn({score: cxAnScore || {type:'cp', val:0}, bestMove: cxAnBest || null});
+      }
+    }, waitMs + 1100);
     cxAnResolve = res => {
-      clearTimeout(timer);
+      clearTimeout(softTimer);
+      clearTimeout(hardTimer);
       if (!res) return resolve(null);
       const sign = turn === 'w' ? 1 : -1;
       resolve({score: {type: res.score.type, val: res.score.val * sign}, bestMove: res.bestMove});
     };
-    cxAnSf.postMessage('position fen ' + fen);
-    cxAnSf.postMessage(`go depth ${depth || 10} movetime ${ms || 220}`);
+    try {
+      cxAnSf.postMessage('position fen ' + fen);
+      cxAnSf.postMessage(`go depth ${depth || 8} movetime ${waitMs}`);
+    } catch (e) {
+      clearTimeout(softTimer); clearTimeout(hardTimer);
+      cxAnResolve = null;
+      resolve(null);
+    }
   });
 }
 
@@ -4085,18 +4245,18 @@ function cxPaintEvalAndWDL(sc, show) {
 /* ---------- Bo'limga kirish / chiqish ---------- */
 async function cxOpen() {
   CX.active = true; cxUpdateBack();
-  if (cxInit) return;
+  if (cxInit) { cxRefreshResumeBtns(); return; }
   cxInit = true;
   CX.meState = 'connecting'; cxRenderMe();
   try { await cxLibs(); }
   catch (e) { cxInit = false; CX.meState = 'fail'; cxRenderMe(); return; }
   CX.chess = new Chess();
-  cxBind(); cxBuildSegs();
+  cxBind(); cxBuildSegs(); cxRefreshResumeBtns();
   if (!CHESS_SERVER_URL) { CX.meState = 'noserver'; cxRenderMe(); return; }
   try { cxCfg = await (await fetch(CHESS_SERVER_URL + '/api/config')).json(); } catch (e) {}
   cxConnect();
 }
-function cxLeave() { CX.active = false; cxUpdateBack(); }
+function cxLeave() { CX.active = false; if (CX.fs) cxSetFs(false); cxUpdateBack(); }
 function cxLangChanged() {
   if (!cxInit || !cxBound) return;
   cxBuildSegs(); cxRenderMe();
@@ -4143,8 +4303,12 @@ function cxUpdateBack() {
 function cxBack() {
   if (!CX.active) return;
   if (CX.screen === 'learn' && CX.learn.current) { cxCloseLesson(); return; }
-  if (CX.screen === 'game' && CX.mode === 'cpu' && !CX.over && !CX.review.active) cxConfirm(cxT('cx_leave_q'), cxToMenu);
-  else if (CX.screen === 'wait') cxCancelWait();
+  if (CX.screen === 'game' && CX.mode === 'cpu' && !CX.over && !CX.review.active) {
+    cxSaveCpuGame();
+    cxToMenu();
+    return;
+  }
+  if (CX.screen === 'wait') cxCancelWait();
   else cxToMenu();
 }
 function cxToast(t) {
@@ -4180,10 +4344,16 @@ function cxSeg(el, items, sel, pick) {
 }
 const cxBuzz = () => { try { tg && tg.HapticFeedback && tg.HapticFeedback.impactOccurred('light'); } catch (e) {} };
 function cxFmt(t) { t = Math.max(0, Math.ceil(t)); return String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0'); }
+function cxRefreshResumeBtns() {
+  const has = !!cxLoadSavedCpuGame();
+  ['bResumeMenu', 'bResumeCpu'].forEach(id => {
+    const b = cxEl(id); if (b) b.style.display = has ? '' : 'none';
+  });
+}
 function cxToMenu() {
   cxStopCpu(); cxStopAnSF();
   CX.mode = null; CX.gid = null; CX.over = false; CX.review.active = false;
-  cxWaitKind = null; cxCloseModal(); cxRenderMe(); cxShow('menu');
+  cxWaitKind = null; cxCloseModal(); cxRenderMe(); cxRefreshResumeBtns(); cxShow('menu');
 }
 function cxRenderMe() {
   const s = CX.meState, e = cxEl('me');
@@ -4214,7 +4384,7 @@ function cxBuildSegs() {
   });
 }
 
-/* ---------- Reyting jadvali (Onlayn & Kompyuter) ---------- */
+/* ---------- Reyting jadvali (Onlayn & Kompyuter — Avatarkalar bilan!) ---------- */
 async function cxLoadLeaderboard() {
   const box = cxEl('topList');
   box.textContent = cxT('cx_loading');
@@ -4230,7 +4400,8 @@ async function cxLoadLeaderboard() {
   }
   if (isCpu && (!rows || !rows.length) && CX.cpuMe && CX.cpuMe.games > 0) {
     const nm = (CX.me && CX.me.name) || (userProfile && userProfile.name) || cxT('cx_you');
-    rows = [{name: nm, rating: CX.cpuMe.rating, wins: CX.cpuMe.wins, draws: CX.cpuMe.draws, losses: CX.cpuMe.losses, best_level: CX.cpuMe.best_level}];
+    const ph = window.Telegram?.WebApp?.initDataUnsafe?.user?.photo_url || '';
+    rows = [{name: nm, rating: CX.cpuMe.rating, wins: CX.cpuMe.wins, draws: CX.cpuMe.draws, losses: CX.cpuMe.losses, best_level: CX.cpuMe.best_level, photo_url: ph}];
   }
   box.innerHTML = '';
   if (!rows || !rows.length) { box.textContent = cxT('cx_no_games'); return; }
@@ -4238,13 +4409,13 @@ async function cxLoadLeaderboard() {
     const d = document.createElement('div'); d.className = 'cx-lb';
     const left = document.createElement('div'); left.className = 'cx-lb-left';
     const rank = document.createElement('span');
-    rank.style.cssText = 'font-weight:800;color:var(--accent3);min-width:20px;';
+    rank.style.cssText = 'font-weight:800;color:var(--accent3);min-width:22px;';
     rank.textContent = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : `${i + 1}.`;
 
     const av = document.createElement('div'); av.className = 'cx-avatar';
-    av.style.cssText = 'width:28px;height:28px;font-size:12px;';
-    let photo = r.photo || r.photo_url || r.avatar || r.avatar_url || '';
-    if (!photo && userProfile && userProfile.name && r.name === userProfile.name) {
+    av.style.cssText = 'width:30px;height:30px;font-size:12px;';
+    let photo = r.photo_url || r.photo || r.avatar || r.avatar_url || '';
+    if (!photo && ((CX.me && r.name === CX.me.name) || (userProfile && r.name === userProfile.name))) {
       photo = window.Telegram?.WebApp?.initDataUnsafe?.user?.photo_url || '';
     }
     cxSetAvatar(av, r.name, photo);
@@ -4261,16 +4432,87 @@ async function cxLoadLeaderboard() {
   });
 }
 
+/* ---------- 📜 Mening o'yinlarim (Tarix + Qayta tahlil) ---------- */
+async function cxLoadHistory() {
+  cxShow('history');
+  const box = cxEl('historyList');
+  box.textContent = cxT('cx_loading');
+  let list = [];
+  if (cxSocket && cxSocket.connected) {
+    list = await new Promise(res => {
+      const t = setTimeout(() => res([]), 4000);
+      cxSocket.emit('my_games', r => { clearTimeout(t); res((r && Array.isArray(r.games)) ? r.games : []); });
+    });
+  }
+  const local = cxLoadLocalHistory();
+  const seen = new Set(list.map(g => g.id));
+  local.forEach(g => { if (!seen.has(g.id)) list.push(g); });
+  list.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+  box.innerHTML = '';
+  if (!list.length) { box.textContent = cxT('cx_no_games'); return; }
+  list.slice(0, 25).forEach(g => {
+    const myColor = g.color || 'w';
+    const opp = myColor === 'w' ? g.black : g.white;
+    const oppName = (opp && opp.name) || cxT('cx_opponent');
+    const oppPhoto = (opp && opp.photo_url) || (g.mode === 'cpu' ? 'robot' : '');
+    const won = (g.result === '1-0' && myColor === 'w') || (g.result === '0-1' && myColor === 'b');
+    const draw = g.result === '1/2-1/2';
+    const resCls = draw ? 'draw' : won ? 'win' : 'lose';
+    const resTxt = draw ? cxT('cx_res_d') : won ? cxT('cx_res_w') : cxT('cx_res_l');
+    const dStr = g.ts ? new Date(g.ts * 1000).toLocaleDateString() : '';
+
+    const item = document.createElement('div'); item.className = 'cx-hist-item';
+    const left = document.createElement('div'); left.className = 'cx-lb-left';
+    const av = document.createElement('div'); av.className = 'cx-avatar';
+    cxSetAvatar(av, oppName, oppPhoto);
+    const info = document.createElement('div'); info.style.cssText = 'min-width:0;flex:1;';
+    const nm = document.createElement('div'); nm.style.cssText = 'font-weight:700;font-size:13.5px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;';
+    nm.textContent = `${g.mode === 'online' ? '🌍' : '🤖'} vs ${oppName}`;
+    const sub = document.createElement('div'); sub.style.cssText = 'font-size:11px;color:var(--muted);margin-top:2px;';
+    sub.textContent = `${cxReason(g.reason || '')} · ${Math.ceil((g.moves || []).length / 2)} ${cxT('cx_moves_cnt')}${dStr ? ' · ' + dStr : ''}`;
+    info.append(nm, sub); left.append(av, info);
+
+    const badge = document.createElement('span'); badge.className = 'cx-hist-res ' + resCls;
+    badge.textContent = `${resTxt} 🔍`;
+    item.append(left, badge);
+    item.onclick = () => cxOpenHistoryReview(g);
+    box.append(item);
+  });
+}
+
+function cxOpenHistoryReview(g) {
+  if (!g || !Array.isArray(g.moves) || !g.moves.length) { cxToast(cxT('cx_no_games')); return; }
+  cxStopCpu(); cxStopAnSF(); cxCloseModal();
+  CX.mode = g.mode === 'cpu' ? 'cpu' : 'online';
+  CX.gid = g.id || null;
+  CX.over = true;
+  CX.color = g.color || 'w';
+  if (typeof g.level === 'number') CX.cpu.level = g.level;
+  CX.names = {w: g.white || {name:'White'}, b: g.black || {name:'Black'}};
+  CX.movesUci = g.moves.slice();
+  CX.chess = new Chess();
+  CX.movesUci.forEach(u => CX.chess.move({from: u.slice(0,2), to: u.slice(2,4), promotion: u[4]}));
+  CX.sel = null;
+  const lastU = CX.movesUci[CX.movesUci.length - 1];
+  CX.last = lastU ? [lastU.slice(0,2), lastU.slice(2,4)] : null;
+  cxShow('game');
+  cxStartReview();
+}
+
 /* ---------- Menyu tugmalari ---------- */
 function cxBind() {
   if (cxBound) return;
   cxBound = true;
   if (tg && tg.BackButton) tg.BackButton.onClick(cxBack);
   if (tg && tg.disableVerticalSwipes) { try { tg.disableVerticalSwipes(); } catch (e) {} }
-  cxEl('bCpu').onclick = () => { cxRenderCpuInfo(); cxShow('cpu'); };
-  cxEl('bCpuStart').onclick = cxStartCpu;
+  cxEl('bCpu').onclick = () => { cxRenderCpuInfo(); cxRefreshResumeBtns(); cxShow('cpu'); };
+  cxEl('bCpuStart').onclick = () => { cxClearSavedCpuGame(); cxStartCpu(); };
+  cxEl('bResumeMenu').onclick = cxResumeCpu;
+  cxEl('bResumeCpu').onclick = cxResumeCpu;
   cxEl('bCpuBack').onclick = cxToMenu;
   cxEl('bTopBack').onclick = cxToMenu;
+  cxEl('bHistBack').onclick = cxToMenu;
+  cxEl('bHistory').onclick = cxLoadHistory;
   cxEl('bLeave').onclick = cxBack;
   cxEl('bCancel').onclick = cxCancelWait;
   cxEl('bLearn').onclick = () => { cxCloseLesson(); cxRenderAcademyList(); cxShow('learn'); };
@@ -4372,11 +4614,11 @@ function cxExtractOpponentInfo(st, oppColor) {
   if (st.opponent) return st.opponent;
   if (st.names && st.names[oppColor]) {
     const p = st.names[oppColor];
-    if (typeof p === 'object' && p !== null) return { name: p.name || cxT('cx_opponent'), rating: p.rating || '', photo: p.photo || p.photo_url || '' };
+    if (typeof p === 'object' && p !== null) return { name: p.name || cxT('cx_opponent'), rating: p.rating || '', photo: p.photo_url || p.photo || '' };
     return { name: String(p || cxT('cx_opponent')), rating: '', photo: '' };
   }
   const oppVal = st[oppColor === 'w' ? 'white' : 'black'];
-  if (typeof oppVal === 'object' && oppVal !== null) return { name: oppVal.name || cxT('cx_opponent'), rating: oppVal.rating || '', photo: oppVal.photo || '' };
+  if (typeof oppVal === 'object' && oppVal !== null) return { name: oppVal.name || cxT('cx_opponent'), rating: oppVal.rating || '', photo: oppVal.photo_url || oppVal.photo || '' };
   return { name: String(oppVal || cxT('cx_opponent')), rating: '', photo: '' };
 }
 function cxShowMatchConfirmation(st, keepState) {
@@ -4389,7 +4631,7 @@ function cxShowMatchConfirmation(st, keepState) {
   const card = document.createElement('div');
   card.style.cssText = 'background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:12px;margin:12px 0;display:flex;align-items:center;gap:10px;text-align:left;';
   const av = document.createElement('div'); av.className = 'cx-avatar'; av.style.cssText = 'width:42px;height:42px;font-size:18px;flex-shrink:0;';
-  cxSetAvatar(av, oppInfo.name, oppInfo.photo);
+  cxSetAvatar(av, oppInfo.name, oppInfo.photo_url || oppInfo.photo);
   const details = document.createElement('div'); details.style.cssText = 'min-width:0;flex:1;';
   const nameEl = document.createElement('div'); nameEl.style.cssText = 'font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text);';
   nameEl.textContent = oppInfo.name;
@@ -4442,7 +4684,8 @@ function cxDeclineMatch() {
   cxCloseModal(); cxToast(cxT('cx_match_declined')); cxShow('menu');
 }
 function cxConnect() {
-  cxSocket = io(CHESS_SERVER_URL, {auth: {initData: (tg && tg.initData) || cxDevInit()}});
+  const tgPhoto = window.Telegram?.WebApp?.initDataUnsafe?.user?.photo_url || '';
+  cxSocket = io(CHESS_SERVER_URL, {auth: {initData: (tg && tg.initData) || cxDevInit(), photo_url: tgPhoto}});
   cxSocket.on('connect', () => cxSocket.emit('hello', cxOnHello));
   cxSocket.on('connect_error', e => { CX.meState = 'err'; CX.err = e.message; cxRenderMe(); });
   cxSocket.on('disconnect', () => {
@@ -4546,10 +4789,20 @@ function cxOnOver(o) {
   if (o.gid !== CX.gid) return;
   CX.over = true;
   if (Array.isArray(o.moves) && o.moves.length) CX.movesUci = o.moves.slice();
+  else if (!CX.movesUci.length && CX.chess) {
+    CX.movesUci = CX.chess.history({verbose:true}).map(m => m.from + m.to + (m.promotion || ''));
+  }
   if (o.rating && o.rating[CX.color] && CX.me) CX.me.rating = o.rating[CX.color].new;
+  if (CX.movesUci.length >= 1) {
+    cxPushLocalHistory({
+      id: CX.gid || ('on_' + Date.now()), mode: 'online', color: CX.color,
+      white: CX.names.w, black: CX.names.b, result: o.result, reason: o.reason,
+      moves: CX.movesUci.slice(), ts: Math.floor(Date.now() / 1000)
+    });
+  }
   playChessSound('over');
   cxEl('playBtns').style.display = 'none';
-  if (CX.movesUci.length >= 2) cxEl('bAnalyze').style.display = '';
+  if (CX.movesUci.length >= 1) cxEl('bAnalyze').style.display = '';
   cxRender(); cxUpdateBack();
   cxEndRender = () => cxShowOverModal(o);
   cxEndRender();
@@ -4563,7 +4816,7 @@ function cxShowOverModal(o) {
     text += `\n${cxT('cx_rating')}: ${r.old} → ${r.new} (${d >= 0 ? '+' : ''}${d})`;
   }
   const btns = [];
-  if (CX.movesUci.length >= 2) btns.push({label: cxT('cx_analyze'), cls: 'cx-review-btn', fn: () => cxStartReview()});
+  if (CX.movesUci.length >= 1) btns.push({label: cxT('cx_analyze'), cls: 'cx-review-btn', fn: () => cxStartReview()});
   btns.push({label: cxT('cx_menu'), alt: true, fn: cxToMenu});
   cxOpenModal(title, text, btns);
 }
@@ -4571,12 +4824,12 @@ function cxShowOverModal(o) {
 /* ---------- Taxta va Avatarlar ---------- */
 function cxGetPlayerInfo(c) {
   let name = '', photo = '', rating = '';
-  if (CX.mode === 'online') {
+  if (CX.mode === 'online' || (CX.review.active && CX.names[c])) {
     const p = CX.names[c];
     if (typeof p === 'object' && p !== null) {
       name = p.name || '';
       rating = p.rating !== undefined ? ` (${p.rating})` : '';
-      photo = p.photo || p.photo_url || p.avatar || p.avatar_url || '';
+      photo = p.photo_url || p.photo || p.avatar || p.avatar_url || '';
     } else if (typeof p === 'string') name = p;
     if (c === CX.color && !photo) photo = window.Telegram?.WebApp?.initDataUnsafe?.user?.photo_url || '';
   } else {
@@ -4595,12 +4848,17 @@ function cxGetPlayerInfo(c) {
 }
 function cxSetAvatar(el, name, photo) {
   if (!el) return;
+  const fallbackChar = (name || 'U').replace(/^🤖\s*/, '').charAt(0).toUpperCase() || 'U';
   if (photo === 'robot') { el.innerHTML = '🤖'; el.style.background = 'var(--surface2)'; }
-  else if (photo) {
-    el.innerHTML = `<img src="${photo}" alt="Avatar" onerror="this.onerror=null;this.parentElement.textContent='${(name || 'U').replace(/^🤖\s*/, '').charAt(0).toUpperCase() || 'U'}';">`;
+  else if (photo && /^https?:\/\//.test(photo)) {
+    el.innerHTML = '';
+    const img = document.createElement('img');
+    img.src = photo; img.alt = 'Avatar';
+    img.onerror = () => { el.textContent = fallbackChar; el.style.background = 'linear-gradient(135deg,var(--accent),var(--accent2))'; };
+    el.append(img);
     el.style.background = 'transparent';
   } else {
-    el.textContent = (name || 'U').replace(/^🤖\s*/, '').charAt(0).toUpperCase() || 'U';
+    el.textContent = fallbackChar;
     el.style.background = 'linear-gradient(135deg,var(--accent),var(--accent2))';
   }
 }
@@ -4684,6 +4942,16 @@ function cxRender() {
   cxSetAvatar(cxEl('topAvatar'), topInfo.name, topInfo.photo);
   cxSetAvatar(cxEl('botAvatar'), botInfo.name, botInfo.photo);
 
+  // Yutilgan figuralar + material farqi
+  const cap = cxCalcCaptured(boardChess);
+  const paintCap = (el, side) => {
+    if (!el) return;
+    const c = cap[side];
+    el.innerHTML = pEsc(c.pcs) + (c.adv > 0 ? `<b>+${c.adv}</b>` : '');
+  };
+  paintCap(cxEl('topCap'), opp);
+  paintCap(cxEl('botCap'), CX.color);
+
   const showClk = cxHasClock();
   cxEl('topClock').style.visibility = cxEl('botClock').style.visibility = showClk ? 'visible' : 'hidden';
   if (showClk) {
@@ -4748,6 +5016,7 @@ function cxDoMove(from, to, promo) {
   const afterFen = CX.chess.fen();
   CX.movesUci.push(uci);
   CX.last = [from, to];
+  cxSaveCpuGame();
   cxBuzz();
   cxPlayMoveSound(mv);
   cxRender();
@@ -4755,7 +5024,7 @@ function cxDoMove(from, to, promo) {
   cxAfterCpuPly();
 }
 
-/* ---------- Jonli tahlil (CPU o'yinida — navbatlangan, race-condition'siz) ---------- */
+/* ---------- Jonli tahlil (CPU o'yinida — navbatlangan) ---------- */
 function cxQueueLiveEval(prevFen, playedUci, san, isSac, afterFen, plyCount) {
   const sessionGame = CX.chess;
   CX.liveEval.queue = CX.liveEval.queue.then(() =>
@@ -4766,10 +5035,10 @@ async function cxRunLiveEval(prevFen, playedUci, san, isSac, afterFen, plyCount,
   if (CX.mode !== 'cpu' || !CX.liveAnalysis || CX.review.active || CX.chess !== sessionGame) return;
   let beforeRes = null;
   if (prevFen && playedUci) {
-    beforeRes = await cxAnalyzeFen(prevFen, 9, 150);
+    beforeRes = await cxAnalyzeFen(prevFen, 8, 120);
     if (CX.review.active || CX.chess !== sessionGame) return;
   }
-  const afterRes = await cxAnalyzeFen(afterFen || CX.chess.fen(), 9, 160);
+  const afterRes = await cxAnalyzeFen(afterFen || CX.chess.fen(), 8, 130);
   if (!afterRes || CX.review.active || CX.chess !== sessionGame) return;
 
   CX.liveEval.score = afterRes.score;
@@ -4788,7 +5057,6 @@ async function cxRunLiveEval(prevFen, playedUci, san, isSac, afterFen, plyCount,
     const isBook = (plyCount || CX.movesUci.length) <= 8 && CX_BOOK[bookKey] && CX_BOOK[bookKey].includes(playedUci);
     const cls = cxClassifyMove(playedUci, beforeRes.bestMove, myBef, myAft, cpBef, cpAft, isBook, isSac);
 
-    // O'yinchining o'z yurishi tahlilini saqlab ko'rsatamiz (kompyuter darhol yursa ham o'yinchi o'z bahosini ko'radi)
     if (mover === CX.color || CX.movesUci.length === plyCount) {
       CX.liveEval.badge = cls;
       CX.liveEval.badgeSq = playedUci.slice(2, 4);
@@ -4855,8 +5123,15 @@ async function cxStartReview() {
   cxEl('accGrid').style.display = 'none';
   cxEl('revNav').style.display = 'flex';
   cxEl('movesStrip').style.display = 'flex';
+  cxEl('anProgTxt').textContent = cxT('cx_sf_loading');
+  cxEl('anProgPct').textContent = '0%';
+  cxEl('anProgFill').style.width = '4%';
   cxPaintEvalAndWDL({type:'cp', val:20}, true);
   cxRender();
+
+  // Stockfish yuklanib readyok berishini kutamiz (onlaynda qotib qolishni 100% oldini oladi!)
+  await cxInitAnSF();
+  if (runId !== CX.review.runId) return;
 
   const total = plies.length;
   for (let i = 0; i < total; i++) {
@@ -4874,7 +5149,7 @@ async function cxStartReview() {
       plies[i].score = {type:'cp', val:0};
       plies[i].bestMove = null;
     } else {
-      const res = await cxAnalyzeFen(plies[i].fen, 10, 180);
+      const res = await cxAnalyzeFen(plies[i].fen, 8, 120);
       if (runId !== CX.review.runId) return;
       plies[i].score = res ? res.score : {type:'cp', val:0};
       plies[i].bestMove = res ? res.bestMove : null;
@@ -5008,7 +5283,7 @@ setInterval(() => {
   cxPaint('botClock', t[CX.color], !CX.over && CX.turn === CX.color);
 }, 250);
 
-/* ---------- Kompyuter (Stockfish) ---------- */
+/* ---------- Kompyuter (Stockfish) + Auto-Save / Resume ---------- */
 function cxInitSF() {
   if (cxSf) return;
   const url = new URL(CX_STOCKFISH_URL, location.href).href;
@@ -5025,6 +5300,7 @@ function cxStopCpu() {
 function cxStartCpu() {
   cxStopCpu(); cxStopAnSF(); cxCloseModal();
   CX.mode = 'cpu'; CX.gid = null; CX.chess = new Chess(); CX.over = false; CX.sel = null; CX.last = null;
+  CX.names = {};
   CX.movesUci = [];
   CX.review.active = false;
   CX.liveEval = {score:{type:'cp',val:20}, badge:null, badgeSq:null, bestMove:null, bestSan:'', lastSan:'', acc:null, plyStats:[], queue:Promise.resolve()};
@@ -5044,6 +5320,42 @@ function cxStartCpu() {
   cxDrawArrow('arrows', null, CX.color === 'b');
   cxShow('game'); cxRender();
   if (CX.color === 'b') cxCpuMove(); else cxInitSF();
+}
+function cxResumeCpu() {
+  const saved = cxLoadSavedCpuGame();
+  if (!saved) { cxRefreshResumeBtns(); return; }
+  cxStopCpu(); cxStopAnSF(); cxCloseModal();
+  CX.mode = 'cpu'; CX.gid = null; CX.over = false; CX.sel = null; CX.names = {};
+  CX.cpu.level = Math.max(0, Math.min(3, saved.level || 1));
+  CX.cpu.tcIdx = Math.max(0, Math.min(CX_CPU_TCS.length - 1, saved.tcIdx ?? 3));
+  CX.cpu.tc = CX_CPU_TCS[CX.cpu.tcIdx];
+  CX.color = saved.color === 'b' ? 'b' : 'w';
+  CX.chess = new Chess();
+  CX.movesUci = [];
+  saved.movesUci.forEach(u => {
+    const mv = CX.chess.move({from: u.slice(0,2), to: u.slice(2,4), promotion: u[4]});
+    if (mv) CX.movesUci.push(u);
+  });
+  const lastU = CX.movesUci[CX.movesUci.length - 1];
+  CX.last = lastU ? [lastU.slice(0,2), lastU.slice(2,4)] : null;
+  CX.clocks = saved.clocks || {w: CX.cpu.tc[0], b: CX.cpu.tc[0]};
+  CX.turn = CX.chess.turn();
+  CX.sync = Date.now();
+  CX.review.active = false;
+  CX.liveEval = {score:{type:'cp',val:20}, badge:null, badgeSq:null, bestMove:null, bestSan:'', lastSan:'', acc:null, plyStats:[], queue:Promise.resolve()};
+  cxEl('playBtns').style.display = 'flex';
+  cxEl('bDraw').style.display = 'none';
+  cxEl('bAnalyze').style.display = 'none';
+  cxEl('anPanel').classList.remove('on');
+  const base = CX.cpu.tc[0] || 0;
+  cxEl('modeTag').textContent = `🤖 ${cxT('cx_lv' + CX.cpu.level)} (${CX_LEVELS[CX.cpu.level].elo})${base > 0 ? ` · ${base / 60}+${CX.cpu.tc[1]}` : ''}`;
+  cxUpdateLiveToggle();
+  cxPaintEvalAndWDL(CX.liveEval.score, CX.liveAnalysis);
+  cxDrawArrow('arrows', null, CX.color === 'b');
+  cxShow('game'); cxRender();
+  if (CX.chess.game_over()) cxFinishCpuGame(null);
+  else if (CX.chess.turn() !== CX.color) cxCpuMove();
+  else cxInitSF();
 }
 function cxBookMove() {
   const key = CX.chess.history({verbose: true}).map(m => m.from + m.to).join(' ');
@@ -5091,6 +5403,7 @@ function cxApplyCpu(uci) {
   const afterFen = CX.chess.fen();
   CX.movesUci.push(uci);
   CX.last = [mv.from, mv.to];
+  cxSaveCpuGame();
   cxBuzz();
   if (mv) cxPlayMoveSound(mv);
   cxRender();
@@ -5117,32 +5430,45 @@ function cxApplyLocalCpuElo(score, level) {
 function cxFinishCpuGame(forcedReason, timeoutLoser) {
   if (CX.over) return;
   CX.over = true;
+  cxClearSavedCpuGame();
   cxStopCpu();
   playChessSound('over');
   cxEl('playBtns').style.display = 'none';
-  if (CX.movesUci.length >= 2) cxEl('bAnalyze').style.display = '';
+  if (CX.movesUci.length >= 1) cxEl('bAnalyze').style.display = '';
   cxRender();
   cxUpdateBack();
 
-  let title, sub, score, reason;
+  let title, sub, score, reason, resStr;
   if (forcedReason === 'resign') {
     title = cxT('cx_lose'); sub = cxT('cx_resigned'); score = 0; reason = 'resign';
+    resStr = CX.color === 'w' ? '0-1' : '1-0';
   } else if (forcedReason === 'timeout') {
     const playerLost = timeoutLoser === CX.color;
     score = playerLost ? 0 : 1;
     title = playerLost ? cxT('cx_lose') : cxT('cx_win');
     sub = cxReason('timeout'); reason = 'timeout';
+    resStr = timeoutLoser === 'w' ? '0-1' : '1-0';
   } else if (CX.chess.in_checkmate()) {
     const winner = CX.chess.turn() === 'w' ? 'b' : 'w';
     score = winner === CX.color ? 1 : 0;
     title = score === 1 ? cxT('cx_win') : cxT('cx_lose');
     sub = cxReason('checkmate'); reason = 'checkmate';
+    resStr = winner === 'w' ? '1-0' : '0-1';
   } else {
-    score = 0.5;
-    title = cxT('cx_drawn');
+    score = 0.5; title = cxT('cx_drawn'); resStr = '1/2-1/2';
     reason = CX.chess.in_stalemate() ? 'stalemate' : CX.chess.insufficient_material() ? 'insufficient_material' :
       CX.chess.in_threefold_repetition() ? 'threefold_repetition' : 'fifty_moves';
     sub = cxReason(reason);
+  }
+
+  if (CX.movesUci.length >= 2) {
+    const myInfo = {name: (CX.me && CX.me.name) || (userProfile && userProfile.name) || cxT('cx_you'), photo_url: window.Telegram?.WebApp?.initDataUnsafe?.user?.photo_url || ''};
+    const botInfo = {name: `Stockfish (${CX_LEVELS[CX.cpu.level].elo})`, photo_url: 'robot'};
+    cxPushLocalHistory({
+      id: 'cpu_' + Date.now(), mode: 'cpu', level: CX.cpu.level, color: CX.color,
+      white: CX.color === 'w' ? myInfo : botInfo, black: CX.color === 'w' ? botInfo : myInfo,
+      result: resStr, reason, moves: CX.movesUci.slice(), ts: Math.floor(Date.now() / 1000)
+    });
   }
 
   const showWithRating = ratingObj => {
@@ -5173,7 +5499,7 @@ function cxFinishCpuGame(forcedReason, timeoutLoser) {
 }
 function cxShowEndCpu(t, x) {
   const btns = [];
-  if (CX.movesUci.length >= 2) btns.push({label: cxT('cx_analyze'), cls: 'cx-review-btn', fn: () => cxStartReview()});
+  if (CX.movesUci.length >= 1) btns.push({label: cxT('cx_analyze'), cls: 'cx-review-btn', fn: () => cxStartReview()});
   btns.push({label: cxT('cx_replay'), fn: cxStartCpu});
   btns.push({label: cxT('cx_menu'), alt: true, fn: cxToMenu});
   cxOpenModal(t, x, btns);
