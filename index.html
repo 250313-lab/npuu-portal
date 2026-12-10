@@ -339,6 +339,21 @@ body.chess-fs #view-chess .cx-board-wrap.has-eval{--cx-bw:min(100vw - 52px,494px
 .cx-prog>div{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .25s}
 .cx-live-toggle{display:inline-flex;align-items:center;gap:5px;background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:6px 10px;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit}
 .cx-live-toggle.on{border-color:var(--green);color:var(--green);background:rgba(0,230,118,.1)}
+.cx-coach-box{display:none;max-width:488px;margin:7px auto;background:var(--surface);border:1px solid rgba(16,185,129,.45);border-left:4px solid #10b981;border-radius:14px;padding:10px 12px;box-shadow:var(--card-shadow)}
+.cx-coach-box.on{display:block}
+.cx-coach-box.warn{border-left-color:#f59e0b;border-color:rgba(245,158,11,.45)}
+.cx-coach-box.bad{border-left-color:#ef4444;border-color:rgba(239,68,68,.5)}
+.cx-coach-top{display:flex;align-items:flex-start;gap:9px}
+.cx-coach-av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#059669,#10b981);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.cx-coach-body{flex:1;min-width:0}
+.cx-coach-hdr{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:2px}
+.cx-coach-name{font-size:12px;font-weight:800;color:#10b981}
+.cx-coach-box.warn .cx-coach-name{color:#f59e0b}
+.cx-coach-box.bad .cx-coach-name{color:#ef4444}
+.cx-coach-txt{font-size:12.5px;color:var(--text);line-height:1.42}
+.cx-coach-acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.cx-coach-acts button{flex:1;min-width:92px;padding:7px 8px;border-radius:10px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
+.cx-coach-acts button.pri{background:#10b981;color:#fff;border-color:#10b981}
 
 /* Player Bars, Captured Pieces, Clocks, Modals, Leaderboard, History */
 .cx-bar{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:488px;margin:6px auto}
@@ -601,7 +616,8 @@ body.chess-fs #view-chess .cx-board-wrap.has-eval{--cx-bw:min(100vw - 52px,494px
   <section id="cx-game" class="cx-screen">
     <div style="display:flex;justify-content:space-between;align-items:center;max-width:488px;margin:0 auto 4px;gap:6px;">
       <span id="cx-modeTag" style="font-size:11.5px;font-weight:700;color:var(--accent3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span>
-      <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+      <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
+        <button type="button" id="cx-bCoach" class="cx-live-toggle" style="display:none;"></button>
         <button type="button" id="cx-bLiveAn" class="cx-live-toggle" style="display:none;"></button>
         <button type="button" id="cx-bFsGame" class="cx-fs-btn" onclick="cxToggleFs()">⛶</button>
       </div>
@@ -654,6 +670,24 @@ body.chess-fs #view-chess .cx-board-wrap.has-eval{--cx-bw:min(100vw - 52px,494px
       <span class="cx-clock" id="cx-botClock">--:--</span>
     </div>
     <div id="cx-status"></div>
+
+    <!-- Ustoz (Coach) Panel — faqat kompyuter bilan o'yinda -->
+    <div class="cx-coach-box" id="cx-coachBox">
+      <div class="cx-coach-top">
+        <div class="cx-coach-av">👨‍🏫</div>
+        <div class="cx-coach-body">
+          <div class="cx-coach-hdr">
+            <span class="cx-coach-name" id="cx-coachTitle">Ustoz</span>
+            <span id="cx-coachTag" style="font-size:10.5px;font-weight:700;color:var(--muted);"></span>
+          </div>
+          <div class="cx-coach-txt" id="cx-coachTxt"></div>
+        </div>
+      </div>
+      <div class="cx-coach-acts">
+        <button type="button" class="pri" id="cx-bCoachHint">💡 Maslahat</button>
+        <button type="button" id="cx-bCoachUndo">↩ Orqaga</button>
+      </div>
+    </div>
 
     <!-- Analysis / Game Review Panel -->
     <div class="cx-an-panel" id="cx-anPanel">
@@ -3536,6 +3570,26 @@ Object.assign(I18N.uz, {
   cx_sf_loading: "Stockfish yuklanmoqda…",
   cx_live_on: "📊 Tahlil: YOQ",
   cx_live_off: "📊 Tahlil: O'CH",
+  cx_coach_on: "👨‍🏫 Ustoz: YOQ",
+  cx_coach_off: "👨‍🏫 Ustoz: O'CH",
+  cx_coach_name: "Ustoz",
+  cx_coach_train: "🎓 Mashq (reytingsiz)",
+  cx_coach_hint_btn: "💡 Maslahat",
+  cx_coach_undo_btn: "↩ Qayta yurish",
+  cx_coach_start: "Salom! Men sizning shaxmat ustozingizman. Har bir yurishingizni kuzatib boraman — yordam kerak bo'lsa 💡 Maslahat tugmasini bosing!",
+  cx_coach_thinking_hint: "Eng yaxshi yurishni hisoblayapman…",
+  cx_coach_hint_res: "💡 Tavsiyam: {san} yurishini qiling (yashil strelka). Bu pozitsiyangizni kuchaytiradi!",
+  cx_coach_undo_ok: "↩ Yurish bekor qilindi. Endi yaxshiroq yurishni sinab ko'ring!",
+  cx_coach_brilliant: "🔥 Ajoyib yurish! Raqibni juda qiyin ahvolga soldingiz!",
+  cx_coach_best: "★ Zo'r yurish ({san})! Aynan eng kuchli davomni topdingiz.",
+  cx_coach_book: "📖 Klassik debyut yurishi ({san})! Markaz va rivojlanish qoidasiga to'liq mos.",
+  cx_coach_good: "✓ Yaxshi va ishonchli yurish ({san}). Rejangizni davom ettiring.",
+  cx_coach_castle: "🏰 Barakalla! Rokirovka shohingizni himoya qildi va ruxni o'yinga qo'shdi.",
+  cx_coach_check: "⚡ Shoh ({san})! Raqib shohiga bosim o'tkazyapsiz.",
+  cx_coach_inacc: "?! Biroz noaniq yurish ({san}). {best} kuchliroq edi — ↩ Qayta yurish bilan sinab ko'rishingiz mumkin.",
+  cx_coach_mistake: "? Diqqat, xato ({san})! Raqib ustunlik olishi mumkin. Eng yaxshi yurish {best} edi.",
+  cx_coach_blunder: "?? Qo'pol xato ({san})! Katta ustunlik yoki figura boy berildi. {best} yurishini sinab ko'ring!",
+  cx_coach_mate_warn: "⚠️ Ehtiyot bo'ling! Raqib mat qo'yishga tayyorlanmoqda — shohingizni darhol himoya qiling!",
   cx_wdl_w: "⚪ Oq",
   cx_wdl_d: "🤝 Durrang",
   cx_wdl_b: "⚫ Qora",
@@ -3582,6 +3636,26 @@ Object.assign(I18N.ru, {
   cx_sf_loading: "Загрузка Stockfish…",
   cx_live_on: "📊 Анализ: ВКЛ",
   cx_live_off: "📊 Анализ: ВЫКЛ",
+  cx_coach_on: "👨‍🏫 Тренер: ВКЛ",
+  cx_coach_off: "👨‍🏫 Тренер: ВЫКЛ",
+  cx_coach_name: "Тренер",
+  cx_coach_train: "🎓 Тренировка (без рейтинга)",
+  cx_coach_hint_btn: "💡 Подсказка",
+  cx_coach_undo_btn: "↩ Отменить ход",
+  cx_coach_start: "Привет! Я ваш шахматный тренер. Буду комментировать ходы — если нужна помощь, нажмите 💡 Подсказка!",
+  cx_coach_thinking_hint: "Ищу лучший ход…",
+  cx_coach_hint_res: "💡 Советую ход {san} (зелёная стрелка) — это сильнейшее продолжение!",
+  cx_coach_undo_ok: "↩ Ход отменён. Попробуйте сыграть точнее!",
+  cx_coach_brilliant: "🔥 Блестящий ход! Вы поставили соперника в тяжелейшее положение!",
+  cx_coach_best: "★ Отличный ход ({san})! Вы нашли сильнейшее продолжение.",
+  cx_coach_book: "📖 Книжный ход ({san})! Отличное классическое развитие.",
+  cx_coach_good: "✓ Хороший, надёжный ход ({san}). Продолжайте по плану.",
+  cx_coach_castle: "🏰 Отлично! Рокировка защитила короля и подключила ладью.",
+  cx_coach_check: "⚡ Шах ({san})! Отличное давление на короля соперника.",
+  cx_coach_inacc: "?! Небольшая неточность ({san}). Сильнее было {best} — можно переиграть кнопкой ↩.",
+  cx_coach_mistake: "? Внимание, ошибка ({san})! Лучшим ходом было {best}.",
+  cx_coach_blunder: "?? Грубый зевок ({san})! Вы теряете фигуру или большой перевес. Попробуйте {best}!",
+  cx_coach_mate_warn: "⚠️ Осторожно! Соперник грозит матом — срочно защитите короля!",
   cx_wdl_w: "⚪ Белые",
   cx_wdl_d: "🤝 Ничья",
   cx_wdl_b: "⚫ Чёрные",
@@ -3628,6 +3702,26 @@ Object.assign(I18N.en, {
   cx_sf_loading: "Loading Stockfish…",
   cx_live_on: "📊 Analysis: ON",
   cx_live_off: "📊 Analysis: OFF",
+  cx_coach_on: "👨‍🏫 Coach: ON",
+  cx_coach_off: "👨‍🏫 Coach: OFF",
+  cx_coach_name: "Coach",
+  cx_coach_train: "🎓 Training (unrated)",
+  cx_coach_hint_btn: "💡 Hint",
+  cx_coach_undo_btn: "↩ Undo Move",
+  cx_coach_start: "Hi! I'm your Chess Coach. I'll guide you after every move — tap 💡 Hint anytime you're stuck!",
+  cx_coach_thinking_hint: "Calculating best move…",
+  cx_coach_hint_res: "💡 Try {san} (green arrow) — it's the strongest move here!",
+  cx_coach_undo_ok: "↩ Move undone. Try a stronger move now!",
+  cx_coach_brilliant: "🔥 Brilliant move! You put your opponent in serious trouble!",
+  cx_coach_best: "★ Best move ({san})! You found the strongest continuation.",
+  cx_coach_book: "📖 Classic book move ({san})! Great opening principles.",
+  cx_coach_good: "✓ Solid move ({san}). Keep following your plan.",
+  cx_coach_castle: "🏰 Great job! Castling tucks your King away and activates your Rook.",
+  cx_coach_check: "⚡ Check ({san})! Nice pressure on the enemy King.",
+  cx_coach_inacc: "?! Slight inaccuracy ({san}). {best} was stronger — tap ↩ Undo to retry.",
+  cx_coach_mistake: "? Watch out, mistake ({san})! {best} was much better here.",
+  cx_coach_blunder: "?? Blunder ({san})! You're losing material or a big edge. Try {best}!",
+  cx_coach_mate_warn: "⚠️ Danger! Opponent has a forced mate — protect your King immediately!",
   cx_wdl_w: "⚪ White",
   cx_wdl_d: "🤝 Draw",
   cx_wdl_b: "⚫ Black",
@@ -3962,7 +4056,7 @@ const CX = {
   sel:null, last:null, gid:null, clocks:{w:0,b:0}, turn:'w', sync:0, names:{},
   cpu:{level:1,color:'w',tcIdx:3,tc:CX_CPU_TCS[3]}, tc:CX_TCS[2], tcIdx:2, clIdx:0, lbMode:'online',
   thinking:false, active:false, fs:false, meState:'connecting', err:'', matchConfirmed:false,
-  liveAnalysis:true, movesUci:[],
+  liveAnalysis:true, coachOn:true, coachAssisted:false, coachArrow:null, movesUci:[],
   review:{active:false, running:false, runId:0, plies:[], idx:0, accW:null, accB:null, cntW:null, cntB:null},
   liveEval:{score:{type:'cp',val:20}, badge:null, badgeSq:null, bestMove:null, bestSan:'', lastSan:'', acc:null, plyStats:[], queue:Promise.resolve()},
   learn:{completed:cxLoadLocalLearn(), current:null, chess:null, sel:null, solved:false, hintArrow:null}
@@ -4524,6 +4618,14 @@ function cxBind() {
   cxEl('learn-board').onclick = e => { const s = e.target.closest('.cx-sq'); if (s) cxOnLearnSquare(s.dataset.sq); };
 
   cxEl('bTop').onclick = () => { cxShow('top'); cxBuildSegs(); cxLoadLeaderboard(); };
+  cxEl('bCoach').onclick = () => {
+    if (CX.mode !== 'cpu' || CX.review.active) return;
+    CX.coachOn = !CX.coachOn;
+    cxUpdateCoachUI();
+    if (!CX.coachOn) { CX.coachArrow = null; cxRender(); }
+  };
+  cxEl('bCoachHint').onclick = cxCoachAskHint;
+  cxEl('bCoachUndo').onclick = cxCoachUndo;
   cxEl('bLiveAn').onclick = () => {
     if (CX.mode !== 'cpu' || CX.review.active) return;
     CX.liveAnalysis = !CX.liveAnalysis;
@@ -4591,12 +4693,77 @@ function cxBind() {
 function cxCancelWait() { cxWaitKind = null; if (cxSocket) cxSocket.emit('cancel'); cxShow('menu'); }
 function cxUpdateLiveToggle() {
   const b = cxEl('bLiveAn');
-  if (!b) return;
   const show = CX.mode === 'cpu' && !CX.review.active;
-  b.style.display = show ? 'inline-flex' : 'none';
-  if (!show) return;
-  b.classList.toggle('on', CX.liveAnalysis);
-  b.textContent = CX.liveAnalysis ? cxT('cx_live_on') : cxT('cx_live_off');
+  if (b) {
+    b.style.display = show ? 'inline-flex' : 'none';
+    if (show) {
+      b.classList.toggle('on', CX.liveAnalysis);
+      b.textContent = CX.liveAnalysis ? cxT('cx_live_on') : cxT('cx_live_off');
+    }
+  }
+  cxUpdateCoachUI();
+}
+function cxUpdateCoachUI() {
+  const btn = cxEl('bCoach'), box = cxEl('coachBox');
+  const show = CX.mode === 'cpu' && !CX.review.active && !CX.over;
+  if (btn) {
+    btn.style.display = show ? 'inline-flex' : 'none';
+    if (show) {
+      btn.classList.toggle('on', CX.coachOn);
+      btn.textContent = CX.coachOn ? cxT('cx_coach_on') : cxT('cx_coach_off');
+    }
+  }
+  if (box) {
+    box.classList.toggle('on', show && CX.coachOn);
+    cxEl('coachTitle').textContent = cxT('cx_coach_name');
+    cxEl('coachTag').textContent = CX.coachAssisted ? cxT('cx_coach_train') : '';
+    cxEl('bCoachHint').textContent = cxT('cx_coach_hint_btn');
+    cxEl('bCoachUndo').textContent = cxT('cx_coach_undo_btn');
+    cxEl('bCoachUndo').disabled = CX.movesUci.length === 0;
+  }
+}
+function cxCoachSay(text, mood) {
+  const box = cxEl('coachBox');
+  if (!box) return;
+  box.classList.remove('warn', 'bad');
+  if (mood === 'warn') box.classList.add('warn');
+  else if (mood === 'bad') box.classList.add('bad');
+  cxEl('coachTxt').textContent = text;
+  cxUpdateCoachUI();
+}
+async function cxCoachAskHint() {
+  if (CX.mode !== 'cpu' || CX.over || CX.review.active || CX.thinking) return;
+  if (CX.chess.turn() !== CX.color) return;
+  CX.coachAssisted = true;
+  cxCoachSay(cxT('cx_coach_thinking_hint'), '');
+  const fen = CX.chess.fen();
+  const res = await cxAnalyzeFen(fen, 10, 260);
+  if (!res || !res.bestMove || CX.chess.fen() !== fen) return;
+  CX.coachArrow = res.bestMove;
+  const san = cxUciToSan(fen, res.bestMove);
+  cxCoachSay(cxT('cx_coach_hint_res', {san}), '');
+  cxRender();
+}
+function cxCoachUndo() {
+  if (CX.mode !== 'cpu' || CX.over || CX.review.active || !CX.movesUci.length) return;
+  cxStopCpu();
+  CX.coachAssisted = true;
+  CX.coachArrow = null;
+  CX.sel = null;
+  // Agar navbat o'yinchida bo'lsa (kompyuter javob berib bo'lgan) 2 ta yarim-yurish, aks holda 1 ta yarim-yurish qaytaramiz
+  const steps = (CX.chess.turn() === CX.color && CX.movesUci.length >= 2) ? 2 : 1;
+  for (let i = 0; i < steps && CX.movesUci.length > 0; i++) {
+    CX.chess.undo();
+    CX.movesUci.pop();
+  }
+  const lastU = CX.movesUci[CX.movesUci.length - 1];
+  CX.last = lastU ? [lastU.slice(0, 2), lastU.slice(2, 4)] : null;
+  CX.turn = CX.chess.turn();
+  CX.sync = Date.now();
+  CX.liveEval.badge = null; CX.liveEval.badgeSq = null; CX.liveEval.bestMove = null;
+  cxSaveCpuGame();
+  cxCoachSay(cxT('cx_coach_undo_ok'), '');
+  cxRender();
 }
 
 /* ---------- Socket & Match Confirmation ---------- */
@@ -4924,10 +5091,13 @@ function cxRender() {
     if (ply.bestMove && ply.cls && ['inaccuracy','mistake','blunder'].includes(ply.cls)) arrowUci = ply.bestMove;
   } else {
     if (CX.sel) CX.chess.moves({square: CX.sel, verbose: true}).forEach(m => targets.set(m.to, m));
-    if (CX.mode === 'cpu' && CX.liveAnalysis && CX.liveEval.badge && CX.liveEval.badgeSq) {
-      badge = CX.liveEval.badge;
-      badgeSq = CX.liveEval.badgeSq;
-      if (CX.liveEval.bestMove && ['inaccuracy','mistake','blunder'].includes(badge)) arrowUci = CX.liveEval.bestMove;
+    if (CX.mode === 'cpu') {
+      if (CX.liveAnalysis && CX.liveEval.badge && CX.liveEval.badgeSq) {
+        badge = CX.liveEval.badge;
+        badgeSq = CX.liveEval.badgeSq;
+        if (CX.liveEval.bestMove && ['inaccuracy','mistake','blunder'].includes(badge)) arrowUci = CX.liveEval.bestMove;
+      }
+      if (CX.coachOn && CX.coachArrow) arrowUci = CX.coachArrow;
     }
   }
 
@@ -5020,7 +5190,8 @@ function cxDoMove(from, to, promo) {
   cxBuzz();
   cxPlayMoveSound(mv);
   cxRender();
-  if (CX.liveAnalysis) cxQueueLiveEval(prevFen, uci, mv.san, matAfter < matBefore, afterFen, CX.movesUci.length);
+  CX.coachArrow = null;
+  if (CX.liveAnalysis || CX.coachOn) cxQueueLiveEval(prevFen, uci, mv.san, matAfter < matBefore, afterFen, CX.movesUci.length);
   cxAfterCpuPly();
 }
 
@@ -5032,7 +5203,7 @@ function cxQueueLiveEval(prevFen, playedUci, san, isSac, afterFen, plyCount) {
   ).catch(() => {});
 }
 async function cxRunLiveEval(prevFen, playedUci, san, isSac, afterFen, plyCount, sessionGame) {
-  if (CX.mode !== 'cpu' || !CX.liveAnalysis || CX.review.active || CX.chess !== sessionGame) return;
+  if (CX.mode !== 'cpu' || (!CX.liveAnalysis && !CX.coachOn) || CX.review.active || CX.chess !== sessionGame) return;
   let beforeRes = null;
   if (prevFen && playedUci) {
     beforeRes = await cxAnalyzeFen(prevFen, 8, 120);
@@ -5042,7 +5213,7 @@ async function cxRunLiveEval(prevFen, playedUci, san, isSac, afterFen, plyCount,
   if (!afterRes || CX.review.active || CX.chess !== sessionGame) return;
 
   CX.liveEval.score = afterRes.score;
-  cxPaintEvalAndWDL(afterRes.score, true);
+  if (CX.liveAnalysis) cxPaintEvalAndWDL(afterRes.score, true);
 
   if (beforeRes && playedUci) {
     const mover = prevFen.split(' ')[1];
@@ -5071,18 +5242,47 @@ async function cxRunLiveEval(prevFen, playedUci, san, isSac, afterFen, plyCount,
       ? (CX.liveEval.plyStats.reduce((a, b) => a + b, 0) / CX.liveEval.plyStats.length) : acc;
     const showCls = CX.liveEval.badge || cls;
     const meta = CX_CLS_META[showCls];
-    const panel = cxEl('anPanel');
-    panel.classList.add('on');
-    cxEl('anProgWrap').style.display = 'none';
-    cxEl('accGrid').style.display = 'none';
-    cxEl('revNav').style.display = 'none';
-    cxEl('movesStrip').style.display = 'none';
-    cxEl('anMoveInfo').style.display = 'block';
-    cxEl('anMoveTitle').innerHTML = `<span class="cx-an-pill" style="background:${meta.color}${showCls==='inaccuracy'?';color:#111':''}">${meta.sym}</span> ${pEsc(CX.liveEval.lastSan)} — ${pEsc(cxT(meta.key))}`;
-    cxEl('anMoveAcc').textContent = `${cxT('cx_acc_title')}: ${avgAcc.toFixed(1)}%`;
-    cxEl('anMoveDesc').textContent = (['inaccuracy','mistake','blunder'].includes(showCls) && CX.liveEval.bestSan)
-      ? `${cxT('cx_best_was')}: ${CX.liveEval.bestSan} · Eval: ${cxFormatEval(afterRes.score)}`
-      : `Eval: ${cxFormatEval(afterRes.score)}`;
+    if (CX.liveAnalysis) {
+      const panel = cxEl('anPanel');
+      panel.classList.add('on');
+      cxEl('anProgWrap').style.display = 'none';
+      cxEl('accGrid').style.display = 'none';
+      cxEl('revNav').style.display = 'none';
+      cxEl('movesStrip').style.display = 'none';
+      cxEl('anMoveInfo').style.display = 'block';
+      cxEl('anMoveTitle').innerHTML = `<span class="cx-an-pill" style="background:${meta.color}${showCls==='inaccuracy'?';color:#111':''}">${meta.sym}</span> ${pEsc(CX.liveEval.lastSan)} — ${pEsc(cxT(meta.key))}`;
+      cxEl('anMoveAcc').textContent = `${cxT('cx_acc_title')}: ${avgAcc.toFixed(1)}%`;
+      cxEl('anMoveDesc').textContent = (['inaccuracy','mistake','blunder'].includes(showCls) && CX.liveEval.bestSan)
+        ? `${cxT('cx_best_was')}: ${CX.liveEval.bestSan} · Eval: ${cxFormatEval(afterRes.score)}`
+        : `Eval: ${cxFormatEval(afterRes.score)}`;
+    }
+    // Ustoz (Coach) izohi — faqat o'yinchining yurishidan keyin
+    if (CX.coachOn && mover === CX.color) {
+      const bestSan = cxUciToSan(prevFen, beforeRes.bestMove) || beforeRes.bestMove || '';
+      const mvSan = san || playedUci;
+      const oppMate = afterRes.score.type === 'mate' && ((CX.color === 'w' && afterRes.score.val < 0) || (CX.color === 'b' && afterRes.score.val > 0));
+      if (oppMate) {
+        cxCoachSay(cxT('cx_coach_mate_warn'), 'bad');
+      } else if (cls === 'blunder') {
+        cxCoachSay(cxT('cx_coach_blunder', {san: mvSan, best: bestSan}), 'bad');
+      } else if (cls === 'mistake') {
+        cxCoachSay(cxT('cx_coach_mistake', {san: mvSan, best: bestSan}), 'warn');
+      } else if (cls === 'inaccuracy') {
+        cxCoachSay(cxT('cx_coach_inacc', {san: mvSan, best: bestSan}), 'warn');
+      } else if (mvSan === 'O-O' || mvSan === 'O-O-O') {
+        cxCoachSay(cxT('cx_coach_castle'), '');
+      } else if (mvSan.includes('+')) {
+        cxCoachSay(cxT('cx_coach_check', {san: mvSan}), '');
+      } else if (cls === 'brilliant') {
+        cxCoachSay(cxT('cx_coach_brilliant'), '');
+      } else if (cls === 'book') {
+        cxCoachSay(cxT('cx_coach_book', {san: mvSan}), '');
+      } else if (cls === 'best') {
+        cxCoachSay(cxT('cx_coach_best', {san: mvSan}), '');
+      } else {
+        cxCoachSay(cxT('cx_coach_good', {san: mvSan}), '');
+      }
+    }
     cxRender();
   }
 }
@@ -5302,7 +5502,7 @@ function cxStartCpu() {
   CX.mode = 'cpu'; CX.gid = null; CX.chess = new Chess(); CX.over = false; CX.sel = null; CX.last = null;
   CX.names = {};
   CX.movesUci = [];
-  CX.review.active = false;
+  CX.review.active = false; CX.coachAssisted = false; CX.coachArrow = null;
   CX.liveEval = {score:{type:'cp',val:20}, badge:null, badgeSq:null, bestMove:null, bestSan:'', lastSan:'', acc:null, plyStats:[], queue:Promise.resolve()};
   CX.color = CX.cpu.color === 'r' ? (Math.random() < .5 ? 'w' : 'b') : CX.cpu.color;
   const base = (CX.cpu.tc && CX.cpu.tc[0]) || 0;
@@ -5318,6 +5518,7 @@ function cxStartCpu() {
   cxUpdateLiveToggle();
   cxPaintEvalAndWDL(CX.liveEval.score, CX.liveAnalysis);
   cxDrawArrow('arrows', null, CX.color === 'b');
+  cxCoachSay(cxT('cx_coach_start'), '');
   cxShow('game'); cxRender();
   if (CX.color === 'b') cxCpuMove(); else cxInitSF();
 }
@@ -5341,7 +5542,7 @@ function cxResumeCpu() {
   CX.clocks = saved.clocks || {w: CX.cpu.tc[0], b: CX.cpu.tc[0]};
   CX.turn = CX.chess.turn();
   CX.sync = Date.now();
-  CX.review.active = false;
+  CX.review.active = false; CX.coachAssisted = false; CX.coachArrow = null;
   CX.liveEval = {score:{type:'cp',val:20}, badge:null, badgeSq:null, bestMove:null, bestSan:'', lastSan:'', acc:null, plyStats:[], queue:Promise.resolve()};
   cxEl('playBtns').style.display = 'flex';
   cxEl('bDraw').style.display = 'none';
@@ -5481,6 +5682,12 @@ function cxFinishCpuGame(forcedReason, timeoutLoser) {
     cxEndRender();
   };
 
+  cxUpdateCoachUI();
+  if (CX.coachAssisted) {
+    cxEndRender = () => cxShowEndCpu(title, sub + '\n' + cxT('cx_coach_train'));
+    cxEndRender();
+    return;
+  }
   if (cxSocket && cxSocket.connected && CX.movesUci.length >= 2) {
     cxSocket.emit('cpu_finish', {
       level: CX.cpu.level, color: CX.color, moves: CX.movesUci, reason, timeout_loser: timeoutLoser || ''
