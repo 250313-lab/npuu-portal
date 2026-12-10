@@ -354,6 +354,8 @@ body.chess-fs #view-chess .cx-board-wrap.has-eval{--cx-bw:min(100vw - 52px,494px
 .cx-coach-acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
 .cx-coach-acts button{flex:1;min-width:92px;padding:7px 8px;border-radius:10px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
 .cx-coach-acts button.pri{background:#10b981;color:#fff;border-color:#10b981}
+.cx-coach-note{margin-top:7px;padding-top:6px;border-top:1px dashed var(--border);font-size:11px;line-height:1.38;color:var(--muted)}
+.cx-coach-note.unrated{color:#f59e0b;font-weight:700}
 
 /* Player Bars, Captured Pieces, Clocks, Modals, Leaderboard, History */
 .cx-bar{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:488px;margin:6px auto}
@@ -687,6 +689,7 @@ body.chess-fs #view-chess .cx-board-wrap.has-eval{--cx-bw:min(100vw - 52px,494px
         <button type="button" class="pri" id="cx-bCoachHint">💡 Maslahat</button>
         <button type="button" id="cx-bCoachUndo">↩ Orqaga</button>
       </div>
+      <div class="cx-coach-note" id="cx-coachNote"></div>
     </div>
 
     <!-- Analysis / Game Review Panel -->
@@ -3573,13 +3576,16 @@ Object.assign(I18N.uz, {
   cx_coach_on: "👨‍🏫 Ustoz: YOQ",
   cx_coach_off: "👨‍🏫 Ustoz: O'CH",
   cx_coach_name: "Ustoz",
+  cx_coach_rated: "🏆 Reytingli o'yin",
   cx_coach_train: "🎓 Mashq (reytingsiz)",
+  cx_coach_rule_rated: "ℹ️ Eslatma: faqat ustoz izohlarini o'qib o'ynash oddiy reytingli o'yin sifatida hisoblanadi. Agar 💡 Maslahat yoki ↩ Qayta yurish ishlatilsa, o'yin 🎓 Mashq (reytingsiz) rejimiga o'tadi va CPU reytingiga ta'sir qilmaydi.",
+  cx_coach_rule_unrated: "🎓 Reytingsiz mashq rejimi faol: 💡 Maslahat yoki ↩ Qayta yurish ishlatilgani sababli bu o'yin CPU reytingingizga ta'sir qilmaydi.",
   cx_coach_hint_btn: "💡 Maslahat",
   cx_coach_undo_btn: "↩ Qayta yurish",
-  cx_coach_start: "Salom! Men sizning shaxmat ustozingizman. Har bir yurishingizni kuzatib boraman — yordam kerak bo'lsa 💡 Maslahat tugmasini bosing!",
-  cx_coach_thinking_hint: "Eng yaxshi yurishni hisoblayapman…",
-  cx_coach_hint_res: "💡 Tavsiyam: {san} yurishini qiling (yashil strelka). Bu pozitsiyangizni kuchaytiradi!",
-  cx_coach_undo_ok: "↩ Yurish bekor qilindi. Endi yaxshiroq yurishni sinab ko'ring!",
+  cx_coach_start: "Salom! Men sizning shaxmat ustozingizman. Har bir yurishingizga izoh berib boraman — qaysi donani qayerga yurishni bilmoqchi bo'lsangiz 💡 Maslahat tugmasini bosing!",
+  cx_coach_thinking_hint: "Qaysi dona qayerga yurishi to'g'ri bo'lishini hisoblayapman…",
+  cx_coach_hint_res: "💡 Tavsiyam: {desc} to'g'ri bo'lishi mumkin (yashil strelka). Bu pozitsiyangizni kuchaytiradi!",
+  cx_coach_undo_ok: "↩ Yurish bekor qilindi (o'yin reytingsiz mashq rejimida). Endi yaxshiroq yurishni sinab ko'ring!",
   cx_coach_brilliant: "🔥 Ajoyib yurish! Raqibni juda qiyin ahvolga soldingiz!",
   cx_coach_best: "★ Zo'r yurish ({san})! Aynan eng kuchli davomni topdingiz.",
   cx_coach_book: "📖 Klassik debyut yurishi ({san})! Markaz va rivojlanish qoidasiga to'liq mos.",
@@ -3639,13 +3645,16 @@ Object.assign(I18N.ru, {
   cx_coach_on: "👨‍🏫 Тренер: ВКЛ",
   cx_coach_off: "👨‍🏫 Тренер: ВЫКЛ",
   cx_coach_name: "Тренер",
+  cx_coach_rated: "🏆 Рейтинговая",
   cx_coach_train: "🎓 Тренировка (без рейтинга)",
+  cx_coach_rule_rated: "ℹ️ Примечание: игра с комментариями тренера идёт в рейтинг. Но при использовании 💡 Подсказки или ↩ Отмены хода партия перейдёт в 🎓 тренировочный режим и не повлияет на CPU-рейтинг.",
+  cx_coach_rule_unrated: "🎓 Тренировочный режим активен: из-за использования 💡 Подсказки или ↩ Отмены хода эта партия не повлияет на ваш CPU-рейтинг.",
   cx_coach_hint_btn: "💡 Подсказка",
   cx_coach_undo_btn: "↩ Отменить ход",
-  cx_coach_start: "Привет! Я ваш шахматный тренер. Буду комментировать ходы — если нужна помощь, нажмите 💡 Подсказка!",
-  cx_coach_thinking_hint: "Ищу лучший ход…",
-  cx_coach_hint_res: "💡 Советую ход {san} (зелёная стрелка) — это сильнейшее продолжение!",
-  cx_coach_undo_ok: "↩ Ход отменён. Попробуйте сыграть точнее!",
+  cx_coach_start: "Привет! Я ваш шахматный тренер. Буду комментировать ходы — нажмите 💡 Подсказка, и я подскажу, какой фигурой и куда лучше пойти!",
+  cx_coach_thinking_hint: "Думаю, какой фигурой и куда лучше пойти…",
+  cx_coach_hint_res: "💡 Советую {desc} (зелёная стрелка) — это может быть самым верным продолжением!",
+  cx_coach_undo_ok: "↩ Ход отменён (партия в тренировочном режиме без рейтинга). Попробуйте сыграть точнее!",
   cx_coach_brilliant: "🔥 Блестящий ход! Вы поставили соперника в тяжелейшее положение!",
   cx_coach_best: "★ Отличный ход ({san})! Вы нашли сильнейшее продолжение.",
   cx_coach_book: "📖 Книжный ход ({san})! Отличное классическое развитие.",
@@ -3705,13 +3714,16 @@ Object.assign(I18N.en, {
   cx_coach_on: "👨‍🏫 Coach: ON",
   cx_coach_off: "👨‍🏫 Coach: OFF",
   cx_coach_name: "Coach",
+  cx_coach_rated: "🏆 Rated game",
   cx_coach_train: "🎓 Training (unrated)",
+  cx_coach_rule_rated: "ℹ️ Note: reading Coach comments keeps the game rated. Using 💡 Hint or ↩ Undo switches it to 🎓 Training (unrated) mode so it won't affect your CPU rating.",
+  cx_coach_rule_unrated: "🎓 Unrated training mode active: because 💡 Hint or ↩ Undo was used, this game will not affect your CPU rating.",
   cx_coach_hint_btn: "💡 Hint",
   cx_coach_undo_btn: "↩ Undo Move",
-  cx_coach_start: "Hi! I'm your Chess Coach. I'll guide you after every move — tap 💡 Hint anytime you're stuck!",
-  cx_coach_thinking_hint: "Calculating best move…",
-  cx_coach_hint_res: "💡 Try {san} (green arrow) — it's the strongest move here!",
-  cx_coach_undo_ok: "↩ Move undone. Try a stronger move now!",
+  cx_coach_start: "Hi! I'm your Chess Coach. I'll guide you after every move — tap 💡 Hint to see which piece to move and where!",
+  cx_coach_thinking_hint: "Checking which piece should move where…",
+  cx_coach_hint_res: "💡 Recommendation: {desc} (green arrow) — this is likely the right move here!",
+  cx_coach_undo_ok: "↩ Move undone (now in unrated training mode). Try a stronger move!",
   cx_coach_brilliant: "🔥 Brilliant move! You put your opponent in serious trouble!",
   cx_coach_best: "★ Best move ({san})! You found the strongest continuation.",
   cx_coach_book: "📖 Classic book move ({san})! Great opening principles.",
@@ -4716,10 +4728,61 @@ function cxUpdateCoachUI() {
   if (box) {
     box.classList.toggle('on', show && CX.coachOn);
     cxEl('coachTitle').textContent = cxT('cx_coach_name');
-    cxEl('coachTag').textContent = CX.coachAssisted ? cxT('cx_coach_train') : '';
+    const tag = cxEl('coachTag');
+    tag.textContent = CX.coachAssisted ? cxT('cx_coach_train') : cxT('cx_coach_rated');
+    tag.style.color = CX.coachAssisted ? '#f59e0b' : '#10b981';
+    const note = cxEl('coachNote');
+    if (note) {
+      note.textContent = CX.coachAssisted ? cxT('cx_coach_rule_unrated') : cxT('cx_coach_rule_rated');
+      note.classList.toggle('unrated', !!CX.coachAssisted);
+    }
     cxEl('bCoachHint').textContent = cxT('cx_coach_hint_btn');
     cxEl('bCoachUndo').textContent = cxT('cx_coach_undo_btn');
     cxEl('bCoachUndo').disabled = CX.movesUci.length === 0;
+  }
+}
+function cxDescribeMove(fen, uci) {
+  if (!uci || uci.length < 4) return '';
+  try {
+    const tmp = new Chess(fen);
+    const m = tmp.move({from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] || 'q'});
+    if (!m) return uci;
+    const lang = (typeof currentLang !== 'undefined' && currentLang) || 'uz';
+    const isMate = m.san.includes('#');
+    const isCheck = !isMate && m.san.includes('+');
+    if (lang === 'ru') {
+      const pn = {p:'Пешкой', n:'Конём', b:'Слоном', r:'Ладьёй', q:'Ферзём', k:'Королём'};
+      const cap = {p:'пешку', n:'коня', b:'слона', r:'ладью', q:'ферзя', k:'короля'};
+      const pr = {q:'Ферзя', r:'Ладью', b:'Слона', n:'Коня'};
+      if (m.san === 'O-O') return `сделать короткую рокировку Королём (${m.from} → ${m.to}, O-O)`;
+      if (m.san === 'O-O-O') return `сделать длинную рокировку Королём (${m.from} → ${m.to}, O-O-O)`;
+      const sfx = isMate ? ' с матом' : (isCheck ? ' с шахом' : '');
+      if (m.promotion) return `провести Пешку с ${m.from} на ${m.to} с превращением в ${pr[m.promotion] || 'Ферзя'}${sfx} (${m.san})`;
+      if (m.captured) return `пойти ${pn[m.piece] || 'фигурой'} с ${m.from} на ${m.to}, забирая ${cap[m.captured] || 'фигуру'} соперника${sfx} (${m.san})`;
+      return `пойти ${pn[m.piece] || 'фигурой'} с ${m.from} на ${m.to}${sfx} (${m.san})`;
+    }
+    if (lang === 'en') {
+      const pn = {p:'Pawn', n:'Knight', b:'Bishop', r:'Rook', q:'Queen', k:'King'};
+      const cap = {p:'Pawn', n:'Knight', b:'Bishop', r:'Rook', q:'Queen', k:'King'};
+      if (m.san === 'O-O') return `castle kingside with your King (${m.from} → ${m.to}, O-O)`;
+      if (m.san === 'O-O-O') return `castle queenside with your King (${m.from} → ${m.to}, O-O-O)`;
+      const sfx = isMate ? ' for checkmate' : (isCheck ? ' with check' : '');
+      if (m.promotion) return `advance your Pawn from ${m.from} to ${m.to} and promote to a ${pn[m.promotion] || 'Queen'}${sfx} (${m.san})`;
+      if (m.captured) return `move your ${pn[m.piece] || 'piece'} from ${m.from} to ${m.to} to capture the opponent's ${cap[m.captured] || 'piece'}${sfx} (${m.san})`;
+      return `move your ${pn[m.piece] || 'piece'} from ${m.from} to ${m.to}${sfx} (${m.san})`;
+    }
+    // O'zbekcha (default)
+    const pn = {p:'Piyoda', n:'Ot', b:'Fil', r:'Rux', q:'Farzin', k:'Shoh'};
+    const cap = {p:'piyodasini', n:'otini', b:'filini', r:'ruxini', q:'farzinini', k:'shohini'};
+    const pr = {q:'Farzinga', r:'Ruxga', b:'Filga', n:'Otga'};
+    if (m.san === 'O-O') return `Shoh bilan qisqa rokirovka qilish (${m.from} → ${m.to}, O-O)`;
+    if (m.san === 'O-O-O') return `Shoh bilan uzun rokirovka qilish (${m.from} → ${m.to}, O-O-O)`;
+    const sfx = isMate ? " va mat qo'yish" : (isCheck ? ' va shoh berish' : '');
+    if (m.promotion) return `Piyodani ${m.from} dan ${m.to} katagiga yurib, ${pr[m.promotion] || 'Farzinga'} aylantirish${sfx} (${m.san})`;
+    if (m.captured) return `${pn[m.piece] || 'Donani'}ni ${m.from} dan ${m.to} katagiga yurib, raqibning ${cap[m.captured] || 'donasini'} olish${sfx} (${m.san})`;
+    return `${pn[m.piece] || 'Dona'}ni ${m.from} dan ${m.to} katagiga yurish${sfx} (${m.san})`;
+  } catch (e) {
+    return cxUciToSan(fen, uci) || uci;
   }
 }
 function cxCoachSay(text, mood) {
@@ -4740,8 +4803,8 @@ async function cxCoachAskHint() {
   const res = await cxAnalyzeFen(fen, 10, 260);
   if (!res || !res.bestMove || CX.chess.fen() !== fen) return;
   CX.coachArrow = res.bestMove;
-  const san = cxUciToSan(fen, res.bestMove);
-  cxCoachSay(cxT('cx_coach_hint_res', {san}), '');
+  const desc = cxDescribeMove(fen, res.bestMove);
+  cxCoachSay(cxT('cx_coach_hint_res', {desc}), '');
   cxRender();
 }
 function cxCoachUndo() {
@@ -5258,7 +5321,7 @@ async function cxRunLiveEval(prevFen, playedUci, san, isSac, afterFen, plyCount,
     }
     // Ustoz (Coach) izohi — faqat o'yinchining yurishidan keyin
     if (CX.coachOn && mover === CX.color) {
-      const bestSan = cxUciToSan(prevFen, beforeRes.bestMove) || beforeRes.bestMove || '';
+      const bestSan = cxDescribeMove(prevFen, beforeRes.bestMove) || cxUciToSan(prevFen, beforeRes.bestMove) || beforeRes.bestMove || '';
       const mvSan = san || playedUci;
       const oppMate = afterRes.score.type === 'mate' && ((CX.color === 'w' && afterRes.score.val < 0) || (CX.color === 'b' && afterRes.score.val > 0));
       if (oppMate) {
