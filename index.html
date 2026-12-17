@@ -412,6 +412,183 @@ body.chess-fs #view-chess .cx-board-wrap.has-eval{--cx-bw:min(100vw - 52px,494px
 .cx-learn-fb.err{display:block;background:rgba(255,77,77,.14);border:1px solid rgba(255,77,77,.4);color:var(--red)}
 .cx-learn-fb.info{display:block;background:rgba(58,134,255,.14);border:1px solid rgba(58,134,255,.4);color:var(--accent3)}
 </style>
+<style id="npuu-winter-games-css">
+/* ===== NPUU QISHKI EFFEKT (WINTER INTERFACE) ===== */
+body.npuu-winter {
+  --border: rgba(125, 211, 252, 0.26);
+  --header-grad: linear-gradient(135deg, #07162c 0%, #0e294d 55%, #123764 100%);
+  background-image: radial-gradient(circle at 18% 8%, rgba(56, 189, 248, 0.14), transparent 42%),
+                    radial-gradient(circle at 86% 18%, rgba(167, 139, 250, 0.12), transparent 38%);
+}
+body.npuu-winter.light {
+  --border: rgba(14, 165, 233, 0.28);
+  --header-grad: linear-gradient(135deg, #cfe9ff 0%, #e6f4ff 55%, #f4faff 100%);
+  background-image: radial-gradient(circle at 18% 8%, rgba(56, 189, 248, 0.16), transparent 42%),
+                    radial-gradient(circle at 86% 18%, rgba(99, 102, 241, 0.10), transparent 38%);
+}
+body.npuu-winter .top-bar {
+  background: linear-gradient(90deg, rgba(11, 29, 58, 0.94), rgba(16, 42, 78, 0.94));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(125, 211, 252, 0.28);
+  box-shadow: 0 4px 18px rgba(14, 165, 233, 0.14);
+}
+body.npuu-winter.light .top-bar {
+  background: linear-gradient(90deg, rgba(236, 248, 255, 0.94), rgba(219, 241, 255, 0.94));
+  border-bottom: 1px solid rgba(56, 189, 248, 0.3);
+}
+body.npuu-winter .profile-header {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(125, 211, 252, 0.28);
+}
+body.npuu-winter .profile-header::after {
+  content: '❄️';
+  position: absolute;
+  right: 14px;
+  top: 8px;
+  font-size: 20px;
+  opacity: 0.38;
+  pointer-events: none;
+  animation: npuuSnowFloat 5s ease-in-out infinite;
+}
+body.npuu-winter .profile-avatar {
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.55), 0 0 0 2px rgba(186, 230, 253, 0.45);
+}
+body.npuu-winter .nav-bar {
+  border-top: 1px solid rgba(125, 211, 252, 0.28);
+  box-shadow: 0 -6px 24px rgba(14, 165, 233, 0.12);
+}
+#npuu-snow-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+body.npuu-winter #npuu-snow-canvas { opacity: 1; }
+#npuu-winter-toggle {
+  position: fixed;
+  right: 12px;
+  bottom: 84px;
+  z-index: 9997;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(125, 211, 252, 0.45);
+  background: rgba(13, 33, 64, 0.86);
+  color: #e0f2fe;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(2, 132, 199, 0.35);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: transform 0.18s ease, opacity 0.25s ease;
+}
+body.light #npuu-winter-toggle { background: rgba(255, 255, 255, 0.9); color: #0284c7; }
+#npuu-winter-toggle:active { transform: scale(0.92); }
+#npuu-winter-toggle.off { opacity: 0.55; filter: grayscale(0.75); }
+@keyframes npuuSnowFloat { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(4px) rotate(18deg); } }
+
+/* ===== O'YINLAR BO'LIMI (GAMES HUB) ===== */
+.games-hub-head { margin-bottom: 14px; }
+.games-hub-title { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 800; color: var(--text); }
+.games-hub-sub { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+.game-hub-card {
+  display: flex; align-items: center; gap: 14px; width: 100%; text-align: left;
+  border: 1px solid var(--border); border-radius: 18px; padding: 16px; margin-bottom: 12px;
+  cursor: pointer; font-family: inherit; color: var(--text); background: var(--surface);
+  box-shadow: var(--card-shadow); transition: transform .16s, border-color .2s;
+  position: relative; overflow: hidden;
+}
+.game-hub-card:active { transform: scale(.98); }
+.game-hub-card.uno-card {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.18), rgba(225, 29, 72, 0.16));
+  border-color: rgba(125, 211, 252, 0.42);
+}
+.game-hub-card.chess-card {
+  background: linear-gradient(135deg, rgba(58, 134, 255, 0.16), rgba(16, 185, 129, 0.12));
+  border-color: rgba(58, 134, 255, 0.35);
+}
+.gh-ico {
+  width: 54px; height: 54px; border-radius: 16px; display: flex; align-items: center;
+  justify-content: center; font-size: 28px; flex-shrink: 0;
+  background: var(--surface2); border: 1px solid var(--border);
+}
+.game-hub-card.uno-card .gh-ico { background: linear-gradient(135deg, #0284c7, #e11d48); color: #fff; border: none; }
+.game-hub-card.chess-card .gh-ico { background: linear-gradient(135deg, #2563eb, #059669); color: #fff; border: none; }
+.gh-body { flex: 1; min-width: 0; }
+.gh-name { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.gh-badge { font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 99px; background: linear-gradient(135deg, #e11d48, #f59e0b); color: #fff; }
+.gh-desc { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
+.gh-arrow { font-size: 20px; color: var(--accent3); flex-shrink: 0; }
+
+/* ===== UNO OVERLAY ===== */
+#uno-overlay {
+  position: fixed; inset: 0; z-index: 10001; background: #061326;
+  display: none; flex-direction: column;
+  bottom: auto; height: var(--tg-viewport-stable-height, 100%);
+}
+#uno-overlay.open { display: flex; }
+#uno-overlay .uo-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 9px 14px; background: rgba(9, 25, 48, 0.96);
+  border-bottom: 1px solid rgba(125, 211, 252, 0.25); flex-shrink: 0;
+}
+#uno-overlay .uo-back {
+  background: rgba(20, 48, 86, 0.9); color: #f0f9ff; border: 1px solid rgba(125, 211, 252, 0.35);
+  border-radius: 10px; padding: 7px 13px; font-size: 13px; font-weight: 700;
+  font-family: inherit; cursor: pointer;
+}
+#uno-overlay .uo-title { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 800; color: #7dd3fc; }
+#uno-overlay iframe { flex: 1; width: 100%; border: 0; background: #061326; }
+</style>
+
+<style id="npuu-winter-music-css">
+#npuu-music-toggle {
+  position: fixed;
+  right: 12px;
+  bottom: 132px;
+  z-index: 9997;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(125, 211, 252, 0.45);
+  background: rgba(13, 33, 64, 0.86);
+  color: #e0f2fe;
+  font-size: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(2, 132, 199, 0.32);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: transform 0.18s ease, opacity 0.25s ease, box-shadow 0.3s ease;
+}
+body.light #npuu-music-toggle {
+  background: rgba(255, 255, 255, 0.92);
+  color: #0284c7;
+}
+#npuu-music-toggle:active { transform: scale(0.92); }
+#npuu-music-toggle.off { opacity: 0.55; box-shadow: 0 3px 10px rgba(0,0,0,0.2); }
+#npuu-music-toggle.playing {
+  border-color: rgba(186, 230, 253, 0.85);
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.55), 0 6px 18px rgba(2, 132, 199, 0.35);
+  animation: npuuMusicPulse 2.4s ease-in-out infinite;
+}
+@keyframes npuuMusicPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+</style>
+
 </head>
 <body>
 
@@ -568,6 +745,32 @@ body.chess-fs #view-chess .cx-board-wrap.has-eval{--cx-bw:min(100vw - 52px,494px
   </div>
 </div>
 
+<!-- ===== VIEW: GAMES HUB (UNO + SHAXMAT) ===== -->
+<div id="view-games" class="view-section">
+  <div class="games-hub-head">
+    <div class="games-hub-title">🎮 <span data-i18n="games_hub_title">O'yinlar bo'limi</span></div>
+    <div class="games-hub-sub" data-i18n="games_hub_sub">Qishki UNO yoki Shaxmat — do'stlar va aqlli botlar bilan o'ynang!</div>
+  </div>
+
+  <button type="button" class="game-hub-card uno-card" onclick="openUnoGame()">
+    <div class="gh-ico">🃏</div>
+    <div class="gh-body">
+      <div class="gh-name"><span data-i18n="game_uno_name">❄️ Qishki UNO</span><span class="gh-badge" data-i18n="game_new_badge">YANGI</span></div>
+      <div class="gh-desc" data-i18n="game_uno_desc">2–4 o'yinchi · Offline va Online xonalar · +2/+4 ustma-ust qo'yish va reyting jadvali</div>
+    </div>
+    <span class="gh-arrow">➔</span>
+  </button>
+
+  <button type="button" class="game-hub-card chess-card" onclick="switchView('chess')">
+    <div class="gh-ico">♟️</div>
+    <div class="gh-body">
+      <div class="gh-name" data-i18n="game_chess_name">♟ Shaxmat</div>
+      <div class="gh-desc" data-i18n="game_chess_desc">Onlayn raqib, Stockfish + Ustoz rejimi, 40 ta interaktiv dars va reyting jadvali</div>
+    </div>
+    <span class="gh-arrow">➔</span>
+  </button>
+</div>
+
 <!-- ===== VIEW: CHESS ===== -->
 <div id="view-chess" class="view-section">
 
@@ -590,6 +793,7 @@ body.chess-fs #view-chess .cx-board-wrap.has-eval{--cx-bw:min(100vw - 52px,494px
       <button class="cx-big cx-alt" id="cx-bTop" data-i18n="cx_top">🏆 Reyting</button>
       <button class="cx-big cx-alt" id="cx-bHistory" data-i18n="cx_history">📜 O'yinlarim</button>
     </div>
+    <button class="cx-big cx-alt" type="button" onclick="switchView('games')" data-i18n="back_to_games">← 🎮 O'yinlar bo'limi</button>
   </section>
 
   <section id="cx-cpu" class="cx-screen">
@@ -814,6 +1018,15 @@ body.chess-fs #view-chess .cx-board-wrap.has-eval{--cx-bw:min(100vw - 52px,494px
   <iframe id="guide-frame" title="Email guide" allow="fullscreen; autoplay" allowfullscreen></iframe>
 </div>
 
+<!-- ===== UNO GAME OVERLAY ===== -->
+<div id="uno-overlay">
+  <div class="uo-bar">
+    <button type="button" class="uo-back" onclick="closeUnoGame()" data-i18n="back_to_games">← 🎮 O'yinlar</button>
+    <span class="uo-title" data-i18n="game_uno_name">❄️ Qishki UNO</span>
+  </div>
+  <iframe id="uno-frame" title="Qishki UNO" allow="fullscreen; autoplay" allowfullscreen></iframe>
+</div>
+
 <!-- ===== BOTTOM NAV ===== -->
 <div class="nav-bar" id="main-nav" style="display:none">
   <button class="nav-item active" onclick="switchView('timetable')" id="nav-timetable">
@@ -828,9 +1041,9 @@ body.chess-fs #view-chess .cx-board-wrap.has-eval{--cx-bw:min(100vw - 52px,494px
     <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
     <span data-i18n="nav_email">Email</span><div class="nav-dot"></div>
   </button>
-  <button class="nav-item" onclick="switchView('chess')" id="nav-chess">
-    <svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-1.5 5.6C9.2 8.4 8 9.8 8 11.5c0 .9.3 1.7.8 2.3L7 20h10l-1.8-6.2c.5-.6.8-1.4.8-2.3 0-1.7-1.2-3.1-2.5-3.9A3 3 0 0 0 12 2zM6 21h12v2H6z"/></svg>
-    <span data-i18n="nav_chess">Shaxmat</span><div class="nav-dot"></div>
+  <button class="nav-item" onclick="switchView('games')" id="nav-games">
+    <svg viewBox="0 0 24 24"><path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm4-3c-.83 0-1.5-.67-1.5-1.5S18.67 9 19.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+    <span data-i18n="nav_games">O'yinlar</span><div class="nav-dot"></div>
   </button>
   <button class="nav-item" onclick="switchView('profile')" id="nav-profile">
     <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
@@ -6003,5 +6216,446 @@ window.addEventListener('DOMContentLoaded', async () => {
   loadTimetableData();
 });
 </script>
+<script id="npuu-winter-games-js">
+(function(){
+  // 1) Games Hub i18n keys (additive only)
+  if (typeof I18N !== 'undefined') {
+    Object.assign(I18N.uz, {
+      nav_games: "O'yinlar",
+      games_hub_title: "O'yinlar bo'limi",
+      games_hub_sub: "Qishki UNO yoki Shaxmat — do'stlar va aqlli botlar bilan o'ynang!",
+      game_uno_name: "❄️ Qishki UNO",
+      game_new_badge: "YANGI",
+      game_uno_desc: "2–4 o'yinchi · Offline va Online xonalar · +2/+4 ustma-ust qo'yish va reyting jadvali",
+      game_chess_name: "♟ Shaxmat",
+      game_chess_desc: "Onlayn raqib, Stockfish + Ustoz rejimi, 40 ta interaktiv dars va reyting jadvali",
+      back_to_games: "← 🎮 O'yinlar bo'limi"
+    });
+    Object.assign(I18N.ru, {
+      nav_games: "Игры",
+      games_hub_title: "Раздел игр",
+      games_hub_sub: "Зимний UNO или Шахматы — играйте с друзьями и умными ботами!",
+      game_uno_name: "❄️ Зимний UNO",
+      game_new_badge: "НОВОЕ",
+      game_uno_desc: "2–4 игрока · Офлайн и Онлайн комнаты · +2/+4 и таблица лидеров",
+      game_chess_name: "♟ Шахматы",
+      game_chess_desc: "Онлайн-соперники, Stockfish + Тренер, 40 интерактивных уроков и рейтинг",
+      back_to_games: "← 🎮 Раздел игр"
+    });
+    Object.assign(I18N.en, {
+      nav_games: "Games",
+      games_hub_title: "Games Hub",
+      games_hub_sub: "Winter UNO or Chess — play with friends and smart bots!",
+      game_uno_name: "❄️ Winter UNO",
+      game_new_badge: "NEW",
+      game_uno_desc: "2–4 players · Offline & Online rooms · +2/+4 stacking & leaderboard",
+      game_chess_name: "♟ Chess",
+      game_chess_desc: "Online matches, Stockfish + Coach mode, 40 interactive lessons & rankings",
+      back_to_games: "← 🎮 Games Hub"
+    });
+  }
+
+  // 2) Keep nav-games highlighted when user opens Chess from Games Hub or deep link
+  if (typeof switchView === 'function') {
+    const _origSwitchView = switchView;
+    window.switchView = function(viewId) {
+      _origSwitchView(viewId);
+      if (viewId === 'chess' || viewId === 'games') {
+        const ng = document.getElementById('nav-games');
+        if (ng) ng.classList.add('active');
+      }
+      const tw = document.getElementById('today-widget');
+      if (tw && (viewId === 'games' || viewId === 'chess')) {
+        tw.style.display = 'none';
+      }
+    };
+  }
+
+  // 3) Open / Close Qishki UNO inside portal overlay
+  window.openUnoGame = function() {
+    const ov = document.getElementById('uno-overlay');
+    const fr = document.getElementById('uno-frame');
+    if (fr) {
+      const target = 'uno.html?lang=' + encodeURIComponent(typeof currentLang !== 'undefined' ? currentLang : 'uz');
+      if (!fr.getAttribute('src')) fr.setAttribute('src', target);
+    }
+    if (ov) ov.classList.add('open');
+  };
+  window.closeUnoGame = function() {
+    const ov = document.getElementById('uno-overlay');
+    const fr = document.getElementById('uno-frame');
+    if (ov) ov.classList.remove('open');
+    if (fr) fr.removeAttribute('src');
+  };
+
+  // Support ?tab=uno or ?tab=games deep links too
+  window.addEventListener('DOMContentLoaded', () => {
+    try {
+      if (typeof setLanguage === 'function' && typeof currentLang !== 'undefined') setLanguage(currentLang);
+      const qs = new URLSearchParams(location.search);
+      const tab = qs.get('tab');
+      if (tab === 'games') window.switchView('games');
+      else if (tab === 'uno') { window.switchView('games'); window.openUnoGame(); }
+    } catch (e) {}
+  });
+
+  // 4) Qishki effekt (Snowfall Canvas + Floating Toggle)
+  try {
+    const STORAGE_KEY = 'npuu_winter_mode';
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let enabled = localStorage.getItem(STORAGE_KEY) !== '0';
+
+    const canvas = document.createElement('canvas');
+    canvas.id = 'npuu-snow-canvas';
+    document.body.appendChild(canvas);
+
+    const btn = document.createElement('button');
+    btn.id = 'npuu-winter-toggle';
+    btn.type = 'button';
+    btn.title = 'Qishki rejim / Winter mode';
+    btn.setAttribute('aria-label', 'Qishki rejim');
+    btn.textContent = '❄️';
+    document.body.appendChild(btn);
+
+    const ctx = canvas.getContext('2d');
+    let flakes = [], rafId = 0, w = 0, h = 0;
+
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+      const count = Math.min(48, Math.max(22, Math.floor(w / 14)));
+      flakes = Array.from({ length: count }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: 1.1 + Math.random() * 2.4,
+        vy: 0.45 + Math.random() * 1.1,
+        vx: -0.3 + Math.random() * 0.6,
+        a: 0.25 + Math.random() * 0.55,
+        phase: Math.random() * Math.PI * 2
+      }));
+    }
+
+    function tick() {
+      if (!enabled || reduced) { rafId = 0; return; }
+      ctx.clearRect(0, 0, w, h);
+      const isLight = document.body.classList.contains('light');
+      for (const f of flakes) {
+        f.y += f.vy;
+        f.x += f.vx + Math.sin(f.y * 0.015 + f.phase) * 0.35;
+        if (f.y > h + 6) { f.y = -6; f.x = Math.random() * w; }
+        if (f.x < -6) f.x = w + 6;
+        if (f.x > w + 6) f.x = -6;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = isLight
+          ? `rgba(14, 165, 233, ${(f.a * 0.65).toFixed(2)})`
+          : `rgba(224, 242, 254, ${f.a.toFixed(2)})`;
+        ctx.fill();
+      }
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function applyWinter(state) {
+      enabled = !!state;
+      document.body.classList.toggle('npuu-winter', enabled);
+      btn.classList.toggle('off', !enabled);
+      try { localStorage.setItem(STORAGE_KEY, enabled ? '1' : '0'); } catch (e) {}
+      if (enabled && !reduced) {
+        if (!rafId) tick();
+      } else {
+        if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+        ctx.clearRect(0, 0, w, h);
+      }
+    }
+
+    btn.addEventListener('click', () => applyWinter(!enabled));
+    window.addEventListener('resize', resize);
+    resize();
+    applyWinter(enabled);
+  } catch (e) {}
+})();
+</script>
+
+<script id="npuu-winter-music-js">
+(function(){
+  // Soft, lightweight New Year Music-Box Synthesizer (Web Audio API, 100% offline/zero-asset)
+  const STORAGE_KEY = 'npuu_winter_music';
+  let userEnabled = localStorage.getItem(STORAGE_KEY) !== '0';
+  let audioCtx = null;
+  let masterGain = null;
+  let delayNode = null;
+  let isPlaying = false;
+  let schedulerTimer = null;
+  let currentSongIdx = 0;
+  let currentStep = 0;
+  let nextNoteTime = 0;
+
+  // MIDI note number to frequency (Hz)
+  function midiToFreq(m) {
+    return 440 * Math.pow(2, (m - 69) / 12);
+  }
+
+  // Note helpers (octave 4/5 music-box range)
+  const N = {
+    R: 0,
+    C4:60, D4:62, E4:64, F4:65, Fs4:66, G4:67, A4:69, Bb4:70, B4:71,
+    C5:72, D5:74, E5:76, F5:77, Fs5:78, G5:79, A5:81, B5:83, C6:84,
+    C3:48, D3:50, E3:52, F3:53, G3:55, A3:57, B3:59
+  };
+
+  // Gentle New Year / Winter melodies: [melodyNote, durationInBeats, optionalBassNote]
+  const SONGS = [
+    {
+      bpm: 108,
+      notes: [
+        // Jingle Bells (Chorus)
+        [N.E5,1,N.C3], [N.E5,1,0], [N.E5,2,N.G3],
+        [N.E5,1,N.C3], [N.E5,1,0], [N.E5,2,N.G3],
+        [N.E5,1,N.C3], [N.G5,1,0], [N.C5,1.5,N.G3], [N.D5,0.5,0],
+        [N.E5,4,N.C3],
+        [N.F5,1,N.F3], [N.F5,1,0], [N.F5,1.5,N.C4], [N.F5,0.5,0],
+        [N.F5,1,N.C3], [N.E5,1,0], [N.E5,1,N.G3], [N.E5,0.5,0], [N.E5,0.5,0],
+        [N.E5,1,N.D3], [N.D5,1,0], [N.D5,1,N.G3], [N.E5,1,0],
+        [N.D5,2,N.G3], [N.G5,2,N.G3],
+        // Repeat with resolution
+        [N.E5,1,N.C3], [N.E5,1,0], [N.E5,2,N.G3],
+        [N.E5,1,N.C3], [N.E5,1,0], [N.E5,2,N.G3],
+        [N.E5,1,N.C3], [N.G5,1,0], [N.C5,1.5,N.G3], [N.D5,0.5,0],
+        [N.E5,4,N.C3],
+        [N.F5,1,N.F3], [N.F5,1,0], [N.F5,1.5,N.C4], [N.F5,0.5,0],
+        [N.F5,1,N.C3], [N.E5,1,0], [N.E5,1,N.G3], [N.E5,0.5,0], [N.E5,0.5,0],
+        [N.G5,1,N.G3], [N.G5,1,0], [N.F5,1,N.G3], [N.D5,1,0],
+        [N.C5,4,N.C3], [N.R,2,0]
+      ]
+    },
+    {
+      bpm: 102,
+      notes: [
+        // We Wish You a Merry Christmas / Happy New Year
+        [N.G4,1,0],
+        [N.C5,1,N.C3], [N.C5,0.5,0], [N.D5,0.5,0], [N.C5,0.5,0], [N.B4,0.5,0],
+        [N.A4,1,N.F3], [N.A4,1,0], [N.A4,1,N.F3],
+        [N.D5,1,N.D3], [N.D5,0.5,0], [N.E5,0.5,0], [N.D5,0.5,0], [N.C5,0.5,0],
+        [N.B4,1,N.G3], [N.G4,1,0], [N.G4,1,N.G3],
+        [N.E5,1,N.C3], [N.E5,0.5,0], [N.F5,0.5,0], [N.E5,0.5,0], [N.D5,0.5,0],
+        [N.C5,1,N.A3], [N.A4,1,0], [N.G4,0.5,0], [N.G4,0.5,0],
+        [N.A4,1,N.F3], [N.D5,1,N.G3], [N.B4,1,N.G3],
+        [N.C5,2,N.C3], [N.R,2,0]
+      ]
+    },
+    {
+      bpm: 88,
+      notes: [
+        // Auld Lang Syne (classic New Year's Eve theme)
+        [N.G4,1,0],
+        [N.C5,1.5,N.C3], [N.C5,0.5,0], [N.C5,1,N.E3], [N.E5,1,N.G3],
+        [N.D5,1.5,N.G3], [N.C5,0.5,0], [N.D5,1,N.B3], [N.E5,1,N.G3],
+        [N.C5,1.5,N.C3], [N.C5,0.5,0], [N.E5,1,N.G3], [N.G5,1,N.C4],
+        [N.A5,3,N.F3], [N.A5,1,0],
+        [N.G5,1.5,N.C3], [N.E5,0.5,0], [N.E5,1,N.G3], [N.C5,1,N.E3],
+        [N.D5,1.5,N.G3], [N.C5,0.5,0], [N.D5,1,N.G3], [N.E5,0.5,0], [N.D5,0.5,0],
+        [N.C5,1.5,N.A3], [N.A4,0.5,0], [N.A4,1,N.F3], [N.G4,1,N.G3],
+        [N.C5,3,N.C3], [N.R,2,0]
+      ]
+    }
+  ];
+
+  function ensureAudio() {
+    if (audioCtx) return audioCtx;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    audioCtx = new AC();
+
+    // Warm master chain with gentle lowpass and subtle celesta delay
+    const masterFilter = audioCtx.createBiquadFilter();
+    masterFilter.type = 'lowpass';
+    masterFilter.frequency.value = 2600;
+    masterFilter.Q.value = 0.7;
+
+    masterGain = audioCtx.createGain();
+    masterGain.gain.value = 0.0001;
+
+    delayNode = audioCtx.createDelay(1.0);
+    delayNode.delayTime.value = 0.28;
+    const feedback = audioCtx.createGain();
+    feedback.gain.value = 0.22;
+    const wetGain = audioCtx.createGain();
+    wetGain.gain.value = 0.18;
+
+    masterFilter.connect(masterGain);
+    masterFilter.connect(delayNode);
+    delayNode.connect(feedback);
+    feedback.connect(delayNode);
+    delayNode.connect(wetGain);
+    wetGain.connect(masterGain);
+
+    masterGain.connect(audioCtx.destination);
+    audioCtx._input = masterFilter;
+    return audioCtx;
+  }
+
+  function playMusicBoxNote(midi, time, durSec, isBass) {
+    if (!midi || !audioCtx || !audioCtx._input) return;
+    const freq = midiToFreq(midi);
+
+    const osc1 = audioCtx.createOscillator();
+    const g1 = audioCtx.createGain();
+    osc1.type = 'sine';
+    osc1.frequency.setValueAtTime(freq, time);
+
+    const peak = isBass ? 0.055 : 0.16;
+    const decay = isBass ? Math.min(durSec * 1.4, 2.2) : Math.min(Math.max(durSec * 1.25, 0.75), 1.9);
+
+    g1.gain.setValueAtTime(0.0001, time);
+    g1.gain.linearRampToValueAtTime(peak, time + 0.018);
+    g1.gain.exponentialRampToValueAtTime(0.0001, time + decay);
+
+    osc1.connect(g1);
+    g1.connect(audioCtx._input);
+    osc1.start(time);
+    osc1.stop(time + decay + 0.05);
+
+    // Subtle bell/celesta shimmer overtone for melody notes
+    if (!isBass) {
+      const osc2 = audioCtx.createOscillator();
+      const g2 = audioCtx.createGain();
+      osc2.type = 'triangle';
+      osc2.frequency.setValueAtTime(freq * 2, time);
+      g2.gain.setValueAtTime(0.0001, time);
+      g2.gain.linearRampToValueAtTime(0.028, time + 0.012);
+      g2.gain.exponentialRampToValueAtTime(0.0001, time + decay * 0.65);
+      osc2.connect(g2);
+      g2.connect(audioCtx._input);
+      osc2.start(time);
+      osc2.stop(time + decay * 0.7 + 0.04);
+    }
+  }
+
+  function scheduler() {
+    if (!isPlaying || !audioCtx) return;
+    const lookahead = 0.25;
+    while (nextNoteTime < audioCtx.currentTime + lookahead) {
+      const song = SONGS[currentSongIdx];
+      const beatSec = 60 / song.bpm;
+      const item = song.notes[currentStep];
+      const note = item[0];
+      const beats = item[1];
+      const bass = item[2] || 0;
+      const durSec = beats * beatSec;
+
+      if (note > 0) playMusicBoxNote(note, nextNoteTime, durSec, false);
+      if (bass > 0) playMusicBoxNote(bass, nextNoteTime, durSec * 1.5, true);
+
+      nextNoteTime += durSec;
+      currentStep++;
+      if (currentStep >= song.notes.length) {
+        currentStep = 0;
+        currentSongIdx = (currentSongIdx + 1) % SONGS.length;
+      }
+    }
+  }
+
+  function updateBtnUI() {
+    const btn = document.getElementById('npuu-music-toggle');
+    if (!btn) return;
+    if (userEnabled && isPlaying) {
+      btn.textContent = '🎵';
+      btn.classList.remove('off');
+      btn.classList.add('playing');
+    } else if (userEnabled && !isPlaying) {
+      btn.textContent = '🎵';
+      btn.classList.remove('off');
+      btn.classList.remove('playing');
+    } else {
+      btn.textContent = '🔇';
+      btn.classList.add('off');
+      btn.classList.remove('playing');
+    }
+  }
+
+  function startMusic() {
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    if (ctx.state === 'suspended') {
+      ctx.resume().catch(function(){});
+    }
+    if (isPlaying) {
+      updateBtnUI();
+      return;
+    }
+    isPlaying = true;
+    const now = ctx.currentTime;
+    masterGain.gain.cancelScheduledValues(now);
+    masterGain.gain.setValueAtTime(Math.max(masterGain.gain.value, 0.0001), now);
+    masterGain.gain.linearRampToValueAtTime(0.85, now + 0.6);
+
+    nextNoteTime = now + 0.08;
+    if (schedulerTimer) clearInterval(schedulerTimer);
+    schedulerTimer = setInterval(scheduler, 100);
+    updateBtnUI();
+  }
+
+  function stopMusic() {
+    isPlaying = false;
+    if (schedulerTimer) {
+      clearInterval(schedulerTimer);
+      schedulerTimer = null;
+    }
+    if (audioCtx && masterGain) {
+      const now = audioCtx.currentTime;
+      masterGain.gain.cancelScheduledValues(now);
+      masterGain.gain.setValueAtTime(masterGain.gain.value, now);
+      masterGain.gain.linearRampToValueAtTime(0.0001, now + 0.25);
+    }
+    updateBtnUI();
+  }
+
+  function initMusicButton() {
+    if (document.getElementById('npuu-music-toggle')) return;
+    const btn = document.createElement('button');
+    btn.id = 'npuu-music-toggle';
+    btn.type = 'button';
+    btn.title = "Yangi yil musiqasi (Yoqish / O'chirish)";
+    btn.setAttribute('aria-label', 'New Year Music Toggle');
+    btn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      userEnabled = !userEnabled;
+      localStorage.setItem(STORAGE_KEY, userEnabled ? '1' : '0');
+      if (userEnabled) startMusic();
+      else stopMusic();
+    });
+    document.body.appendChild(btn);
+    updateBtnUI();
+
+    // Auto-start smoothly on the first user interaction if enabled
+    function unlockOnGesture() {
+      if (userEnabled && !isPlaying) startMusic();
+      window.removeEventListener('pointerdown', unlockOnGesture, true);
+      window.removeEventListener('touchstart', unlockOnGesture, true);
+      window.removeEventListener('keydown', unlockOnGesture, true);
+    }
+    window.addEventListener('pointerdown', unlockOnGesture, { capture: true, passive: true });
+    window.addEventListener('touchstart', unlockOnGesture, { capture: true, passive: true });
+    window.addEventListener('keydown', unlockOnGesture, { capture: true, passive: true });
+
+    // Pause cleanly when app/tab goes to background
+    document.addEventListener('visibilitychange', function() {
+      if (!audioCtx) return;
+      if (document.hidden) {
+        if (isPlaying) audioCtx.suspend().catch(function(){});
+      } else {
+        if (userEnabled && isPlaying) audioCtx.resume().catch(function(){});
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initMusicButton);
+  } else {
+    initMusicButton();
+  }
+})();
+</script>
+
 </body>
 </html>
