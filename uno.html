@@ -132,13 +132,17 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(
 .uno-btn.show{display:inline-flex;align-items:center;gap:5px}
 @keyframes pulseUno{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 
-.hand-wrap{display:flex;align-items:flex-end;justify-content:safe center;gap:6px;overflow-x:auto;padding:14px 8px 6px;min-height:132px;scrollbar-width:none}
+.my-dock{position:relative;z-index:8;flex-shrink:0;padding-bottom:env(safe-area-inset-bottom,0px)}
+.hand-wrap{display:flex;align-items:flex-end;justify-content:safe center;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x;padding:14px 8px 6px;min-height:126px;scrollbar-width:none}
 .hand-wrap::-webkit-scrollbar{display:none}
-.hand-wrap .u-card{width:72px;height:106px;cursor:pointer}
+.hand-wrap .u-card{width:72px;height:106px;cursor:pointer;padding:0;font-family:inherit;appearance:none;-webkit-appearance:none;touch-action:manipulation}
+.hand-wrap .u-card *{pointer-events:none}
 .hand-wrap .u-card .u-mid{width:46px;height:62px;font-size:24px}
 .hand-wrap .u-card.playable{transform:translateY(-8px);box-shadow:0 0 0 2.5px var(--gold),0 12px 24px rgba(0,0,0,.5)}
-.hand-wrap .u-card.playable:hover{transform:translateY(-16px)}
+.hand-wrap .u-card.playable:active{transform:translateY(-14px) scale(1.04)}
+@media (hover:hover) and (pointer:fine){.hand-wrap .u-card.playable:hover{transform:translateY(-16px)}}
 .hand-wrap .u-card.dim{opacity:.52;cursor:not-allowed}
+@media (max-height:680px){.table-center{min-height:145px;gap:6px}.dir-ring{padding:12px 18px}.u-card{width:74px;height:108px}}
 
 /* Color Picker & Result Modal */
 .modal-bg{position:fixed;inset:0;background:rgba(3,10,22,.82);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px;z-index:30}
@@ -367,7 +371,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(
       </div>
     </div>
 
-    <div>
+    <div class="my-dock">
       <div class="my-actions">
         <div class="g-pill" id="myCardCount">🃏 7 karta</div>
         <button class="uno-btn" id="btnUno">❄️ UNO!</button>
@@ -422,7 +426,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(
       offlineFallback: 'Serverga ulanib bo‘lmadi — Offline rejimda o‘ynashingiz mumkin.',
       thinking: 'o‘ylamoqda', drawN: 'karta olish', tookN: 'karta oldi', played: 'tashladi',
       mustDrawOrStack: '⚠️ +{n} jarima! Ustiga +2/+4 tashlang yoki kalodadan oling!',
-      youTookN: 'Siz +{n} karta oldingiz!', gameStarted: '❄️ O‘yin boshlandi!'
+      youTookN: 'Siz +{n} karta oldingiz!', gameStarted: '❄️ O‘yin boshlandi!', notYourTurn: '⏳ Hozir boshqa o‘yinchi navbati', cantPlayCard: '⚠️ Bu kartani tashlab bo‘lmaydi — rang/raqam mos emas'
     },
     ru: {
       title: '❄️ Зимний UNO', sub: '2–4 игрока · Офлайн и Онлайн',
@@ -447,7 +451,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(
       offlineFallback: 'Сервер недоступен — играйте в Офлайн-режиме!',
       thinking: 'думает', drawN: 'взять карт', tookN: 'взял(а) карт', played: 'сыграл(а)',
       mustDrawOrStack: '⚠️ Штраф +{n}! Подкиньте +2/+4 или возьмите из колоды!',
-      youTookN: 'Вы взяли +{n} карт!', gameStarted: '❄️ Игра началась!'
+      youTookN: 'Вы взяли +{n} карт!', gameStarted: '❄️ Игра началась!', notYourTurn: '⏳ Сейчас ход другого игрока', cantPlayCard: '⚠️ Эту карту нельзя сыграть'
     },
     en: {
       title: '❄️ Winter UNO', sub: '2–4 Players · Offline & Online',
@@ -472,7 +476,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(
       offlineFallback: 'Server unreachable — play Offline right now!',
       thinking: 'thinking', drawN: 'draw cards', tookN: 'drew cards', played: 'played',
       mustDrawOrStack: '⚠️ +{n} penalty! Stack +2/+4 or tap Deck to draw!',
-      youTookN: 'You drew +{n} cards!', gameStarted: '❄️ Game started!'
+      youTookN: 'You drew +{n} cards!', gameStarted: '❄️ Game started!', notYourTurn: '⏳ Wait for your turn', cantPlayCard: '⚠️ This card cannot be played right now'
     }
   };
 
@@ -563,7 +567,8 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(
     pendingDraw: 0, pendingType: null,
     myId: userProfile.id, unoCalled: false,
     botTimer: null, lastAction: '', lastCardId: null,
-    thinkingId: null
+    thinkingId: null,
+    roomCode: ''
   };
 
   let fxTimer = null;
@@ -631,13 +636,15 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(
     return `${colTxt} ${valTxt}`;
   }
 
-  function renderCardHtml(card, cls) {
+  function renderCardHtml(card, cls, asButton) {
     const sym = cardSymbol(card.val), cor = cardCorner(card.val);
-    return `<div class="u-card ${card.color} ${cls || ''}" data-cid="${card.id}">
+    const tag = asButton ? 'button' : 'div';
+    const typeAttr = asButton ? ' type="button"' : '';
+    return `<${tag}${typeAttr} class="u-card ${card.color} ${cls || ''}" data-cid="${esc(card.id)}">
       <span class="u-corner tl">${cor}</span>
       <div class="u-mid">${sym}</div>
       <span class="u-corner br">${cor}</span>
-    </div>`;
+    </${tag}>`;
   }
 
   // UNO! Mobile stacking rule: when pendingDraw > 0, only +2 (on +2) or +4 can be stacked!
@@ -714,7 +721,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(
 
   function playCardOffline(pIdx, cardId, chosenColor) {
     const p = G.players[pIdx];
-    const ci = p.hand.findIndex(c => c.id === cardId);
+    const ci = p.hand.findIndex(c => String(c.id) === String(cardId));
     if (ci < 0) return;
     const card = p.hand[ci];
     if (!canPlay(card)) return;
@@ -859,7 +866,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(
   function renderTable() {
     $('hudDir').textContent = G.dir === 1 ? T('dirCw') : T('dirCcw');
     const cur = G.players[G.turnIdx];
-    const isMyTurn = cur && cur.id === G.myId;
+    const isMyTurn = cur && String(cur.id) === String(G.myId);
 
     if (isMyTurn && G.pendingDraw > 0) {
       $('tableStatus').textContent = T('mustDrawOrStack').replace('{n}', G.pendingDraw);
@@ -887,7 +894,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(
     }
 
     // Opponents
-    const opps = G.players.filter(p => p.id !== G.myId);
+    const opps = G.players.filter(p => String(p.id) !== String(G.myId));
     $('oppsRow').innerHTML = opps.map(o => {
       const cnt = o.hand ? o.hand.length : (o.count || 0);
       const isT = cur && cur.id === o.id;
@@ -914,7 +921,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(
     $('activeColorName').textContent = T('c_' + G.activeColor);
 
     // My hand
-    const me = G.players.find(p => p.id === G.myId);
+    const me = G.players.find(p => String(p.id) === String(G.myId));
     const hand = (me && me.hand) || [];
     $('myCardCount').textContent = `🃏 ${hand.length} ${T('cards')}`;
     $('btnUno').classList.toggle('show', isMyTurn && hand.length === 2 && !G.unoCalled && G.pendingDraw === 0);
@@ -931,35 +938,49 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(
 
     $('myHand').innerHTML = hand.map(c => {
       const ok = isMyTurn && canPlay(c);
-      return renderCardHtml(c, ok ? 'playable' : 'dim');
+      return renderCardHtml(c, ok ? 'playable' : 'dim', true);
     }).join('');
-
-    $('myHand').querySelectorAll('[data-cid]').forEach(el => {
-      el.addEventListener('click', () => {
-        if (!isMyTurn) return;
-        const cid = parseInt(el.dataset.cid, 10);
-        const card = hand.find(x => x.id === cid);
-        if (!card || !canPlay(card)) return;
-        const sendPlay = col => {
-          if (G.mode === 'online' && socket && currentRoom) {
-            socket.emit('uno_play', { code: currentRoom.code, cardId: cid, color: col, uno: G.unoCalled });
-            G.unoCalled = false;
-          } else {
-            playCardOffline(G.turnIdx, cid, col);
-          }
-        };
-        if (card.color === 'wild') openColorPicker(sendPlay);
-        else sendPlay(card.color);
-      });
-    });
   }
+
+  $('myHand').addEventListener('click', e => {
+    const el = e.target && e.target.closest ? e.target.closest('[data-cid]') : null;
+    if (!el || !G.active) return;
+    const cur = G.players[G.turnIdx];
+    const isMyTurn = cur && String(cur.id) === String(G.myId);
+    if (!isMyTurn) {
+      showToast(T('notYourTurn'));
+      return;
+    }
+    const me = G.players.find(p => String(p.id) === String(G.myId));
+    const hand = (me && me.hand) || [];
+    const cidStr = String(el.dataset.cid);
+    const card = hand.find(x => String(x.id) === cidStr);
+    if (!card) return;
+    if (!canPlay(card)) {
+      if (G.pendingDraw > 0) showToast(T('mustDrawOrStack').replace('{n}', G.pendingDraw));
+      else showToast(T('cantPlayCard'));
+      return;
+    }
+    const sendPlay = col => {
+      if (G.mode === 'online' && socket) {
+        const roomCode = G.roomCode || (currentRoom && currentRoom.code) || '';
+        socket.emit('uno_play', { code: roomCode, cardId: card.id, color: col, uno: G.unoCalled });
+        G.unoCalled = false;
+      } else {
+        playCardOffline(G.turnIdx, card.id, col);
+      }
+    };
+    if (card.color === 'wild') openColorPicker(sendPlay);
+    else sendPlay(card.color);
+  });
 
   function handleDraw() {
     if (!G.active) return;
     const cur = G.players[G.turnIdx];
-    if (!cur || cur.id !== G.myId) return;
-    if (G.mode === 'online' && socket && currentRoom) {
-      socket.emit('uno_draw', { code: currentRoom.code });
+    if (!cur || String(cur.id) !== String(G.myId)) return;
+    if (G.mode === 'online' && socket) {
+      const roomCode = G.roomCode || (currentRoom && currentRoom.code) || '';
+      socket.emit('uno_draw', { code: roomCode });
       sfxDraw();
       return;
     }
@@ -1066,9 +1087,32 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(
     try {
       socket = io(`${SERVER_URL}/uno`, {
         transports: ['websocket', 'polling'],
+        reconnection: true,
+        reconnectionAttempts: Infinity,
+        reconnectionDelay: 1000,
+        reconnectionDelayMax: 4000,
+        timeout: 15000,
         auth: { initData: (tg && tg.initData) || '', uid: userProfile.id, name: userProfile.name, photo_url: userProfile.photo_url }
       });
-      socket.on('connect', () => { $('connDot').className = 'conn-dot ok'; socket.emit('uno_list_rooms'); });
+      let onlineDeadline = null, onlineTimerInt = null;
+      function updateOnlineCountdown() {
+        if (!onlineDeadline || G.mode !== 'online' || !G.active) return;
+        const left = Math.max(0, Math.ceil((onlineDeadline - Date.now()) / 1000));
+        const dirTxt = G.dir === 1 ? T('dirCw') : T('dirCcw');
+        $('hudDir').textContent = `${dirTxt} · ⏱ ${left}s`;
+      }
+      function stopOnlineCountdown() {
+        onlineDeadline = null;
+        if (onlineTimerInt) { clearInterval(onlineTimerInt); onlineTimerInt = null; }
+      }
+      socket.on('connect', () => {
+        $('connDot').className = 'conn-dot ok';
+        socket.emit('uno_list_rooms');
+      });
+      socket.on('disconnect', () => {
+        $('connDot').className = 'conn-dot err';
+        if (G.mode === 'online' && G.active) showToast('⏳ Aloqa uzildi, qayta ulanmoqda...');
+      });
       socket.on('connect_error', () => { $('connDot').className = 'conn-dot err'; });
       socket.on('uno_rooms', rooms => renderRoomList(rooms || []));
       socket.on('uno_room_state', room => { currentRoom = room; renderWaitingRoom(room); });
@@ -1076,6 +1120,8 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(
       socket.on('uno_state', st => {
         G.mode = 'online'; G.active = true;
         G.myId = st.myId || userProfile.id;
+        if (st.code) G.roomCode = st.code;
+        else if (currentRoom && currentRoom.code) G.roomCode = currentRoom.code;
         G.players = st.players || [];
         G.turnIdx = st.turnIdx || 0;
         G.dir = st.dir || 1;
@@ -1086,8 +1132,16 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(
         if (st.lastAction) setActionFeed(st.lastAction, G.pendingDraw > 0);
         showScreen('scr-game');
         renderTable();
+        if (st.turnDeadline) {
+          onlineDeadline = st.turnDeadline;
+          updateOnlineCountdown();
+          if (!onlineTimerInt) onlineTimerInt = setInterval(updateOnlineCountdown, 500);
+        } else {
+          stopOnlineCountdown();
+        }
       });
       socket.on('uno_ended', data => {
+        stopOnlineCountdown();
         currentRoom = null;
         $('onlineRoomView').style.display = 'none';
         $('onlineLobbyView').style.display = 'block';
