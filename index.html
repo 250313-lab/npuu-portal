@@ -2925,6 +2925,16 @@ function initTimetable(targetDay) {
 
   container.appendChild(headerCard);
 
+  if (isWinterBreakActive()) {
+    const wbSlot = document.createElement('div');
+    wbSlot.id = 'tt-winter-break-slot';
+    wbSlot.innerHTML = buildWinterBreakCardHtml();
+    container.appendChild(wbSlot);
+    const topWb = document.getElementById('winter-break-banner');
+    if (topWb) topWb.innerHTML = '';
+    return;
+  }
+
   const daySelector = document.createElement('div');
   daySelector.className = 'day-selector';
   daysOfWeek.forEach((d, idx) => {
@@ -3171,9 +3181,59 @@ function paraFmt(sec) {
   return h > 0 ? `${h}:${p(m)}:${p(s)}` : `${p(m)}:${p(s)}`;
 }
 let paraTimer = null, paraSig = '';
+const WINTER_BREAK_START_MS = new Date('2027-01-18T00:00:00+05:00').getTime();
+function isWinterBreakActive() {
+  return Date.now() < WINTER_BREAK_START_MS;
+}
+function buildWinterBreakCardHtml() {
+  const now = Date.now();
+  if (now >= WINTER_BREAK_START_MS) return '';
+  const diffMs = Math.max(0, WINTER_BREAK_START_MS - now);
+  const daysLeft = Math.max(1, Math.ceil(diffMs / 86400000));
+  const l = (typeof currentLang !== 'undefined' && currentLang) ? currentLang : 'uz';
+  const copy = {
+    uz: {
+      badge: '❄️ Qishki ta’til',
+      daysNum: daysLeft + ' kun',
+      daysSub: 'darslar boshlanishigacha qoldi',
+      title: 'Darslar 18.01.2027 dan boshlanadi!',
+      quote: '“Katta yutuqlar tiniq fikr va yaxshi hordiqdan boshlanadi. Yangi semestrga yangi kuch, ulkan maqsadlar va ilhom bilan qayting!”',
+      wish: '🎄 Qishki ta’tilingiz maroqli, fayzli va mazmunli o‘tsin!'
+    },
+    ru: {
+      badge: '❄️ Зимние каникулы',
+      daysNum: daysLeft + ' дн.',
+      daysSub: 'осталось до начала занятий',
+      title: 'Занятия начнутся 18.01.2027!',
+      quote: '«Большие достижения начинаются с ясной головы и хорошего отдыха. Возвращайтесь в новый семестр полными сил и вдохновения!»',
+      wish: '🎄 Желаем вам ярких, уютных и насыщенных каникул!'
+    },
+    en: {
+      badge: '❄️ Winter Break',
+      daysNum: daysLeft + ' days',
+      daysSub: 'left until classes resume',
+      title: 'Classes resume on 18.01.2027!',
+      quote: '“Great achievements begin with a clear mind and well-earned rest. Recharge now and come back ready to shine in the new semester!”',
+      wish: '🎄 Wishing you a joyful, relaxing, and inspiring winter break!'
+    }
+  }[l] || {};
+  return '<div style="margin:2px 0 14px;padding:18px;border-radius:18px;background:linear-gradient(135deg,rgba(14,165,233,0.18),rgba(99,102,241,0.16));border:1px solid rgba(125,211,252,0.42);box-shadow:0 8px 24px rgba(2,132,199,0.16);text-align:center;">'
+    + '<div style="display:inline-block;font-size:11.5px;font-weight:800;padding:4px 12px;border-radius:99px;background:rgba(56,189,248,0.22);color:#7dd3fc;margin-bottom:10px;">' + copy.badge + '</div>'
+    + '<div style="font-size:34px;font-weight:900;line-height:1.1;color:#fff;letter-spacing:-0.5px;">' + copy.daysNum + '</div>'
+    + '<div style="font-size:12.5px;font-weight:600;color:#bae6fd;margin:4px 0 12px;">' + copy.daysSub + '</div>'
+    + '<div style="font-size:16px;font-weight:800;margin-bottom:8px;">📅 ' + copy.title + '</div>'
+    + '<div style="font-size:13px;line-height:1.55;opacity:0.92;font-style:italic;margin-bottom:10px;max-width:560px;margin-left:auto;margin-right:auto;">' + copy.quote + '</div>'
+    + '<div style="font-size:13.5px;font-weight:700;color:#fbbf24;">' + copy.wish + '</div>'
+    + '</div>';
+}
+
 function paraRender() {
   const box = document.getElementById('para-live');
   if (!box) return;
+  if (isWinterBreakActive()) {
+    if (paraSig !== '__break__') { box.innerHTML = ''; paraSig = '__break__'; }
+    return;
+  }
   const now = tashkentNow();
   const st = paraState(now);
   if (!st) {
@@ -6311,38 +6371,19 @@ window.addEventListener('DOMContentLoaded', async () => {
       // Qishki ta'til motivatsion banneri (18.01.2027 gacha avtomatik ko'rinadi)
       function renderWinterBreakBanner() {
         const box = document.getElementById('winter-break-banner');
+        const slot = document.getElementById('tt-winter-break-slot');
+        const cardHtml = (typeof buildWinterBreakCardHtml === 'function') ? buildWinterBreakCardHtml() : '';
+        if (slot) {
+          slot.innerHTML = cardHtml;
+          if (box) box.innerHTML = '';
+          return;
+        }
         if (!box) return;
-        const startAt = new Date('2027-01-18T00:00:00+05:00').getTime();
-        const now = Date.now();
-        if (now >= startAt) { box.innerHTML = ''; return; }
-        const daysLeft = Math.max(1, Math.ceil((startAt - now) / 86400000));
-        const l = (typeof currentLang !== 'undefined' && currentLang) ? currentLang : 'uz';
-        const copy = {
-          uz: {
-            badge: '❄️ Qishki ta’til · ' + daysLeft + ' kun qoldi',
-            title: 'Darslar 18.01.2027 dan boshlanadi!',
-            quote: '“Katta yutuqlar tiniq fikr va yaxshi hordiqdan boshlanadi. Yangi semestrga yangi kuch, ulkan maqsadlar va ilhom bilan qayting!”',
-            wish: '🎄 Qishki ta’tilingiz maroqli, fayzli va mazmunli o‘tsin!'
-          },
-          ru: {
-            badge: '❄️ Зимние каникулы · осталось ' + daysLeft + ' дн.',
-            title: 'Занятия начнутся 18.01.2027!',
-            quote: '«Большие достижения начинаются с ясной головы и хорошего отдыха. Возвращайтесь в новый семестр полными сил и вдохновения!»',
-            wish: '🎄 Желаем вам ярких, уютных и насыщенных каникул!'
-          },
-          en: {
-            badge: '❄️ Winter Break · ' + daysLeft + ' days left',
-            title: 'Classes resume on 18.01.2027!',
-            quote: '“Great achievements begin with a clear mind and well-earned rest. Recharge now and come back ready to shine in the new semester!”',
-            wish: '🎄 Wishing you a joyful, relaxing, and inspiring winter break!'
-          }
-        }[l] || {};
-        box.innerHTML = '<div style="margin-bottom:14px;padding:16px;border-radius:18px;background:linear-gradient(135deg,rgba(14,165,233,0.18),rgba(99,102,241,0.16));border:1px solid rgba(125,211,252,0.42);box-shadow:0 8px 24px rgba(2,132,199,0.16);">'
-          + '<div style="display:inline-block;font-size:11px;font-weight:800;padding:4px 10px;border-radius:99px;background:rgba(56,189,248,0.22);color:#7dd3fc;margin-bottom:8px;">' + copy.badge + '</div>'
-          + '<div style="font-size:16px;font-weight:800;margin-bottom:6px;">📅 ' + copy.title + '</div>'
-          + '<div style="font-size:13px;line-height:1.5;opacity:0.92;font-style:italic;margin-bottom:8px;">' + copy.quote + '</div>'
-          + '<div style="font-size:13px;font-weight:700;color:#fbbf24;">' + copy.wish + '</div>'
-          + '</div>';
+        if (typeof userProfile !== 'undefined' && userProfile && userProfile.group) {
+          box.innerHTML = '';
+          return;
+        }
+        box.innerHTML = cardHtml;
       }
       renderWinterBreakBanner();
       const _origSetLangWB = window.setLanguage;
