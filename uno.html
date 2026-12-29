@@ -329,6 +329,10 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(
             <button class="btn-red btn-sm" id="btnLeaveRoom">✕</button>
           </div>
         </div>
+        <div style="display:flex;gap:6px;margin-bottom:10px">
+          <button type="button" class="btn-sec" style="flex:1;padding:9px 10px;font-size:12.5px" id="btnShareRoomLink">📤 Havola ulashish</button>
+          <button type="button" class="btn-sec" style="flex:1;padding:9px 10px;font-size:12.5px" id="btnCopyRoomLink">🔗 Havola nusxalash</button>
+        </div>
         <div class="room-list" id="roomPlayers" style="margin-bottom:10px"></div>
         <button class="btn-pri" id="btnStartOnline">🚀 Boshlash</button>
       </div>
@@ -1321,6 +1325,122 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(
     const isHost = room.hostId === room.myId;
     $('btnStartOnline').disabled = !isHost || room.players.length < 2;
     $('btnStartOnline').textContent = isHost ? T('startOnline') : T('waitingHost');
+  }
+
+  let unoBotLink = '';
+  try {
+    if (window.parent && window.parent !== window && window.parent.cxCfg && window.parent.cxCfg.bot_link) {
+      unoBotLink = String(window.parent.cxCfg.bot_link).replace(/\/+$/, '');
+    }
+  } catch (e) {}
+  fetch(`${SERVER_URL}/api/config`).then(r => r.ok ? r.json() : null).then(d => {
+    if (d && d.bot_link) unoBotLink = String(d.bot_link).replace(/\/+$/, '');
+  }).catch(() => {});
+
+  function getUnoInviteLink(code) {
+    const c = String(code || '').trim();
+    if (unoBotLink) return `${unoBotLink}?startapp=uno_${encodeURIComponent(c)}`;
+    return `https://250313-lab.github.io/npuu-portal/?uno_join=${encodeURIComponent(c)}`;
+  }
+
+  function updateUnoInviteButtonsLang() {
+    const map = {
+      uz: { share: '📤 Havola ulashish', copy: '🔗 Havola nusxalash' },
+      ru: { share: '📤 Поделиться ссылкой', copy: '🔗 Копировать ссылку' },
+      en: { share: '📤 Share invite link', copy: '🔗 Copy invite link' }
+    }[lang] || { share: '📤 Havola ulashish', copy: '🔗 Havola nusxalash' };
+    if ($('btnShareRoomLink')) $('btnShareRoomLink').textContent = map.share;
+    if ($('btnCopyRoomLink')) $('btnCopyRoomLink').textContent = map.copy;
+  }
+  updateUnoInviteButtonsLang();
+
+  if ($('btnShareRoomLink')) {
+    $('btnShareRoomLink').addEventListener('click', () => {
+      if (!currentRoom || !currentRoom.code) return;
+      const link = getUnoInviteLink(currentRoom.code);
+      const shareText = ({
+        uz: `❄️ Qishki UNO o‘yiniga qo‘shiling! Xona kodi: ${currentRoom.code}`,
+        ru: `❄️ Присоединяйтесь к Зимнему UNO! Код комнаты: ${currentRoom.code}`,
+        en: `❄️ Join my Winter UNO game! Room code: ${currentRoom.code}`
+      })[lang] || `❄️ Qishki UNO! Xona kodi: ${currentRoom.code}`;
+      const u = `https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(shareText)}`;
+      if (tg && tg.openTelegramLink) tg.openTelegramLink(u);
+      else window.open(u, '_blank');
+    });
+  }
+  if ($('btnCopyRoomLink')) {
+    $('btnCopyRoomLink').addEventListener('click', () => {
+      if (!currentRoom || !currentRoom.code) return;
+      const link = getUnoInviteLink(currentRoom.code);
+      if (navigator.clipboard) navigator.clipboard.writeText(link).catch(() => {});
+      showToast(({ uz: 'Havola nusxalandi!', ru: 'Ссылка скопирована!', en: 'Invite link copied!' })[lang] || 'Havola nusxalandi!');
+    });
+  }
+
+  let pendingUnoInviteCode = '';
+  try {
+    const uqs = new URLSearchParams(location.search);
+    const spUno = (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) || '';
+    pendingUnoInviteCode = (uqs.get('join') || (spUno.startsWith('uno_') ? spUno.slice(4) : '') || '').trim();
+  } catch (e) {}
+
+  function promptUnoInviteConfirm(code) {
+    const c = String(code || '').trim();
+    if (!c) return;
+    const copy = ({
+      uz: {
+        title: '❄️ UNO o‘yiniga taklif!',
+        body: `Sizni #${c} raqamli UNO xonasiga taklif qilishdi. O‘yinga qo‘shilib boshlaysizmi?`,
+        yes: '✅ Ha, boshlash',
+        no: '❌ Yo‘q'
+      },
+      ru: {
+        title: '❄️ Приглашение в UNO!',
+        body: `Вас пригласили в комнату UNO #${c}. Присоединиться и начать игру?`,
+        yes: '✅ Да, начать',
+        no: '❌ Нет'
+      },
+      en: {
+        title: '❄️ UNO Game Invite!',
+        body: `You were invited to UNO room #${c}. Join and start playing?`,
+        yes: '✅ Yes, start',
+        no: '❌ No'
+      }
+    })[lang] || {
+      title: '❄️ UNO o‘yiniga taklif!',
+      body: `Sizni #${c} raqamli UNO xonasiga taklif qilishdi. O‘yinga qo‘shilib boshlaysizmi?`,
+      yes: '✅ Ha, boshlash',
+      no: '❌ Yo‘q'
+    };
+    $('modalTitle').textContent = copy.title;
+    $('modalBody').innerHTML = `<div class="help-hint" style="font-size:13.5px;line-height:1.5;color:var(--txt);margin:10px 0 14px">${esc(copy.body)}</div>`;
+    $('modalBtns').innerHTML = `<button type="button" class="btn-pri" style="flex:1" id="mUnoInvYes">${esc(copy.yes)}</button><button type="button" class="btn-sec" style="flex:1" id="mUnoInvNo">${esc(copy.no)}</button>`;
+    $('modalBg').classList.add('on');
+    $('mUnoInvYes').addEventListener('click', () => {
+      $('modalBg').classList.remove('on');
+      if (typeof tabOnline !== 'undefined' && tabOnline) tabOnline.click();
+      else if ($('tabOnline')) $('tabOnline').click();
+      const sendJoin = () => {
+        if (socket && socket.connected) {
+          socket.emit('uno_join_room', { code: c, name: userProfile.name, photo_url: userProfile.photo_url });
+        } else {
+          setTimeout(() => {
+            if (socket) socket.emit('uno_join_room', { code: c, name: userProfile.name, photo_url: userProfile.photo_url });
+          }, 900);
+        }
+      };
+      sendJoin();
+    });
+    $('mUnoInvNo').addEventListener('click', () => {
+      $('modalBg').classList.remove('on');
+    });
+  }
+
+  if (pendingUnoInviteCode) {
+    setTimeout(() => {
+      if ($('tabOnline')) $('tabOnline').click();
+      promptUnoInviteConfirm(pendingUnoInviteCode);
+    }, 250);
   }
 
   function leaveOnlineRoom() {
