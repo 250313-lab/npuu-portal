@@ -788,6 +788,10 @@ body.light #npuu-music-toggle {
     <div class="cx-seg" id="cx-tcSeg"></div>
     <button class="cx-big" id="cx-bRandom" data-i18n="cx_random">🌍 Tasodifiy raqib</button>
     <button class="cx-big cx-alt" id="cx-bInvite" data-i18n="cx_invite">🔗 Do'stni taklif qilish</button>
+    <div style="display:flex;gap:6px;margin-bottom:8px;">
+      <input id="cx-joinCodeInp" type="text" maxlength="10" placeholder="🔑 Xona kodi (masalan: 4821)" style="flex:1;min-width:0;padding:11px 12px;border-radius:12px;border:1px solid var(--border);background:var(--surface2,rgba(255,255,255,0.06));color:var(--text);font-size:14px;font-weight:700;letter-spacing:1.5px;outline:none;">
+      <button type="button" class="cx-big cx-alt" id="cx-bJoinCode" style="width:auto;margin:0;padding:11px 16px;white-space:nowrap;">🚪 Kirish</button>
+    </div>
     <button class="cx-big cx-alt" id="cx-bCpu" data-i18n="cx_cpu">🤖 Kompyuter bilan o'ynash</button>
     <button class="cx-big cx-learn-btn" id="cx-bLearn" data-i18n="cx_learn">🎓 Shaxmatni 0 dan o'rganish</button>
     <div class="cx-row" style="margin-top:0;">
@@ -4955,6 +4959,17 @@ function cxBind() {
       cxWaitKind = 'invite';
       cxEl('waitTitle').textContent = cxT('cx_wait_friend');
       const body = cxEl('waitBody'); body.innerHTML = '';
+      const codeBox = document.createElement('div');
+      codeBox.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--surface2,rgba(255,255,255,0.06));border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin-bottom:10px;';
+      codeBox.innerHTML = `<div style="text-align:left;"><div style="font-size:11px;color:var(--muted);">🔑 Xona kodi</div><div style="font-size:22px;font-weight:900;letter-spacing:3px;color:var(--gold,#fbbf24);">${r.gid}</div></div>`;
+      const copyCodeBtn = document.createElement('button');
+      copyCodeBtn.type = 'button';
+      copyCodeBtn.className = 'cx-big cx-alt';
+      copyCodeBtn.style.cssText = 'width:auto;margin:0;padding:8px 12px;font-size:13px;';
+      copyCodeBtn.textContent = '📋 Kodni nusxalash';
+      copyCodeBtn.onclick = () => { navigator.clipboard && navigator.clipboard.writeText(String(r.gid)); cxToast(cxT('cx_copied')); };
+      codeBox.appendChild(copyCodeBtn);
+      body.appendChild(codeBox);
       const l = document.createElement('div'); l.className = 'cx-link'; l.textContent = link;
       const share = document.createElement('button'); share.className = 'cx-big'; share.textContent = cxT('cx_share'); share.dataset.k = 'cx_share';
       share.onclick = () => {
@@ -5237,8 +5252,80 @@ function cxOnHello(res) {
   if (cxHandled) return; cxHandled = true;
   const sp = (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) || '';
   const gid = sp.startsWith('game_') ? sp.slice(5) : (new URLSearchParams(location.search).get('join') || '');
-  if (gid) cxSocket.emit('join', gid, r => { if (r && r.error) cxToast(r.error); });
+  if (gid) cxPromptInviteConfirm(gid);
 }
+function cxPromptInviteConfirm(gid) {
+  const code = String(gid || '').trim();
+  if (!code || !cxSocket) return;
+  const openDialog = (hostName, tcText) => {
+    const l = (typeof currentLang !== 'undefined' && currentLang) ? currentLang : 'uz';
+    const txt = {
+      uz: {
+        title: '♟️ Shaxmat o‘yiniga taklif!',
+        desc: `${hostName} sizni #${code} raqamli shaxmat xonasiga${tcText} taklif qildi. O‘yinni boshlaysizmi?`,
+        yes: '✅ Ha, boshlash',
+        no: '❌ Yo‘q'
+      },
+      ru: {
+        title: '♟️ Приглашение в шахматы!',
+        desc: `${hostName} приглашает вас в комнату #${code}${tcText}. Начать игру?`,
+        yes: '✅ Да, начать',
+        no: '❌ Нет'
+      },
+      en: {
+        title: '♟️ Chess Game Invite!',
+        desc: `${hostName} invited you to chess room #${code}${tcText}. Start the game?`,
+        yes: '✅ Yes, start',
+        no: '❌ No'
+      }
+    }[l] || {};
+    const box = cxEl('modalBox');
+    if (!box) return;
+    box.innerHTML = '';
+    const h2 = document.createElement('h2'); h2.textContent = txt.title;
+    const p = document.createElement('p');
+    p.style.cssText = 'font-size:14px;line-height:1.5;color:var(--text);margin:12px 0 16px;';
+    p.textContent = txt.desc;
+    const yesBtn = document.createElement('button');
+    yesBtn.className = 'cx-big';
+    yesBtn.style.cssText = 'background:var(--green,#22c55e);color:#000;font-weight:800;margin-bottom:8px;';
+    yesBtn.textContent = txt.yes;
+    yesBtn.onclick = () => {
+      cxEl('modal').classList.remove('on');
+      cxSocket.emit('join', code, r => { if (r && r.error) cxToast(r.error); });
+    };
+    const noBtn = document.createElement('button');
+    noBtn.className = 'cx-big cx-alt';
+    noBtn.style.margin = '0';
+    noBtn.textContent = txt.no;
+    noBtn.onclick = () => { cxEl('modal').classList.remove('on'); };
+    box.append(h2, p, yesBtn, noBtn);
+    cxEl('modal').classList.add('on');
+  };
+  cxSocket.emit('peek_invite', code, info => {
+    if (info && info.error) { cxToast(info.error); return; }
+    const hostName = (info && info.host_name) ? info.host_name : "Do'stingiz";
+    const tcText = (info && Array.isArray(info.tc) && info.tc.length >= 2)
+      ? ` (${Math.round(info.tc[0] / 60)}+${info.tc[1]})`
+      : '';
+    openDialog(hostName, tcText);
+  });
+}
+(function wireChessJoinCode() {
+  const inp = document.getElementById('cx-joinCodeInp');
+  const btn = document.getElementById('cx-bJoinCode');
+  const doJoin = () => {
+    const code = (inp ? inp.value : '').trim();
+    if (!code) { cxToast('Xona kodini kiriting'); return; }
+    if (!cxSocket || !cxSocket.connected) { cxToast('Serverga ulanilmoqda...'); return; }
+    cxSocket.emit('join', code, r => {
+      if (r && r.error) cxToast(r.error);
+      else if (inp) inp.value = '';
+    });
+  };
+  if (btn) btn.addEventListener('click', doJoin);
+  if (inp) inp.addEventListener('keydown', e => { if (e.key === 'Enter') doJoin(); });
+})();
 function cxStartOnline(st) {
   if (!st) return;
   if (cxPendingMatchData && cxPendingMatchData.gid === st.gid) {
@@ -6342,12 +6429,14 @@ window.addEventListener('DOMContentLoaded', async () => {
   }
 
   // 3) Open / Close Qishki UNO inside portal overlay
-  window.openUnoGame = function() {
+  window.openUnoGame = function(joinCode) {
     const ov = document.getElementById('uno-overlay');
     const fr = document.getElementById('uno-frame');
     if (fr) {
-      const target = 'uno.html?lang=' + encodeURIComponent(typeof currentLang !== 'undefined' ? currentLang : 'uz');
-      if (!fr.getAttribute('src')) fr.setAttribute('src', target);
+      const langParam = encodeURIComponent(typeof currentLang !== 'undefined' ? currentLang : 'uz');
+      const joinParam = joinCode ? ('&join=' + encodeURIComponent(String(joinCode).trim())) : '';
+      const target = 'uno.html?lang=' + langParam + joinParam;
+      if (joinCode || !fr.getAttribute('src')) fr.setAttribute('src', target);
     }
     if (ov) ov.classList.add('open');
   };
@@ -6365,7 +6454,9 @@ window.addEventListener('DOMContentLoaded', async () => {
       const qs = new URLSearchParams(location.search);
       const tab = qs.get('tab');
       const sp = (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe && window.Telegram.WebApp.initDataUnsafe.start_param) || '';
-      if (tab === 'games' || sp === 'games') window.switchView('games');
+      const unoJoin = qs.get('uno_join') || (sp.startsWith('uno_') ? sp.slice(4) : '');
+      if (unoJoin) { window.switchView('games'); window.openUnoGame(unoJoin); }
+      else if (tab === 'games' || sp === 'games') window.switchView('games');
       else if (tab === 'uno' || sp === 'uno') { window.switchView('games'); window.openUnoGame(); }
 
       // Qishki ta'til motivatsion banneri (18.01.2027 gacha avtomatik ko'rinadi)
