@@ -713,6 +713,7 @@ body.light #npuu-music-toggle {
   
 <!-- ===== VIEW: TIMETABLE ===== -->
 <div id="view-timetable" class="view-section active">
+  <div id="winter-break-banner"></div>
   <div id="para-live"></div>
   <div id="tt-container"></div>
   <div id="tt-tasks"></div>
@@ -5839,10 +5840,19 @@ function cxBookMove() {
   const c = CX_BOOK[key]; return c ? c[Math.floor(Math.random() * c.length)] : null;
 }
 function cxCpuMove() {
-  CX.thinking = true; CX.cpuT0 = Date.now(); CX.cpuMinMs = 600 + Math.random() * 500; cxRender();
+  const oppCol = CX.color === 'w' ? 'b' : 'w';
+  const lowClk = CX.cpu.timed && CX.clocks && CX.clocks[oppCol] < 25;
+  CX.thinking = true;
+  CX.cpuT0 = Date.now();
+  CX.cpuMinMs = lowClk ? (900 + Math.random() * 600) : (1600 + Math.random() * 1600);
+  cxRender();
   const bm = cxBookMove();
   const game = CX.chess;
-  if (bm) { cxCpuTimer = setTimeout(() => { if (CX.chess === game) cxApplyCpu(bm); }, 450 + Math.random() * 400); return; }
+  if (bm) {
+    const bookWait = lowClk ? (800 + Math.random() * 500) : (1300 + Math.random() * 1100);
+    cxCpuTimer = setTimeout(() => { if (CX.chess === game) cxApplyCpu(bm); }, bookWait);
+    return;
+  }
   const L = CX_LEVELS[CX.cpu.level]; cxInitSF(); cxLines = [];
   cxSf.postMessage('setoption name Skill Level value ' + L.skill);
   cxSf.postMessage('setoption name MultiPV value ' + L.pv);
@@ -6294,8 +6304,55 @@ window.addEventListener('DOMContentLoaded', async () => {
       if (typeof setLanguage === 'function' && typeof currentLang !== 'undefined') setLanguage(currentLang);
       const qs = new URLSearchParams(location.search);
       const tab = qs.get('tab');
-      if (tab === 'games') window.switchView('games');
-      else if (tab === 'uno') { window.switchView('games'); window.openUnoGame(); }
+      const sp = (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe && window.Telegram.WebApp.initDataUnsafe.start_param) || '';
+      if (tab === 'games' || sp === 'games') window.switchView('games');
+      else if (tab === 'uno' || sp === 'uno') { window.switchView('games'); window.openUnoGame(); }
+
+      // Qishki ta'til motivatsion banneri (18.01.2027 gacha avtomatik ko'rinadi)
+      function renderWinterBreakBanner() {
+        const box = document.getElementById('winter-break-banner');
+        if (!box) return;
+        const startAt = new Date('2027-01-18T00:00:00+05:00').getTime();
+        const now = Date.now();
+        if (now >= startAt) { box.innerHTML = ''; return; }
+        const daysLeft = Math.max(1, Math.ceil((startAt - now) / 86400000));
+        const l = (typeof currentLang !== 'undefined' && currentLang) ? currentLang : 'uz';
+        const copy = {
+          uz: {
+            badge: '❄️ Qishki ta’til · ' + daysLeft + ' kun qoldi',
+            title: 'Darslar 18.01.2027 dan boshlanadi!',
+            quote: '“Katta yutuqlar tiniq fikr va yaxshi hordiqdan boshlanadi. Yangi semestrga yangi kuch, ulkan maqsadlar va ilhom bilan qayting!”',
+            wish: '🎄 Qishki ta’tilingiz maroqli, fayzli va mazmunli o‘tsin!'
+          },
+          ru: {
+            badge: '❄️ Зимние каникулы · осталось ' + daysLeft + ' дн.',
+            title: 'Занятия начнутся 18.01.2027!',
+            quote: '«Большие достижения начинаются с ясной головы и хорошего отдыха. Возвращайтесь в новый семестр полными сил и вдохновения!»',
+            wish: '🎄 Желаем вам ярких, уютных и насыщенных каникул!'
+          },
+          en: {
+            badge: '❄️ Winter Break · ' + daysLeft + ' days left',
+            title: 'Classes resume on 18.01.2027!',
+            quote: '“Great achievements begin with a clear mind and well-earned rest. Recharge now and come back ready to shine in the new semester!”',
+            wish: '🎄 Wishing you a joyful, relaxing, and inspiring winter break!'
+          }
+        }[l] || {};
+        box.innerHTML = '<div style="margin-bottom:14px;padding:16px;border-radius:18px;background:linear-gradient(135deg,rgba(14,165,233,0.18),rgba(99,102,241,0.16));border:1px solid rgba(125,211,252,0.42);box-shadow:0 8px 24px rgba(2,132,199,0.16);">'
+          + '<div style="display:inline-block;font-size:11px;font-weight:800;padding:4px 10px;border-radius:99px;background:rgba(56,189,248,0.22);color:#7dd3fc;margin-bottom:8px;">' + copy.badge + '</div>'
+          + '<div style="font-size:16px;font-weight:800;margin-bottom:6px;">📅 ' + copy.title + '</div>'
+          + '<div style="font-size:13px;line-height:1.5;opacity:0.92;font-style:italic;margin-bottom:8px;">' + copy.quote + '</div>'
+          + '<div style="font-size:13px;font-weight:700;color:#fbbf24;">' + copy.wish + '</div>'
+          + '</div>';
+      }
+      renderWinterBreakBanner();
+      const _origSetLangWB = window.setLanguage;
+      if (typeof _origSetLangWB === 'function') {
+        window.setLanguage = function(l) {
+          const r = _origSetLangWB.apply(this, arguments);
+          try { renderWinterBreakBanner(); } catch (e) {}
+          return r;
+        };
+      }
     } catch (e) {}
   });
 
