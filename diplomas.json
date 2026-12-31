@@ -1,6 +1,24 @@
 {
-  "updated_at": "2026-12-31 22:34:01+05:00",
+  "updated_at": "2026-12-31 22:35:10+05:00",
   "diplomas": {
+    "NPUU-SC-2026-2PLC": {
+      "id": "NPUU-SC-2026-2PLC",
+      "recipient_name": "Mirkamolova Dildora",
+      "nomination": "Yilning eng faol volontyori",
+      "description": "Nizomiy nomidagi O‘zbekiston Milliy Pedagogika Universiteti jamoat hayotidagi faol ishtiroki, tashabbuskorligi va yuksak yutuqlari uchun taqdirlanadi.",
+      "issued_date": "31.12.2026-yil",
+      "signatories": [
+        {
+          "name": "Raxmonjon Axmadjonov",
+          "title": "Transformatsiya bo‘yicha prorektor"
+        },
+        {
+          "name": "A. D. Normurodov",
+          "title": "Aniq fanlar oliy maktabi dekani"
+        }
+      ],
+      "status": "valid"
+    },
     "NPUU-SC-2026-LA4R": {
       "id": "NPUU-SC-2026-LA4R",
       "recipient_name": "Raxmatova Zarina",
