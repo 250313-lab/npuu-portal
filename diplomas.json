@@ -1,6 +1,42 @@
 {
-  "updated_at": "2026-12-31 22:43:21+05:00",
+  "updated_at": "2026-12-31 23:54:26+05:00",
   "diplomas": {
+    "NPUU-SC-2026-9E8T": {
+      "id": "NPUU-SC-2026-9E8T",
+      "recipient_name": "Sheraliyeva Durdona",
+      "nomination": "Yilning eng faol volontyori",
+      "description": "Nizomiy nomidagi O‘zbekiston Milliy Pedagogika Universiteti jamoat hayotidagi faol ishtiroki, tashabbuskorligi va yuksak yutuqlari uchun taqdirlanadi.",
+      "issued_date": "31.12.2026-yil",
+      "signatories": [
+        {
+          "name": "Raxmonjon Axmadjonov",
+          "title": "Transformatsiya bo‘yicha prorektor"
+        },
+        {
+          "name": "A. D. Normurodov",
+          "title": "Aniq fanlar oliy maktabi dekani"
+        }
+      ],
+      "status": "valid"
+    },
+    "NPUU-SC-2026-8UZA": {
+      "id": "NPUU-SC-2026-8UZA",
+      "recipient_name": "Jurayeva Munira",
+      "nomination": "Yilning eng faol volontyori",
+      "description": "Nizomiy nomidagi O‘zbekiston Milliy Pedagogika Universiteti jamoat hayotidagi faol ishtiroki, tashabbuskorligi va yuksak yutuqlari uchun taqdirlanadi.",
+      "issued_date": "31.12.2026-yil",
+      "signatories": [
+        {
+          "name": "Raxmonjon Axmadjonov",
+          "title": "Transformatsiya bo‘yicha prorektor"
+        },
+        {
+          "name": "A. D. Normurodov",
+          "title": "Aniq fanlar oliy maktabi dekani"
+        }
+      ],
+      "status": "valid"
+    },
     "NPUU-SC-2026-QYED": {
       "id": "NPUU-SC-2026-QYED",
       "recipient_name": "Nazarova Nilufar",
