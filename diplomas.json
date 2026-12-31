@@ -1,0 +1,23 @@
+{
+  "updated_at": "2026-12-31 13:15:18+05:00",
+  "diplomas": {
+    "NPUU-SC-2026-2V5C": {
+      "id": "NPUU-SC-2026-2V5C",
+      "recipient_name": "TO‘RAYEV DIYORBEK",
+      "nomination": "Yilning eng yaxshi klubi",
+      "description": "Nizomiy nomidagi O‘zbekiston Milliy Pedagogika Universiteti talabalar hayotini boyitish, jamoaviy tashabbuskorlik va namunali faoliyati uchun taqdirlanadi.",
+      "issued_date": "31.12.2026-yil",
+      "signatories": [
+        {
+          "name": "Raxmonjon Axmadjonov",
+          "title": "Transformatsiya bo‘yicha prorektor"
+        },
+        {
+          "name": "A. D. Normurodov",
+          "title": "Aniq fanlar oliy maktabi dekani"
+        }
+      ],
+      "status": "valid"
+    }
+  }
+}
