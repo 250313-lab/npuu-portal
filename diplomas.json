@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31 13:15:18+05:00",
+  "updated_at": "2026-12-31 13:24:26+05:00",
   "diplomas": {
     "NPUU-SC-2026-2V5C": {
       "id": "NPUU-SC-2026-2V5C",
@@ -17,7 +17,7 @@
           "title": "Aniq fanlar oliy maktabi dekani"
         }
       ],
-      "status": "valid"
+      "status": "revoked"
     }
   }
 }
