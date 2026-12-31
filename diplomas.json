@@ -1,6 +1,24 @@
 {
-  "updated_at": "2026-12-31 22:38:57+05:00",
+  "updated_at": "2026-12-31 22:42:30+05:00",
   "diplomas": {
+    "NPUU-SC-2026-DXKD": {
+      "id": "NPUU-SC-2026-DXKD",
+      "recipient_name": "Ro’zimamatova Kamola",
+      "nomination": "Yilning intizomli leaderi",
+      "description": "Nizomiy nomidagi O‘zbekiston Milliy Pedagogika Universiteti jamoat hayotidagi faol ishtiroki, tashabbuskorligi va yuksak yutuqlari uchun taqdirlanadi.",
+      "issued_date": "31.12.2026-yil",
+      "signatories": [
+        {
+          "name": "Raxmonjon Axmadjonov",
+          "title": "Transformatsiya bo‘yicha prorektor"
+        },
+        {
+          "name": "A. D. Normurodov",
+          "title": "Aniq fanlar oliy maktabi dekani"
+        }
+      ],
+      "status": "valid"
+    },
     "NPUU-SC-2026-E3M7": {
       "id": "NPUU-SC-2026-E3M7",
       "recipient_name": "Abdumuratova Aygerim",
