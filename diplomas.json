@@ -1,6 +1,24 @@
 {
-  "updated_at": "2026-12-31 22:36:19+05:00",
+  "updated_at": "2026-12-31 22:38:11+05:00",
   "diplomas": {
+    "NPUU-SC-2026-4LAE": {
+      "id": "NPUU-SC-2026-4LAE",
+      "recipient_name": "Farmonova Mehrigul",
+      "nomination": "Yilning eng talantli volontyori",
+      "description": "Nizomiy nomidagi O‘zbekiston Milliy Pedagogika Universiteti jamoat hayotidagi faol ishtiroki, tashabbuskorligi va yuksak yutuqlari uchun taqdirlanadi.",
+      "issued_date": "31.12.2026-yil",
+      "signatories": [
+        {
+          "name": "Raxmonjon Axmadjonov",
+          "title": "Transformatsiya bo‘yicha prorektor"
+        },
+        {
+          "name": "A. D. Normurodov",
+          "title": "Aniq fanlar oliy maktabi dekani"
+        }
+      ],
+      "status": "valid"
+    },
     "NPUU-SC-2026-VFMU": {
       "id": "NPUU-SC-2026-VFMU",
       "recipient_name": "Yo’ldosheva Dilnavoz",
